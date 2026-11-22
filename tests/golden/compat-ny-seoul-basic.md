@@ -73,7 +73,7 @@ Tags: `일간 — you — the reference point the whole chart is read against *(
 
 > **In plain words:** At the centre of the match, your day-to-day rhythms rub against each other — the friction sits in ordinary life, so it helps to name it early.
 
-> **⚠️ Watch out for — 대운 방향 상이 (diverging major-luck directions):** the two of you enter life's large phases on different timing tracks. Years that feel expansive for one can coincide with a contraction phase for the other. For any time-bound decision (wedding year, relocation, major purchase), overlay both partners' 세운 — the theme of a single year *(see knowledge/08-luck-pillars.md)* (annual luck) rather than reading either chart alone.
+> **⚠️ Watch out for — 대운 방향 상이 (diverging major-luck directions):** the two of you enter life's large phases on different timing tracks. Years that feel expansive for one can coincide with a contraction phase for the other. For any time-bound decision (wedding year, relocation, major purchase), overlay both partners' 세운 — the theme of a single year *(see knowledge/08-luck-pillars.md)* rather than reading either chart alone.
 
 *see knowledge/11-gunghap.md §H*
 

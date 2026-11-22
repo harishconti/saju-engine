@@ -1431,7 +1431,18 @@
     readings "have no web mode yet" — left alone deliberately: editing an almost-applied migration changes its checksum.**
     ⚠️ **The pattern, again:** the code and the schema were treated as one deploy when they are two. The `htmlKey` column is
     now the sixth thing this session that looked done in the repo and was not true in production.
-  - **2026-10-17 (OPEN — the compatibility reading fails the client-ready gate, so compat approvals are blocked).** New, and
+  - **2026-10-17 (✅ FIXED 2026-11-22 — the compatibility reading fails the client-ready gate, so compat approvals are blocked).**
+    ✅ **Fix (2026-11-22).** Found again by the first green-secrets smoke run (`45052474213`, 14/15). Three causes, all
+    removed: (1) `compat_report.py` no longer authors `세운 (annual luck)` — the renderer's own `Annual Luck (세운)`
+    expansion is the gloss (three places); (2) `translate_inline` compares English through a narrow British→American
+    `-our` fold (`favour/colour/honour/…` only, so "four" ≠ "for"), so `Unfavourable Element (忌神)` stays as-is in
+    HTML instead of becoming `(Unfavorable Element)` — the same fix also cured the unflagged
+    `Favourable Element (Favorable Element)`; the final "term (term)" collapse now compares the gloss with the head's
+    *last* words, so a mid-sentence repeat collapses too; (3) the deep zodiac heading is now `띠 궁합` without
+    `(支 宮合)`, so the redundant `(Branch Compatibility)` is gone (P5-compat-heading-gloss). Verified: freshly rendered
+    compat basic + deep (smoke profiles, via `api.index._render_compat`) scan clean on HTML, markdown and PDF text.
+    7 compat markdown + 7 HTML goldens regenerated; every diff reviewed and limited to these three changes; full
+    suite green. The client copies under `candidates_horoscope/marriage_compatibility/` were **not** regenerated. New, and
     *not* caused by the reading work — surfaced by it, because nothing had ever run the artefact gate over a compat PDF.
     ⚠️ **What the gate says.** `approve` scans the intake's markdown and PDF text, and a real compat PDF (ReportLab, production
     backend) yields **two `DOUBLE_GLOSS`** findings — verified by generating one and running `scan(..., rendered=True)`,
@@ -2211,13 +2222,17 @@ a commit: they are console settings, environment values and deployment ordering.
 2. ✅ **DONE 2026-10-26** — `20261026120000_user_last_seen_at` applied over `DIRECT_URL`
    (`npx prisma migrate deploy`), `prisma migrate status` then reported "Database schema is up to
    date". Applied **before** the `624f362` deploy finished, which was the required order.
-3. **GitHub repository secrets — none are set, and the sweep workflow is failing every 15 minutes
-   because of it.** Verified 2026-10-26: `gh secret list` is empty, so `secrets.CRON_SECRET` expands
-   to nothing, the app rejects the empty bearer token, and `curl` exits 22 (runs `40277866623`,
-   `40325711907`). While this holds, the 10-hour review-queue release, the engine smoke and the new
-   job dispatch are all dead. Needs `CRON_SECRET` (same value as the app's) plus, for the dispatch
-   job, `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `ENGINE_URL`,
-   `ENGINE_SERVICE_TOKEN`. See `docs/issues_bugs.md` → "Live, found during the 2026-10-26 deploy".
+3. ✅ **DONE 2026-11-22 — GitHub repository secrets added.** Until then `gh secret list` was empty
+   (verified 2026-10-26), so `secrets.CRON_SECRET` expanded to nothing and every sweep run failed
+   with `curl` exit 22 (runs `40277866623`, `40325711907`). The owner added the secrets on
+   2026-11-22; commit `73c2fc2` then made the smoke job install the engine. Manual run
+   `45052474213`: **sweep and dispatch pass** (HTTP 200, zero stuck, failed or overdue jobs); the
+   engine smoke passed 14 of 15 checks, failing only the client-ready gate on `DOUBLE_GLOSS` in the
+   compat reading — fixed on 2026-11-22 (see the 2026-10-17 compat-gate entry, now FIXED).
+   **Correction to the earlier note:** the dispatch job needs only `CRON_SECRET`; `R2_ENDPOINT`,
+   `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `ENGINE_URL` and `ENGINE_SERVICE_TOKEN`
+   are for the engine smoke. The smoke renders against the **deployed** engine, so it goes fully
+   green only after the gloss fix is pushed and the engine deploy finishes.
 4. **AU-35 — Neon console:** require email verification with a verified sender. Until then the auth
    API still discloses whether an account exists.
 5. **Set `HEALTH_DETAIL_TOKEN`**, or the detailed health view is reachable by admin session only.

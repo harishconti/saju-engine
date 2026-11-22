@@ -164,6 +164,24 @@ def test_particle_is_not_mistaken_for_a_stem_or_branch():
         assert "Yin" not in out, (src, out)
 
 
+def test_british_american_spelling_parenthetical_is_not_doubled():
+    # plain_glossary.py uses the British "Unfavourable" while the Hanja map uses
+    # the American "Unfavorable"; a Hanja parenthetical after its own English
+    # must not be expanded into a repeat.
+    assert translate_inline("Unfavourable Element (忌神)", gloss=True) == (
+        "Unfavourable Element (忌神)")
+    assert translate_inline("Unfavourable Element (忌神)") == "Unfavourable Element"
+    # The fold is limited to -our stems: "four" is not "for".
+    assert translate_inline("four (for)") == "four (for)"
+
+
+def test_repeated_parenthetical_collapses_mid_sentence():
+    # The collapse regex matches from the leftmost word, so the gloss must be
+    # compared against the head's last words, not the whole head.
+    assert translate_inline("We note the Direct Officer (Direct Officer) here") == (
+        "We note the Direct Officer here")
+
+
 def test_tengod_hanja_parenthetical_is_not_doubled():
     # 정관 -> "Direct Officer (Authority)" but 正官 -> "Direct Officer"; the
     # placeholder dedup cannot see the mismatch, so the pre-rule drops the

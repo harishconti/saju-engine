@@ -855,7 +855,7 @@ Source: `research-engine/output/2026-10-01/saju-engine-audit-2026-10-01.md`. Fix
 | D1 | OPEN | MoR checkout live mode — Dodo Payments is wired, but `DODO_PAYMENTS_ENVIRONMENT=test_mode` (AU-47), so nothing can be charged for real yet. |
 | D3 | DONE (2026-10-26) | Deployment: the site is live at `https://www.cosmicsaju.com` (Vercel project `saju-engine`, verified 2026-10-15; see `docs/webapp/07-services-and-integrations.md`). |
 | P5-doubled-branch | FIXED (2026-10-22) | A doubled branch rendered as a repeated word — the 자형 pair 亥亥 became "Hae Hae", which reads like a stutter and failed `qa_client_ready`'s `REPEATED_WORD` check (found on Harish × Prethivika, the first pair whose two day branches are the same). `saju_html._translate_cjk_run` now joins a two-token identical run with an en dash → "Hae–Hae (亥亥)". Regression test `tests/test_pdf.py::test_translate_inline_hyphenates_a_doubled_branch`; the 7 previously delivered pairs are byte-identical (no doubled branch among them). |
-| P5-compat-heading-gloss | OPEN | Cosmetic, systemic: the compat deep report's zodiac sub-system heading reads "Year-Branch Zodiac Pair (띠) — Zodiac (띠) Compatibility (궁합) (Branch Compatibility)" — 띠 and 궁합 are each stated twice and the Hanja `(支 宮合)` glosses to a redundant "(Branch Compatibility)". `qa_client_ready` flags it as `DOUBLE_GLOSS`. Source prose is `compat_report.py`'s heading ("Year-branch zodiac pair (띠) — 띠 궁합 (支 宮合)"); `translate_inline`'s `_gloss_redundant` only drops a gloss when *every* word repeats, so the extra modifier defeats it. Present in all 8 compat pairs; fix once and regenerate the set together. |
+| P5-compat-heading-gloss | FIXED (2026-11-22) | **Fixed:** the heading is now `띠 궁합` (no `(支 宮合)`), and the same pass removed the other two compat `DOUBLE_GLOSS` causes — authored `세운 (annual luck)`, and `Unfavourable Element (忌神)` rendering as `(Unfavorable Element)` (translate_inline now folds British `-our` spellings when checking redundancy). Compat basic + deep scan clean (HTML, markdown, PDF); 14 compat goldens regenerated and reviewed. Was — cosmetic, systemic: the compat deep report's zodiac sub-system heading reads "Year-Branch Zodiac Pair (띠) — Zodiac (띠) Compatibility (궁합) (Branch Compatibility)" — 띠 and 궁합 are each stated twice and the Hanja `(支 宮合)` glosses to a redundant "(Branch Compatibility)". `qa_client_ready` flags it as `DOUBLE_GLOSS`. Source prose is `compat_report.py`'s heading ("Year-branch zodiac pair (띠) — 띠 궁합 (支 宮合)"); `translate_inline`'s `_gloss_redundant` only drops a gloss when *every* word repeats, so the extra modifier defeats it. Present in all 8 compat pairs; fix once and regenerate the set together. |
 | D2 | FIXED (2026-10-07) | Optional SMTP delivery of private links: `saju_web.notify` (stdlib `smtplib`, STARTTLS/SSL, never raises) wired into `intake_admin.py` `approve`/`reissue`. Opt-in via `SAJU_SMTP_HOST`/`_PORT`/`_USER`/`_PASSWORD`/`_FROM`/`_STARTTLS`; unconfigured = old print-the-link behaviour. The recipient address is never printed or logged. Tests `tests/web/test_notify.py` (FakeSMTP capture). Sending requires real SMTP credentials at deploy, but the code path is complete and tested. |
 | B4, B8 | FIXED (2026-10-03, 52bdf78 + f3b3812 + db9779c + 720b1c6 + d8369b1 + cf3e339) | `report_primitives` extraction + golden-snapshot harness. See `docs/superpowers/plans/2026-10-02-p2-report-primitives.md`. |
 | B7 | FIXED (2026-10-03, c8ef120 + 2e78fc8 + 1648979 + 04cf1d5) | Stars gate (W7, 57 fixtures) and patterns gate (W8, 51 fixtures; 48 at gate); review follow-ups d56ea9c. Gate now 314 checks (PASS 305, INTERPRETATION 9, FAIL 0). |
@@ -926,20 +926,21 @@ The whole-branch review passed the remediation for merge (as `e370eb8`) and clas
 report lived in gitignored scratch. None of the items below changes report prose, Saju doctrine,
 pricing or a delivered PDF.
 
-### 🔴 Live, found during the 2026-10-26 deploy — the sweep workflow cannot authenticate
+### ✅ RESOLVED 2026-11-22 — the sweep workflow could not authenticate (found during the 2026-10-26 deploy)
 
-`gh secret list --repo harishconti/saju-engine` returns **nothing**: the repository has no secrets at
-all. Every job in `.github/workflows/sla-sweep.yml` sends `Authorization: Bearer ${{ secrets.CRON_SECRET }}`,
-so the header reaches the app empty and the request is rejected; `curl` exits 22 and the job fails.
-Observed on runs `40277866623` (2026-10-26 06:06Z) and `40325711907` (12:51Z) — recurring, every 15
-minutes, and silent unless someone reads the Actions tab.
+Until 2026-11-22 `gh secret list --repo harishconti/saju-engine` returned **nothing**: every job in
+`.github/workflows/sla-sweep.yml` sent `Authorization: Bearer ${{ secrets.CRON_SECRET }}` with an empty
+value, the app rejected it and `curl` exited 22 (runs `40277866623`, `40325711907`, every 15 minutes).
+While that held, the 10-hour review-queue release, the engine smoke and the job dispatch were all dead.
 
-Consequences today: the 10-hour review-queue deadline is **not** being released by the workflow (the
-admin console's sweep is the only fallback), the engine smoke never runs, and the newly deployed
-15-minute job dispatch job will fail the same way. `CRON_SECRET` must equal the app's, and the
-dispatch job additionally needs `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`,
-`R2_SECRET_ACCESS_KEY`, `ENGINE_URL`, `ENGINE_SERVICE_TOKEN`. This is owner action 3 in
-`docs/MEMORY.md`; it is not cosmetic and not deferrable.
+**Resolution.** The owner added the repository secrets on 2026-11-22, and commit `73c2fc2` made the smoke
+job install the engine. Manual run `45052474213`: sweep and dispatch **pass** (HTTP 200, zero stuck,
+failed or overdue jobs); the engine smoke passed 14 of 15 checks, failing only the client-ready gate
+(`DOUBLE_GLOSS` in the compat reading — P5-compat-heading-gloss, fixed the same day; the smoke checks the
+**deployed** engine, so it goes fully green once that fix is pushed and deployed).
+**Correction:** the dispatch job needs only `CRON_SECRET`; `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`,
+`R2_SECRET_ACCESS_KEY`, `ENGINE_URL` and `ENGINE_SERVICE_TOKEN` are for the engine smoke. Owner action 3
+in `docs/MEMORY.md`.
 
 ### Correctness, in the order they cost the most
 
@@ -1023,3 +1024,4 @@ dispatch job additionally needs `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`,
 | 2026-10-26 | Audit remediation merged to `develop` as `e370eb8` (34 commits, not pushed): 36 of the 45 recorded items closed, 9 deliberately still OPEN (see the Audit table; the audit itself skips AU-38/AU-39, so 45 rows is the full set), 8 owner actions outstanding (see `docs/MEMORY.md` → "Owner actions before the audit remediation is safe to deploy"). Engine 2,049 passed / 5 skipped / 13 xfailed; web 638 passed / 4 skipped; tsc + eslint clean at the merge commit. Eleven follow-ups and three accepted residual risks recorded in "Post-merge backlog — audit remediation". |
 | 2026-10-26 | Post-merge backlog item 1 FIXED (`61e3588`): `retireInactiveProfiles` writes its `ObjectDeletion` rows inside the retirement transaction, closing the crash window that could orphan retired reports' R2 objects. Web suite 641 passed / 4 skipped; tsc + eslint clean. The reviewer's two residual notes (mutable `audioKey` read outside the transaction; queue drain throughput on a full batch) are recorded under that item, not fixed. |
 | 2026-10-26 | **Deployed.** `develop` pushed (`5701ce9..624f362`) and both Vercel projects built from it; live `/api/health` reports `version: 624f362`. `20261026120000_user_last_seen_at` was applied over `DIRECT_URL` **before** the webapp build finished (`prisma migrate status` → "Database schema is up to date"), which was the documented ordering requirement. Post-deploy checks: public health body is the new `{ok,status,version,checkedAt}`; `/api/health/detail` answers `401 {error:"Not authorised",code:"UNAUTHORIZED"}`; `/dashboard` and `/admin` 307 to `/login`; `/sample`, `/privacy`, `/login`, `/reset-password`, `/forgot-password` 200; `POST /api/account/sessions` is the only method (GET 405, by design). `/pricing` 404 is pre-existing — the route does not exist in this app. Engine project deployed successfully; `engine.cosmicsaju.com` does not resolve, so `ENGINE_URL` points at the Vercel-generated host. |
+| 2026-11-22 | GitHub secrets added; `73c2fc2` installs the engine in the smoke job. Run `45052474213`: sweep + dispatch pass, smoke 14/15 (DOUBLE_GLOSS). Fixed the compat DOUBLE_GLOSS causes (P5-compat-heading-gloss + `(annual luck)` + `(Unfavorable Element)`); compat goldens regenerated and reviewed. |

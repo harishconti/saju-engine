@@ -622,8 +622,8 @@ def _practical_guidance(report: CompatReport, name_a: str, name_b: str) -> List[
             "**Your major-luck (대운) directions diverge** — life's large phases "
             "arrive on different timing tracks for the two of you. Be more "
             "deliberate about timing joint decisions: for any wedding year, "
-            "relocation, or major purchase, overlay both partners' 세운 (annual "
-            "luck) and pick a window that is favorable for both, not just one. "
+            "relocation, or major purchase, overlay both partners' 세운 "
+            "and pick a window that is favorable for both, not just one. "
             "*(see knowledge/11-gunghap.md §H)*"
         )
 
@@ -742,8 +742,8 @@ def _daeun_callout(report: CompatReport) -> List[str]:
         "the two of you enter life's large phases on different timing tracks. "
         "Years that feel expansive for one can coincide with a contraction "
         "phase for the other. For any time-bound decision (wedding year, "
-        "relocation, major purchase), overlay both partners' 세운 (annual "
-        "luck) rather than reading either chart alone.",
+        "relocation, major purchase), overlay both partners' 세운 "
+        "rather than reading either chart alone.",
         "",
         "*see knowledge/11-gunghap.md §H*",
         "",
@@ -770,7 +770,7 @@ def _next_steps(name_a: str, name_b: str, compact: bool = False) -> List[str]:
         "the full natal portrait (Day Master strength, 용신, 대운 timeline, "
         "and career / relationship / health tendencies) that this compat "
         "reading draws on.",
-        "- **Year-ahead couple overlay** — a 세운 (annual luck) overlay for "
+        "- **Year-ahead couple overlay** — a 세운 overlay for "
         "both partners across the next 12 months, flagging synchronized "
         "favorable and cautionary windows for joint decisions.",
         "- **MP3 audio summary** — this compatibility reading narrated for the "
@@ -1035,7 +1035,7 @@ def _deep_report_lines(
         "see knowledge/11-gunghap.md §J",
     ))
     lines.extend(_sub_system_block(
-        "Year-Branch Zodiac Pair (띠)", "띠 궁합 (支 宮合)",
+        "Year-Branch Zodiac Pair (띠)", "띠 궁합",
         report.year_branch,
         "see knowledge/11-gunghap.md §K",
     ))

@@ -571,6 +571,22 @@ def _preceding_text(parts: List[str]) -> str:
     return " ".join(reversed(collected))
 
 
+# Only the -our stems that occur in report copy; a blanket "our"->"or" would
+# also fold "four" onto "for" and "hour" onto "hor".
+_BRITISH_OUR = re.compile(r"(fav|col|hon|behavi|lab|neighb|sav|vig|hum)our")
+
+
+def _normalise_spelling(word: str) -> str:
+    """Fold British -our onto American -or for redundancy comparison.
+
+    The glossary spells "Unfavourable Element (忌神)" while the Hanja map spells
+    the term "Unfavorable Element"; without this fold the parenthetical looks
+    like a new phrase and survives as a duplicate gloss. Comparison only — the
+    rendered output keeps the author's spelling.
+    """
+    return _BRITISH_OUR.sub(r"\1or", word)
+
+
 def _gloss_redundant(parts: List[str], phrase: str) -> bool:
     """Does the translation repeat something just written?
 
@@ -579,9 +595,11 @@ def _gloss_redundant(parts: List[str], phrase: str) -> bool:
     "Companion" — so a suffix test dropped the Hanja and printed "Companion" twice
     for two different terms. Any of the previous few words counts.
     """
+    strip_chars = ",.!?;:()[]\u2019\"'"
+
     def words_of(text: str, *, min_length: int) -> set:
-        return {w.strip(",.!?;:()[]\u2019\"'") for w in re.split(r"[\s-]+", text.casefold())
-                if len(w.strip(",.!?;:()[]\u2019\"'")) >= min_length}
+        words = (w.strip(strip_chars) for w in re.split(r"[\s-]+", text.casefold()))
+        return {_normalise_spelling(w) for w in words if len(w) >= min_length}
 
     preceding = words_of(_preceding_text(parts), min_length=1)
     words = words_of(phrase, min_length=3)
@@ -595,9 +613,9 @@ def _ends_with(parts: List[str], phrase: str) -> bool:
     same statement twice, and the hyphen was hiding it.
     """
     strip_chars = ",.!?;:()[]\u2019\"\'"
-    preceding = [w.strip(strip_chars)
+    preceding = [_normalise_spelling(w.strip(strip_chars))
                  for w in re.split(r"[\s-]+", _preceding_text(parts).casefold())]
-    words = [w.strip(strip_chars)
+    words = [_normalise_spelling(w.strip(strip_chars))
              for w in re.split(r"[\s-]+", phrase.casefold()) if w.strip(strip_chars)]
     return bool(words) and len(words) <= len(preceding) and preceding[-len(words):] == words
 
@@ -885,7 +903,23 @@ def translate_inline(
     # Collapse a term followed by its own translation in parens, which the
     # placeholder dedup above cannot see when the parenthetical was Hanja
     # (e.g. "Direct Officer (正官)" -> "Direct Officer (Direct Officer)").
-    out = re.sub(r"\b([A-Za-z][\w-]*(?: [\w-]+){0,3}) \((\1)\)", r"\1", out, flags=re.I)
+    # Compare through the spelling fold so an American gloss of a British term
+    # ("Unfavourable Element (Unfavorable Element)") is collapsed too.
+    def _drop_repeated_parenthetical(m: "re.Match") -> str:
+        # The head regex matches from the leftmost word, so compare the gloss
+        # against the head's *last* words: "the Direct Officer (Direct Officer)"
+        # must collapse as well as "Direct Officer (Direct Officer)".
+        head, inner = m.group(1), m.group(2)
+        head_words = _normalise_spelling(head.casefold()).split()
+        inner_words = _normalise_spelling(inner.casefold()).split()
+        if len(inner_words) <= len(head_words) and head_words[-len(inner_words):] == inner_words:
+            return head
+        return m.group(0)
+
+    out = re.sub(
+        r"\b([A-Za-z][\w-]*(?: [\w-]+){0,3}) \(([A-Za-z][\w-]*(?: [\w-]+){0,3})\)",
+        _drop_repeated_parenthetical, out, flags=re.I,
+    )
     # Collapse runs of spaces from the substitution.
     out = re.sub(r"  +", " ", out)
     out = re.sub(r" \.", ".", out)

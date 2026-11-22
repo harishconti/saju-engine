@@ -148,7 +148,7 @@ In 십신 cross-reading, each partner is classified as a specific 십신 of the 
 
 *see knowledge/11-gunghap.md §G*
 
-> **⚠️ Watch out for — 대운 방향 상이 (diverging major-luck directions):** the two of you enter life's large phases on different timing tracks. Years that feel expansive for one can coincide with a contraction phase for the other. For any time-bound decision (wedding year, relocation, major purchase), overlay both partners' 세운 — the theme of a single year *(see knowledge/08-luck-pillars.md)* (annual luck) rather than reading either chart alone.
+> **⚠️ Watch out for — 대운 방향 상이 (diverging major-luck directions):** the two of you enter life's large phases on different timing tracks. Years that feel expansive for one can coincide with a contraction phase for the other. For any time-bound decision (wedding year, relocation, major purchase), overlay both partners' 세운 — the theme of a single year *(see knowledge/08-luck-pillars.md)* rather than reading either chart alone.
 
 *see knowledge/11-gunghap.md §H*
 
@@ -182,7 +182,7 @@ Day Masters: A=Yin, B=Yang. Opposite polarity — complementary dynamic. Union p
 
 *see knowledge/11-gunghap.md §J*
 
-## Year-Branch Zodiac Pair (띠) — 띠 궁합 (支 宮合)
+## Year-Branch Zodiac Pair (띠) — 띠 궁합
 
 **Score:** -3 / 3  (Yellow Flag)
 
@@ -278,7 +278,7 @@ The basic reading above evaluates the natal composite across the classical eleve
 - **Day-stem combination (일간합) is absent.** Attraction must build through shared activities, not first-meeting chemistry — the day-branch layer (below) is your primary anchor. *(see knowledge/11-gunghap.md §A)*
 - **쌍화개 (both have 화개):** both partners carry a Canopy overlay — spiritual / aesthetic affinity is high, but emotional distance can creep in. Schedule deliberate emotional connection time. *(see knowledge/11-gunghap.md §I)*
 - **Yin-Yang polarity is complementary** — opposite Day-Master polarity, a classic complementary dynamic. Honor the differences rather than trying to smooth them out. *(see knowledge/11-gunghap.md §J)*
-- **Your major-luck (대운) directions diverge** — life's large phases arrive on different timing tracks for the two of you. Be more deliberate about timing joint decisions: for any wedding year, relocation, or major purchase, overlay both partners' 세운 (annual luck) and pick a window that is favorable for both, not just one. *(see knowledge/11-gunghap.md §H)*
+- **Your major-luck (대운) directions diverge** — life's large phases arrive on different timing tracks for the two of you. Be more deliberate about timing joint decisions: for any wedding year, relocation, or major purchase, overlay both partners' 세운 and pick a window that is favorable for both, not just one. *(see knowledge/11-gunghap.md §H)*
 
 ## Closing Note (맺음말)
 
@@ -291,7 +291,7 @@ This reading reflects the classical 권인성·곽임성·정봉재·송기영 K
 This 두 분 궁합 reading is a static, whole-life composite. To go deeper:
 
 - **Individual deep-dive reading** for Lux and for Kiran — the full natal portrait (Day Master strength, 용신, 대운 timeline, and career / relationship / health tendencies) that this compat reading draws on.
-- **Year-ahead couple overlay** — a 세운 (annual luck) overlay for both partners across the next 12 months, flagging synchronized favorable and cautionary windows for joint decisions.
+- **Year-ahead couple overlay** — a 세운 overlay for both partners across the next 12 months, flagging synchronized favorable and cautionary windows for joint decisions.
 - **MP3 audio summary** — this compatibility reading narrated for the two of you to listen to together.
 
 Ask for any of these as a follow-up.

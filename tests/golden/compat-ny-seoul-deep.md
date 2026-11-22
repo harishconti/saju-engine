@@ -148,7 +148,7 @@ In 십신 cross-reading, each partner is classified as a specific 십신 of the 
 
 *see knowledge/11-gunghap.md §G*
 
-> **⚠️ Watch out for — 대운 방향 상이 (diverging major-luck directions):** the two of you enter life's large phases on different timing tracks. Years that feel expansive for one can coincide with a contraction phase for the other. For any time-bound decision (wedding year, relocation, major purchase), overlay both partners' 세운 — the theme of a single year *(see knowledge/08-luck-pillars.md)* (annual luck) rather than reading either chart alone.
+> **⚠️ Watch out for — 대운 방향 상이 (diverging major-luck directions):** the two of you enter life's large phases on different timing tracks. Years that feel expansive for one can coincide with a contraction phase for the other. For any time-bound decision (wedding year, relocation, major purchase), overlay both partners' 세운 — the theme of a single year *(see knowledge/08-luck-pillars.md)* rather than reading either chart alone.
 
 *see knowledge/11-gunghap.md §H*
 
@@ -180,7 +180,7 @@ Day Masters: A=Yin, B=Yin. Same polarity — similar wavelength, can drift into 
 
 *see knowledge/11-gunghap.md §J*
 
-## Year-Branch Zodiac Pair (띠) — 띠 궁합 (支 宮合)
+## Year-Branch Zodiac Pair (띠) — 띠 궁합
 
 **Score:** +0 / 3  (Soft)
 
@@ -276,7 +276,7 @@ The basic reading above evaluates the natal composite across the classical eleve
 - **Day-branch clash (일지 육충) is present** — a classical hard indicator. Workable, but the relationship benefits from explicit communication rhythms: a weekly 'check-in' beats ad-hoc resolution. *(see knowledge/11-gunghap.md §B4)*
 - **Ten-god cross-pattern is a classical caution.** Both partners tend to apply the same relational pattern (e.g. both authoritative, both critical). Conscious asymmetry helps: take turns leading and following. *(see knowledge/11-gunghap.md §G)*
 - **Identical Yin-Yang polarity (same wavelength).** Easy resonance, but the 권인성 school warns it can go 편의-stale — protect differentiation and avoid drifting into parallel rather than intertwined lives. *(see knowledge/11-gunghap.md §J)*
-- **Your major-luck (대운) directions diverge** — life's large phases arrive on different timing tracks for the two of you. Be more deliberate about timing joint decisions: for any wedding year, relocation, or major purchase, overlay both partners' 세운 (annual luck) and pick a window that is favorable for both, not just one. *(see knowledge/11-gunghap.md §H)*
+- **Your major-luck (대운) directions diverge** — life's large phases arrive on different timing tracks for the two of you. Be more deliberate about timing joint decisions: for any wedding year, relocation, or major purchase, overlay both partners' 세운 and pick a window that is favorable for both, not just one. *(see knowledge/11-gunghap.md §H)*
 
 ## Closing Note (맺음말)
 
@@ -289,7 +289,7 @@ This reading reflects the classical 권인성·곽임성·정봉재·송기영 K
 This 두 분 궁합 reading is a static, whole-life composite. To go deeper:
 
 - **Individual deep-dive reading** for Nova and for Seo — the full natal portrait (Day Master strength, 용신, 대운 timeline, and career / relationship / health tendencies) that this compat reading draws on.
-- **Year-ahead couple overlay** — a 세운 (annual luck) overlay for both partners across the next 12 months, flagging synchronized favorable and cautionary windows for joint decisions.
+- **Year-ahead couple overlay** — a 세운 overlay for both partners across the next 12 months, flagging synchronized favorable and cautionary windows for joint decisions.
 - **MP3 audio summary** — this compatibility reading narrated for the two of you to listen to together.
 
 Ask for any of these as a follow-up.
