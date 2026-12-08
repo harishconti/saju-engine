@@ -1,0 +1,4 @@
+{
+  "allow_commands": ["grep", "echo", "sed -n", "find", "git worktree list"],
+  "limits": { "max_turns": 40, "max_minutes": 35 }
+}
