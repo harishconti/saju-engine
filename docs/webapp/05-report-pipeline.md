@@ -335,7 +335,7 @@ token would otherwise turn the service into an arbitrary-URL PUT primitive:
 - a body cap (`SAJU_MAX_REQUEST_BYTES`, default 2 MB) and pydantic bounds on every field.
 
 Errors: `503 UPLOAD_URL_NOT_ALLOWED` / `UPLOAD_URL_INSECURE` / `UPLOAD_URL_INVALID` /
-`UPLOAD_PATH_NOT_ALLOWED` / `UPLOAD_HOSTS_UNCONFIGURED` — all deployment/caller faults, so all 503
+`UPLOAD_PATH_NOT_ALLOWED` / `UPLOAD_BUCKET_UNCONFIGURED` / `UPLOAD_HOSTS_UNCONFIGURED` — all deployment/caller faults, so all 503
 and all retryable. The error never echoes the URL, which carries a signature.
 See [14 — Security](14-security.md) §3.
 

@@ -53,7 +53,8 @@ jobs:
             -H "Authorization: Bearer $CRON_SECRET" \
             "$APP_URL/api/cron/sla")"
           echo "HTTP $http_code"
-          cat "$RUNNER_TEMP/sla-sweep.json"; echo
+          # Body stays out of the public log; it may carry identifiers.
+          echo "body bytes: $(wc -c < "$RUNNER_TEMP/sla-sweep.json")"
           if [ "$http_code" -lt 200 ] || [ "$http_code" -ge 300 ]; then
             echo "::error::SLA sweep returned HTTP $http_code"
             exit 1
@@ -106,7 +107,7 @@ jobs:
             -H "Authorization: Bearer $CRON_SECRET" \
             "$APP_URL/api/cron/dispatch")"
           echo "HTTP $http_code"
-          cat "$RUNNER_TEMP/dispatch.json"; echo
+          echo "body bytes: $(wc -c < "$RUNNER_TEMP/dispatch.json")"
           if [ "$http_code" -lt 200 ] || [ "$http_code" -ge 300 ]; then
             echo "::error::job dispatch returned HTTP $http_code"
             exit 1

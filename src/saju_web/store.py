@@ -183,6 +183,7 @@ class IntakeStore:
         params.append(intake_id)
         conn = self._conn()
         try:
+            # `sets` holds only the hard-coded "col=?" literals appended above.
             cur = conn.execute(f"UPDATE intake SET {', '.join(sets)} WHERE id=?", params)
             conn.commit()
             if cur.rowcount == 0:

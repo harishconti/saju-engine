@@ -90,7 +90,7 @@ export const POST = handle(async (req: Request) => {
 |---|---|---|---|
 | `POST` | `/api/orders` | user | Create an order. Returns a checkout URL for paid tiers. **Rejects the free tier** with `422 TIER_NOT_ORDERABLE` — the snapshot has its own path. Requires `Idempotency-Key`, and requires `adultConfirmed: true` (an absent field is a refusal — see [10](10-privacy-and-compliance.md) §Minors) |
 | `GET` | `/api/orders` | user | List own orders |
-| `GET` | `/api/orders/{id}` | user | Read one |
+| `GET` | `/api/orders/{id}` | user | Read one (not implemented yet; use the list route) |
 | `POST` | `/api/orders/{id}/checkout` | user | Re-issue a hosted checkout for an unpaid order (abandoned first attempt) |
 
 > **Tier storage convention.** `Order.tier` and `Report.tier` hold the **engine** tier (`sample`,
@@ -129,13 +129,13 @@ All admin routes require `role = ADMIN` and additionally check that the actor's 
 | `POST` | `/api/admin/reports/{id}/audio` | Prepare or retry the audio summary (TTS). Normally queued automatically at approval |
 | `POST` | `/api/admin/reports/{id}/audio/upload` | **Begin a manual audio upload** → `{ uploadUrl, key, expiresIn }`. Presigned because a ~10 MB MP3 is far past a function body limit; the browser PUTs straight to R2. `409 NO_ORDER` for a report with no order |
 | `PATCH` | `/api/admin/reports/{id}/audio/upload` | **Confirm it** — re-derives the key (never trusts the one sent), verifies with `HeadObject`, marks the audio `READY`, and emails the client if the report is already delivered. `403 KEY_MISMATCH`, `409 UPLOAD_NOT_FOUND`, `422 EMPTY_UPLOAD` |
-| `POST` | `/api/admin/orders/{id}/refund` | Record a refund; cancel or leave the report |
+| `POST` | `/api/admin/orders/{id}/refund` | Record a refund; cancel or leave the report (not implemented yet; refunds arrive through the `refund.succeeded` webhook) |
 
 ### Webhooks
 
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
-| `POST` | `/api/webhooks/dodo` | HMAC signature | `order_created` → paid + enqueue; `order_refunded` → refunded |
+| `POST` | `/api/webhooks/dodo` | HMAC signature | `payment.succeeded` → paid + enqueue; `payment.failed` / `payment.cancelled` → failed; `refund.succeeded` → refunded |
 | `POST` | `/api/webhooks/resend` | signature | Bounce/complaint → update `Delivery` |
 
 ### Operations

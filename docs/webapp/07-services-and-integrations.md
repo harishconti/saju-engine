@@ -593,8 +593,9 @@ presigned URL is its only write capability — so an empty allowlist fails close
 segment. Set `SAJU_UPLOAD_HOSTS` on `saju-report-engine` to that host (production:
 `saju-engine-dev.{account_id}.r2.cloudflarestorage.com`). `R2_ENDPOINT` (the account origin) also
 works, because the engine accepts exactly one bucket label in front of the endpoint host — set one or
-both. `SAJU_UPLOAD_BUCKET` (optional) pins the bucket as the first path segment (path-style) or the
-first host label (virtual-hosted), and `SAJU_MAX_REQUEST_BYTES` caps the body (default 2 MB). See
+both. `SAJU_UPLOAD_BUCKET` pins the bucket as the first path segment (path-style) or the
+first host label (virtual-hosted); it is required whenever the `R2_ENDPOINT` suffix match is used,
+otherwise the engine answers `UPLOAD_BUCKET_UNCONFIGURED`. Also `SAJU_MAX_REQUEST_BYTES` caps the body (default 2 MB). See
 [14 — Security](14-security.md) §3–4.
 
 ### CORS

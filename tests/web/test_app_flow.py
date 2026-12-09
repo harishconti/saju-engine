@@ -402,7 +402,8 @@ def test_requeue_pending_recovers_received_and_stale_generating(app_mod):
 
 
 def test_render_slots_bound_concurrency(app_mod, monkeypatch):
-    import threading, time
+    import threading
+    import time
     import saju_web.jobs as jobs
     monkeypatch.setattr(jobs, "RENDER_SLOTS", threading.BoundedSemaphore(1))
     cur = {"n": 0, "max": 0}

@@ -253,7 +253,7 @@ SAJU_UPLOAD_HOSTS=saju-engine-dev.«account_id».r2.cloudflarestorage.com
 R2_ENDPOINT=https://«account_id».r2.cloudflarestorage.com
 # Optional: pin the bucket. It is accepted as the first path segment (path-style) or the first
 # host label (virtual-hosted), matching the form the presigned URL actually uses.
-SAJU_UPLOAD_BUCKET=«optional: saju-engine-dev»
+SAJU_UPLOAD_BUCKET=«required with R2_ENDPOINT: saju-engine-dev»
 SAJU_MAX_REQUEST_BYTES=«optional: default 2097152 (2 MB)»
 ```
 

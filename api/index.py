@@ -227,6 +227,7 @@ CONFIGURATION_CODES = frozenset(
         "UPLOAD_URL_INSECURE",
         "UPLOAD_URL_NOT_ALLOWED",
         "UPLOAD_PATH_NOT_ALLOWED",
+        "UPLOAD_BUCKET_UNCONFIGURED",
         "UPLOAD_FAILED",
     }
 )
@@ -267,7 +268,7 @@ def _authorize(authorization: Optional[str]) -> None:
     provided = ""
     if authorization and authorization.lower().startswith("bearer "):
         provided = authorization[7:].strip()
-    if not provided or not hmac.compare_digest(provided, expected):
+    if not provided or not hmac.compare_digest(provided.encode("utf-8"), expected.encode("utf-8")):
         raise _http(503, "ENGINE_UNAUTHORIZED", "Unauthorized")
 
 
@@ -353,6 +354,11 @@ def _validate_upload_url(url: str) -> Optional[str]:
         return "UPLOAD_URL_INSECURE"
     if not _is_allowed_host(host, hosts):
         return "UPLOAD_URL_NOT_ALLOWED"
+
+    # The endpoint-suffix match admits any bucket on the account, so it needs a pinned bucket.
+    bucket_pinned = bool((os.environ.get("SAJU_UPLOAD_BUCKET") or "").strip())
+    if host not in hosts and not bucket_pinned:
+        return "UPLOAD_BUCKET_UNCONFIGURED"
 
     # Path-style carries the bucket as the first path segment; virtual-hosted as the first label.
     bucket = (os.environ.get("SAJU_UPLOAD_BUCKET") or "").strip()

@@ -423,7 +423,9 @@ def requeue_pending(store: IntakeStore = None, files_dir: Path = None, spawn=Non
            if r["status"] == "received"
            or (r["status"] == "generating" and is_stale(r["updated_at"]))]
     for iid in ids:
-        fn = (lambda i=iid: generate_draft(store, i, files_dir))
+        def fn(i=iid):
+            return generate_draft(store, i, files_dir)
+
         if spawn is not None:
             spawn(fn)
         else:

@@ -33,7 +33,8 @@ def test_likely_jonggyeok_follows_dominant_element():
 
 
 def test_dominant_element_on_every_special_form_incl_alias():
-    import json, pathlib
+    import json
+    import pathlib
     fx = json.loads((pathlib.Path(__file__).parent / "validation/fixtures/patterns.json").read_text())
     inp = next(e for e in fx if e["id"] == "jong-종식상-1998")["input"]
     forms = compute_chart(**inp, name="alias").patterns["special_forms"]
@@ -44,7 +45,8 @@ def test_dominant_element_on_every_special_form_incl_alias():
 
 def test_possible_jonggyeok_keeps_eokbu_resolution():
     # the pinned chart comes from the patterns fixture, not guessed dates
-    import json, pathlib
+    import json
+    import pathlib
     fx = json.loads((pathlib.Path(__file__).parent / "validation/fixtures/patterns.json").read_text())
     inp = next(e for e in fx if e["id"] == "jong-visible-bigyeop-possible-종관-1938")["input"]
     chart = compute_chart(**inp, name="possible")
@@ -77,7 +79,8 @@ def test_chart_without_patterns_still_resolves():
 
 
 def _fixture_chart(fixture_id):
-    import json, pathlib
+    import json
+    import pathlib
     fx = json.loads((pathlib.Path(__file__).parent / "validation/fixtures/patterns.json").read_text())
     return compute_chart(**next(e for e in fx if e["id"] == fixture_id)["input"], name=fixture_id)
 

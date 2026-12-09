@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual as nodeTimingSafeEqual } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { ZodError } from "zod";
 
@@ -165,10 +165,11 @@ export async function parseJson<S extends { parse: (v: unknown) => unknown }>(
 
 /** Constant-time string comparison for shared secrets. */
 export function timingSafeEqual(a: string | null, b: string | null): boolean {
-  if (!a || !b || a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
+  if (!a || !b) return false;
+  // Equal-length digests keep the comparison independent of the secret's length.
+  const ha = createHash("sha256").update(a).digest();
+  const hb = createHash("sha256").update(b).digest();
+  return nodeTimingSafeEqual(ha, hb);
 }
 
 /** Extracts a maintenance secret from either header convention. */

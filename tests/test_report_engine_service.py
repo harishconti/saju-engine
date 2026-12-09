@@ -108,6 +108,12 @@ def test_health_requires_a_token():
     assert exc.value.status_code == 503
     assert exc.value.detail["code"] == "ENGINE_UNAUTHORIZED"
 
+    # A non-ASCII token must be refused like any wrong one, not crash compare_digest.
+    with pytest.raises(HTTPException) as exc:
+        health(authorization="Bearer tökén")
+    assert exc.value.status_code == 503
+    assert exc.value.detail["code"] == "ENGINE_UNAUTHORIZED"
+
 
 def test_health_fails_closed_when_unconfigured(monkeypatch):
     monkeypatch.delenv("ENGINE_SERVICE_TOKEN", raising=False)
@@ -683,12 +689,22 @@ def test_the_r2_endpoint_allows_virtual_hosted_bucket_urls(monkeypatch):
     # endpoint, not a path segment. Setting R2_ENDPOINT alone must cover those URLs.
     monkeypatch.delenv("SAJU_UPLOAD_HOSTS", raising=False)
     monkeypatch.setenv("R2_ENDPOINT", "https://account.r2.cloudflarestorage.com")
+    monkeypatch.setenv("SAJU_UPLOAD_BUCKET", "bucket")
     assert _validate_upload_url("https://bucket.account.r2.cloudflarestorage.com/x.pdf") is None
     assert _validate_upload_url("https://a.b.account.r2.cloudflarestorage.com/x.pdf") == (
         "UPLOAD_URL_NOT_ALLOWED"
     )
     assert _validate_upload_url("https://bucket.other.r2.cloudflarestorage.com/x.pdf") == (
         "UPLOAD_URL_NOT_ALLOWED"
+    )
+
+
+def test_endpoint_suffix_match_requires_a_pinned_bucket(monkeypatch):
+    monkeypatch.delenv("SAJU_UPLOAD_HOSTS", raising=False)
+    monkeypatch.delenv("SAJU_UPLOAD_BUCKET", raising=False)
+    monkeypatch.setenv("R2_ENDPOINT", "https://account.r2.cloudflarestorage.com")
+    assert _validate_upload_url("https://any.account.r2.cloudflarestorage.com/x.pdf") == (
+        "UPLOAD_BUCKET_UNCONFIGURED"
     )
 
 

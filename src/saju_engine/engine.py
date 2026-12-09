@@ -151,7 +151,7 @@ def _derive_branch_relationships(chart: Chart):
         chart.three_punishments.append(("子", "卯", "—", "Water-Wood punishment (子卯刑)"))
 
 
-def _build_daeun(chart: Chart, n_periods: int = 8, utc_offset: float = 9.0) -> list[DaeunPeriod]:
+def _build_daeun(chart: Chart, n_periods: int = 8, *, utc_offset: float) -> list[DaeunPeriod]:
     if not chart.gender:
         return []
     # N-2 (2026-09-26 audit): a 절기 is an absolute instant, and the calendar's
