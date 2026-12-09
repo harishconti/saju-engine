@@ -342,7 +342,7 @@ def test_career_and_luck_cycle_are_premium_tiers():
     assert "## Career Transition Timing — Decade by Decade" in career
     assert "Sources & Limits" in career
     # The module's own h1 title block is replaced by the tier cover (one h1).
-    assert sum(1 for l in career.splitlines() if l.startswith("# ")) == 1
+    assert sum(1 for ln in career.splitlines() if ln.startswith("# ")) == 1
 
     luck = generate_premium_report(chart, tier="luck-cycle")
     assert "Luck Cycle & Lifetime Decade Roadmap" in luck
@@ -1058,7 +1058,7 @@ def test_avoid_watch_field_is_populated_for_a_balanced_chart():
     )
     assert chart.strength_assessment["verdict"] == "balanced"
     report = generate_premium_report(chart, tier="deep")
-    line = next(l for l in report.splitlines() if l.startswith("- **Avoid / Watch:**"))
+    line = next(ln for ln in report.splitlines() if ln.startswith("- **Avoid / Watch:**"))
     assert line != "- **Avoid / Watch:** —"
     assert "Fire" in line and "Earth" in line and "Wood" in line
 
@@ -1087,7 +1087,7 @@ def test_strength_line_states_a_reasoning_not_just_the_verdict():
         longitude=79.4408, utc_offset=5.5,
     )
     report = generate_premium_report(chart, tier="deep")
-    line = next(l for l in report.splitlines() if l.startswith("- **Strength:**"))
+    line = next(ln for ln in report.splitlines() if ln.startswith("- **Strength:**"))
     assert "seasonal-strength reading; a full classical analysis" not in line
     # 巳 is Fire (controls Metal) but also hides 庚 Metal (중기) and 戊 Earth
     # (여기), so the element-relation baseline reads "mixed", not depleted.
@@ -1163,7 +1163,7 @@ def test_daeun_starting_age_note_is_independent_of_use_solar_time():
             longitude=127.0, utc_offset=9.0, use_solar_time=use_solar_time,
         )
         report = generate_premium_report(chart, tier="deep")
-        notes.append(next(l for l in report.splitlines() if "대운수" in l))
+        notes.append(next(ln for ln in report.splitlines() if "대운수" in ln))
     assert notes[0] == notes[1]
 
 
@@ -1190,7 +1190,7 @@ def test_auspicious_dates_not_truncated_to_five():
     from saju_engine.premium_report import _ReportContext, _section_auspicious_dates
     ctx = _ReportContext(_harish_chart_for_dates(), tier="deep", generation_date="2026-09-20")
     lines = _section_auspicious_dates(ctx)
-    data_rows = [l for l in lines if l.startswith("| 20")]
+    data_rows = [ln for ln in lines if ln.startswith("| 20")]
     assert len(data_rows) > 5, f"expected more than the old 5-date cap: {len(data_rows)} rows"
 
 
@@ -1201,7 +1201,7 @@ def test_auspicious_dates_exclude_harm_and_break_not_just_clash():
     from saju_engine.premium_report import _ReportContext, _section_auspicious_dates
     ctx = _ReportContext(_harish_chart_for_dates(), tier="deep", generation_date="2026-09-20")
     lines = _section_auspicious_dates(ctx)
-    data_rows = [l for l in lines if l.startswith("| 20")]
+    data_rows = [ln for ln in lines if ln.startswith("| 20")]
     for row in data_rows:
         pillar = row.split("|")[2].strip()  # e.g. "庚子 (Robber)"
         branch = pillar[1]
@@ -1263,7 +1263,7 @@ def test_monthly_lucky_dates_not_capped_at_five_and_has_caveat():
     lines = "\n".join(_section_monthly_lucky_dates(ctx, months_ahead=1))
     assert "Almanac caveat" in lines
     lines2 = _section_monthly_lucky_dates(ctx, months_ahead=2)
-    oct_row = next(l for l in lines2 if l.startswith("| October"))
+    oct_row = next(ln for ln in lines2 if ln.startswith("| October"))
     dates_cell = oct_row.split("|")[2]
     dates = [d.strip() for d in dates_cell.split(",")]
     assert dates == ["5", "6", "14", "26"], f"unexpected dates: {oct_row!r}"
@@ -1303,7 +1303,7 @@ def test_e12_deficient_gisin_is_reconciled_and_companion_decade_named():
     # Fire is both the least-present element and the climate-resolved 기신.
     assert "Fire is also this chart's challenging element (기신)" in report
     # 辛亥 is a 비견 decade — it must not be labelled as if it were 겁재.
-    line = next(l for l in report.splitlines() if "(辛亥" in l and "peer/rival" in l)
+    line = next(ln for ln in report.splitlines() if "(辛亥" in ln and "peer/rival" in ln)
     assert "**비견**" in line
     # Major-luck table shows stem AND branch element (丁未 → Fire / Earth).
     assert "| 丁未 | Fire / Earth |" in report
@@ -1311,7 +1311,7 @@ def test_e12_deficient_gisin_is_reconciled_and_companion_decade_named():
 
 def test_e13_daeun_start_note_gives_calendar_month_and_app_convention():
     report = _harish_deep_report()
-    line = next(l for l in report.splitlines() if "대운수 (starting age)" in l)
+    line = next(ln for ln in report.splitlines() if "대운수 (starting age)" in ln)
     assert "≈ Dec 1992" in line
     assert "대운수 1" in line and "1, 11, 21" in line
 

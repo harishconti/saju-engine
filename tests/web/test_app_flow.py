@@ -381,12 +381,14 @@ def test_requeue_pending_recovers_received_and_stale_generating(app_mod):
     import sqlite3
     from datetime import datetime, timedelta, timezone
     st = app_mod.STORE
-    mk = lambda: st.add_intake(kind="single", tier="essential",
-                               pii={"name": "N", "email": "e@x.io", "main_concern": ""},
-                               birth={"dob": "1990-06-15", "birth_time": "10:00", "location": "Seoul",
-                                      "utc_offset": "9", "timezone": "", "gender": "F"})
+    def mk():
+        return st.add_intake(kind="single", tier="essential",
+                             pii={"name": "N", "email": "e@x.io", "main_concern": ""},
+                             birth={"dob": "1990-06-15", "birth_time": "10:00", "location": "Seoul",
+                                    "utc_offset": "9", "timezone": "", "gender": "F"})
     rec, stale, live, done = mk(), mk(), mk(), mk()
-    st.set_status(stale, "generating"); st.set_status(live, "generating")
+    st.set_status(stale, "generating")
+    st.set_status(live, "generating")
     st.set_status(done, "draft_ready", pdf_path="x")
     old = (datetime.now(timezone.utc) - timedelta(minutes=30)).isoformat()
     with sqlite3.connect(st.db_path) as c:
@@ -411,7 +413,8 @@ def test_render_slots_bound_concurrency(app_mod, monkeypatch):
 
     def slow(*a, **k):
         with lock:
-            cur["n"] += 1; cur["max"] = max(cur["max"], cur["n"])
+            cur["n"] += 1
+            cur["max"] = max(cur["max"], cur["n"])
         time.sleep(0.1)
         with lock:
             cur["n"] -= 1
@@ -419,7 +422,10 @@ def test_render_slots_bound_concurrency(app_mod, monkeypatch):
     monkeypatch.setattr(jobs, "render_single", slow)
     ids = [json_id(run(app_mod, **single())) for _ in range(3)]
     ts = [threading.Thread(target=jobs.generate_draft, args=(app_mod.STORE, i, app_mod.FILES_DIR)) for i in ids]
-    [t.start() for t in ts]; [t.join() for t in ts]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
     assert cur["max"] == 1
 
 

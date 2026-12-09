@@ -358,7 +358,7 @@ def _build_decade_roadmap_svg(rows: list[tuple[str, str, str]]) -> str:
         f'font-family="Helvetica,Arial,sans-serif">Lifetime Decade Roadmap</text>\n'
         + "\n".join(f"  {s}" for s in segments)
         + "\n"
-        + "\n".join(f"  {l}" for l in age_labels)
+        + "\n".join(f"  {ln}" for ln in age_labels)
         + "\n"
         + "\n".join(f"  {s}" for s in legend_segments)
         + "\n</svg>"

@@ -92,8 +92,8 @@ def test_respects_reader_override():
     assert "**Favorable (용신):** Water" in md
     # The Best-Fit table rows must be Water-family domains.
     best = md.split("## Career Archetypes", 1)[1].split("## Concrete", 1)[0]
-    best_fit = [l for l in best.splitlines()
-                if l.startswith("| **Best Fit**")]
+    best_fit = [ln for ln in best.splitlines()
+                if ln.startswith("| **Best Fit**")]
     assert best_fit, "expected Best Fit rows"
     for line in best_fit:
         assert any(d in line for d in ("Strategy & Consulting", "Diplomacy & International Business",

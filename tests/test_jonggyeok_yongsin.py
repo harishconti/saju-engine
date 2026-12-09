@@ -97,7 +97,7 @@ def test_premium_report_explains_follow_without_claiming_reader_review():
     from saju_engine.premium_report import generate_premium_report
     md = generate_premium_report(_fixture_chart("jong-likely-종재-1983"), tier="deep",
                                  generation_date="2026-10-03")
-    why = next(l for l in md.splitlines() if l.startswith("- **Why this element:**"))
+    why = next(ln for ln in md.splitlines() if ln.startswith("- **Why this element:**"))
     assert "following grid (종격)" in why
     assert "does not govern a following grid" in why
     assert "reader has weighed" not in why

@@ -830,8 +830,8 @@ def test_v8_deep_breakdown_max_column_is_self_consistent_with_composite():
     from saju_engine.compat_report import generate_compat_report
     report = generate_compat_report(MAHESH, VP, "Mahesh", "Vishnu Priya", tier="deep")
     # Only the verdict-table rows (Sub-System | Korean | Score | Max | Verdict)
-    table_rows = [l for l in report.splitlines()
-                  if l.startswith("| ") and l.count("|") == 6 and "Sub-System" not in l]
+    table_rows = [ln for ln in report.splitlines()
+                  if ln.startswith("| ") and ln.count("|") == 6 and "Sub-System" not in ln]
     numeric_max = [int(r.split("|")[4]) for r in table_rows if r.split("|")[4].strip().lstrip("+-").isdigit()]
     assert sum(numeric_max) == 100, (
         f"visible Max column sums to {sum(numeric_max)}, not the composite's 100"

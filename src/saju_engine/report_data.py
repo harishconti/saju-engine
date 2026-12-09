@@ -128,7 +128,7 @@ _STEM_EN = {
 
 
 # ── Stem imagery profile (used in the Day Master Portrait section) ────────
-from .stem_profiles import _STEM_PROFILE as _STEM_PROFILE
+from .stem_profiles import _STEM_PROFILE as _STEM_PROFILE  # noqa: E402
 
 # ── Five Element organ / system mapping (classical, not medical advice) ──────
 # source: knowledge/15-health-and-body.md § 오행 → Organ Systems

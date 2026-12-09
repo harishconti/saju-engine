@@ -123,9 +123,9 @@ vercel env add TURNSTILE_MODE production   # value: enforce
 4. **CSRF is implicit**, not asserted: Neon Auth cookies + JSON-only mutation routes + `form-action
    'self'` + no CORS. Pin the cookie's `SameSite`/`Secure` attributes in a test before calling it
    covered.
-5. **No security scanning in CI** — no `npm audit`, `pip-audit`, secret scan, Dependabot or CodeQL.
-   Dependencies are clean *today*; nothing keeps them that way. Python dependencies are also `>=`
-   (no upper pins).
+5. **Dependency scanning is partial.** CI runs `pip-audit` (blocking) and `npm audit` (advisory
+   until the better-auth / `@neondatabase/auth` upgrade lands), and Dependabot opens weekly update
+   PRs. There is still no secret scan or CodeQL, and Python dependencies are floor-pinned only.
 6. **No WAF/DDoS control beyond Vercel's defaults**, and no uptime monitor on `/api/health`.
 7. **No end-to-end auth-gate test.** [12](12-testing.md) describes Playwright specs; none exist, so
    a route added without a guard is not caught automatically.

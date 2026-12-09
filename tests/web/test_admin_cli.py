@@ -98,7 +98,7 @@ def test_list_flags_stale_generating(cli, capsys):
     conn.commit()
     conn.close()
     assert cli.main(["list"]) == 0
-    lines = {l.split("\t")[0]: l for l in capsys.readouterr().out.splitlines()}
+    lines = {ln.split("\t")[0]: ln for ln in capsys.readouterr().out.splitlines()}
     assert "STALE" in lines[str(iid)]
     assert "STALE" not in lines[str(fresh)]
 
@@ -117,7 +117,7 @@ def test_list_flags_stale_received(cli, capsys):
     fresh = _add(cli)[1]
     _age(store, iid, 16)
     assert cli.main(["list"]) == 0
-    lines = {l.split("\t")[0]: l for l in capsys.readouterr().out.splitlines()}
+    lines = {ln.split("\t")[0]: ln for ln in capsys.readouterr().out.splitlines()}
     assert "STALE" in lines[str(iid)] and "STALE" not in lines[str(fresh)]
 
 

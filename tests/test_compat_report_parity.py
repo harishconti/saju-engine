@@ -42,11 +42,11 @@ def test_compat_element_table_matches_natal_element_balance():
 
 
 # ── S2 follow-up: compat labels must not print mismatched percentages ──────
-import re
+import re  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from saju_engine.compat import compat_combined_elements, compat_yongshin
+from saju_engine.compat import compat_combined_elements, compat_yongshin  # noqa: E402
 
 _PAIRS = [
     ((1990, 6, 15, 10, "M"), (1992, 3, 20, 14, "F")),

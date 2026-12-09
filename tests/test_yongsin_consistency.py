@@ -115,7 +115,7 @@ def test_override_flows_into_compat_display():
     assert "**Favorable element (용신):** Earth" in snap_a
 
 
-from types import SimpleNamespace
+from types import SimpleNamespace  # noqa: E402
 
 
 def _fake_chart(verdict, month_branch, candidate_favorable, candidate_supporting):
@@ -352,7 +352,7 @@ def test_reader_override_rederives_gisin_from_override():
 def test_balanced_temperate_report_marks_yongsin_provisional():
     from saju_engine.premium_report import generate_premium_report
     report = generate_premium_report(_c(1980, 3), tier="deep")
-    line = next(l for l in report.splitlines() if l.startswith("- **Favorable Element:**"))
+    line = next(ln for ln in report.splitlines() if ln.startswith("- **Favorable Element:**"))
     assert "provisional — requires reader confirmation" in line
 
 

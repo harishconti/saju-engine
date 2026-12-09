@@ -165,8 +165,9 @@ def _build_daeun(chart: Chart, n_periods: int = 8, *, utc_offset: float) -> list
     time_to_use = chart.birth_time or "00:00"
     try:
         hh, mm = (int(x) for x in time_to_use.split(":"))
-    except (ValueError, AttributeError):
-        hh, mm = 0, 0
+    except (ValueError, AttributeError) as exc:
+        # Guessing 00:00 could move the birth across a 절기 instant and shift the start age.
+        raise ValueError(f"birth_time must be HH:MM, got {chart.birth_time!r}") from exc
     return D.compute_daeun(
         year_stem=chart.year.stem,
         month_stem=chart.month.stem,
