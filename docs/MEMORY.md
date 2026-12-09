@@ -21,7 +21,7 @@
   `compute_chart` input validation (`utc_offset`, integer types, implausible-geocode guard, strict
   `birth_time` for 대운), full-ruff in CI, `pip-audit` + Dependabot. Suite **2,062 passed / 5 skipped
   / 13 xfailed**; web **641 passed / 4 skipped**; `ruff check` clean.
-  **Open, owner decisions:** nonce CSP (A-12), compat score clamping at 100 (A-13), 辰/戌 climate
+  **Open, owner decisions:** nonce CSP (A-12, best done with the better-auth upgrade), compat score clamping at 100 (A-13), 辰/戌 climate
   gate (A-14), `better-auth` / `@neondatabase/auth` upgrade. Engine validation rules are in
   `docs/openwiki/architecture/engine.md`; security residuals in `docs/webapp/14-security.md`.
 

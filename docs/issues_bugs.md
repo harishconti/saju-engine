@@ -1015,11 +1015,11 @@ re-derived from first principles and diffed against the code.
 | A-09 | A misspelt city fuzzy-geocoded to a namesake abroad ("Atlantis" gave -80.1 degrees against UTC+9), shifting solar time ~14 hours and flipping the day pillar with only a stderr warning | FIXED: `_reject_implausible_geocode` refuses a geocode more than 60 degrees from the offset meridian unless `longitude` is passed |
 | A-10 | A malformed birth time silently became 00:00 for the 대운 start age | FIXED: `_build_daeun` raises |
 | A-11 | `_build_daeun` defaulted `utc_offset=9.0`, able to reintroduce the KST bug | FIXED: required keyword |
-| A-12 | CSP `script-src` still allows `'unsafe-inline'` | OPEN: a nonce CSP needs the proxy to cover every page plus dynamic rendering; not verifiable without a browser |
+| A-12 | CSP `script-src` still allows `'unsafe-inline'` | OPEN: a nonce CSP needs a proxy that covers every page plus dynamic rendering, and `proxy.ts` delegates protected routes to the Neon/better-auth middleware, whose response would not carry the nonce request header; do it together with the better-auth upgrade |
 | A-13 | Compat composite is `50 + raw_total` clamped; the scored weights sum to 100, so raw spans -100..+100 and ~1.4% of sampled pairs saturate at 100 (none at 0). The old comment claimed a different anchor | DOCUMENTED: comment corrected; changing the formula would move delivered client scores, so it is an owner decision |
 | A-14 | `climate.is_climate_extreme` returns True for every 辰/戌 month regardless of chart temperature, which is looser than the N-6 principle used for other months | OPEN / owner decision: either add a temperature test or cite a source; the docstring discloses it |
-| A-15 | City geocoding (via `sajupy`) needs the network; when it fails the chart silently falls back to the standard meridian (stderr warning only) | OPEN: pass `longitude` for deterministic results; consider surfacing a chart-level flag |
-| A-16 | `compat_score(c, c)` (same chart twice) is not flagged | OPEN / low: no same-person rule |
+| A-15 | City geocoding (via `sajupy`) needs the network; when it fails the chart silently falls back to the standard meridian (stderr warning only) | DOCUMENTED: the engine service already requires an explicit `longitude` (E2), so only library/CLI callers can hit the fallback, and `sajupy` prints a warning there; see the engine architecture page |
+| A-16 | `compat_score(c, c)` (same chart twice) is not flagged | WON'T FIX: identical birth data is legitimate (twins), so there is no same-person rule or error |
 | A-17 | Engine overlays default to today's date (`engine.py`, `daeun.py:saju_age`); pass `reference_*` for reproducible output | DOCUMENTED |
 
 Verified correct (no action): 60 納音 sequence, 空亡 xun table, 五虎遁, 12신살 triads, 도화/역마/화개,
@@ -1027,6 +1027,13 @@ Verified correct (no action): 60 納音 sequence, 空亡 xun table, 五虎遁, 1
 for annual and monthly luck, day pillar (JDN mod 60, 300 random dates), swap symmetry of compat
 scores (3,540 pairs), historical Korean and Indian UTC offsets. The 홍염 table matches
 `knowledge/11-gunghap.md` (a Korean-school variant of the commonly cited list, not a bug).
+
+Also checked and clean: hour-pillar cross-check against `sajupy` (400 random datetimes, no solar
+correction). All 18 differences were either the documented 자시 day rollover at 23:00 or `sajupy`
+being date-granular at a 절기 (e.g. 한로 1978 fell at 00:31 on Oct 9, so Oct 8 is still 辛酉; the
+engine's `year_month_correction` is right and `sajupy` is not). Webapp: every route that reads a
+body validates it (zod or an explicit parser), every route has an auth, secret, signature or
+public-by-design guard, and `safeNext` rejects protocol-relative, backslash and encoded variants.
 
 ## Change Log
 
