@@ -27,6 +27,11 @@ keerthana = compute_chart(name="Keerthana", gender="F", year=1996, month=10, day
 # Prethivika — 19 Mar 1993, 03:17 IST, Pondicherry (DD/MM/1993 per the bio-data).
 prethivika = compute_chart(name="Prethivika", gender="F", year=1993, month=3, day=19, hour=3, minute=17,
                            longitude=79.8083, utc_offset=5.5, **REF)
+# Lokeswari — 22 Nov 1999, 17:30–18:30 IST (bio-data gives a range), Tirupati.
+# All four pillars (己卯/乙亥/戊寅/辛酉) are identical across the window; the
+# midpoint 18:00 is used.
+lokeswari = compute_chart(name="Lokeswari", gender="F", year=1999, month=11, day=22, hour=18, minute=0,
+                          longitude=79.4192, utc_offset=5.5, **REF)
 # NOTE: harish_vinothini is intentionally absent — Vinothini's birth date, time
 # and place are not on record (only her four pillars), so the engine cannot
 # rebuild her chart. Her existing .md is left as-is (see docs/issues_bugs.md).
@@ -41,6 +46,7 @@ jobs = [
     ("harish_priyanka_1998", harish, priyanka_1998, "Harish", "Priyanka", {}, "2026-10-07"),
     ("harish_keerthana", harish, keerthana, "Harish", "Keerthana", {}, "2026-10-17"),
     ("harish_prethivika", harish, prethivika, "Harish", "Prethivika", {}, "2026-10-22"),
+    ("harish_lokeswari", harish, lokeswari, "Harish", "Lokeswari", {}, "2026-12-09"),
 ]
 for slug, a, b, na, nb, ov, gd in jobs:
     for tier, suffix in (("basic", ""), ("deep", "_deep")):

@@ -71,5 +71,6 @@ for t in basic deep; do
   compat harish_priyanka_1998 Harish Priyanka "4 June 1992, 03:10 IST" "12 July 1998, 21:43 IST" 辛 庚 $t
   compat harish_keerthana Harish Keerthana "4 June 1992, 03:10 IST" "3 October 1996, 09:35 IST" 辛 癸 $t
   compat harish_prethivika Harish Prethivika "4 June 1992, 03:10 IST" "19 March 1993, 03:17 IST" 辛 己 $t
+  compat harish_lokeswari Harish Lokeswari "4 June 1992, 03:10 IST" "22 November 1999, 18:00 IST (17:30–18:30 window)" 辛 戊 $t
 done
 echo "done: web readings written beside every canonical report"
