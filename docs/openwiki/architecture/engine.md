@@ -25,6 +25,28 @@ engine.compute_chart(name, gender, year, month, day, hour, minute,
     │     └── prose_fillers.py ──▶ engine-drafted paragraph fragments
 ```
 
+## Input validation
+
+`engine._validate_input` is the single gate for library callers (the CLI has its own friendlier
+checks in `cli_validators.py`). It raises `ValueError` for: a year outside 1900-2100; a non-integer
+(or bool) year, month, day, hour or minute; hour outside 0-23 and minute outside 0-59; a gender
+other than `M`/`F`/`None`; a longitude outside -180..180 or NaN; a `utc_offset` outside -12..14;
+and an unknown convention or `star_anchor`. An impossible date such as 2023-02-30 is rejected by
+the calendar lookup.
+
+Two guards go beyond range checks:
+
+- **Implausible geocode.** City geocoding can fuzzy-match a namesake on another continent (a
+  misspelt "Atlantis" resolves to Florida). `_reject_implausible_geocode` raises when a geocoded
+  longitude is more than 60 degrees from `utc_offset * 15`, unless the caller passes `longitude`
+  explicitly. Geocoding needs the network; when it fails the engine falls back to the standard
+  meridian with a stderr warning, so pass `longitude` when results must be reproducible.
+- **Birth time for 대운.** `_build_daeun` requires `utc_offset` and raises on a malformed
+  `birth_time` rather than assuming 00:00, which could cross a 절기 instant and move the start age.
+
+Overlays (current age, annual/monthly/daily luck) default to today's date; pass `reference_year`,
+`reference_month` and `reference_day` for reproducible output.
+
 ## Key modules
 
 | Module | Responsibility |

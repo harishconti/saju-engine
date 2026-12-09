@@ -183,6 +183,30 @@ def _build_daeun(chart: Chart, n_periods: int = 8, *, utc_offset: float) -> list
     )
 
 
+# A correct (city, utc_offset) pair is never this far apart: even China's width is ~60 degrees
+# across one zone. A larger gap means the geocoder fuzzy-matched the wrong place (e.g. a
+# misspelt city resolving to a namesake on another continent), which would shift solar time by
+# hours and can flip the day pillar.
+_MAX_GEOCODE_MERIDIAN_GAP_DEG = 60.0
+
+
+def _reject_implausible_geocode(
+    raw: dict, city: Optional[str], user_longitude: Optional[float], utc_offset: float
+) -> None:
+    info = raw.get("solar_correction") or {}
+    if not city or user_longitude is not None or info.get("longitude_source") != "geocoded":
+        return
+    geocoded = info.get("longitude")
+    if geocoded is None:
+        return
+    gap = abs((geocoded - utc_offset * 15.0 + 180.0) % 360.0 - 180.0)
+    if gap > _MAX_GEOCODE_MERIDIAN_GAP_DEG:
+        raise ValueError(
+            f"city {city!r} resolved to longitude {geocoded:.1f}, {gap:.0f} degrees from the "
+            f"UTC{utc_offset:+g} meridian; check the spelling or pass longitude explicitly"
+        )
+
+
 def _validate_input(
     year: int,
     month: int,
@@ -193,8 +217,16 @@ def _validate_input(
     longitude: Optional[float],
     convention: str,
     star_anchor: str = "day",
+    utc_offset: float = 9.0,
 ) -> None:
     """Raise ValueError for inputs outside sane ranges."""
+    for label, value in (("year", year), ("month", month), ("day", day),
+                         ("hour", hour), ("minute", minute)):
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise ValueError(f"{label} must be an integer, got {value!r}")
+    if (isinstance(utc_offset, bool) or not isinstance(utc_offset, (int, float))
+            or not (-12 <= utc_offset <= 14)):
+        raise ValueError(f"utc_offset must be a number from -12 to 14, got {utc_offset!r}")
     if not (1900 <= year <= 2100):
         raise ValueError(f"year {year} is outside the 1900–2100 ephemeris range")
     if not (1 <= month <= 12):
@@ -255,7 +287,8 @@ def compute_chart(
     major-luck, annual-luck, monthly-luck, and daily-luck overlays. They default
     to the day `compute_chart` is called.
     """
-    _validate_input(year, month, day, hour, minute, gender, longitude, convention, star_anchor)
+    _validate_input(year, month, day, hour, minute, gender, longitude, convention, star_anchor,
+                    utc_offset)
     today = date.today()
     ref_year = reference_year or today.year
     ref_month = reference_month or today.month
@@ -270,6 +303,8 @@ def compute_chart(
         early_zi_time=early_zi_time,
         korean_yazi=korean_yazi,
     )
+
+    _reject_implausible_geocode(raw, city, longitude, utc_offset)
 
     # If city was geocoded, use the returned longitude for the chart record.
     effective_longitude = longitude

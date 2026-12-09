@@ -1564,9 +1564,10 @@ def compat_score(
     # visible so the client sees the union element distribution without
     # double-counting the 용신 alignment in the composite.
     raw_total = sum(subs[k].score for k in subs if k != "combined_elements")
-    # Weights sum to 100; raw_total can be negative or > 100 due to bonuses.
-    # Normalize into 0–100.
-    # Anchor: raw=0 → 50, raw=100 → 100, raw=-50 → 0. Linear.
+    # The scored weights (all but combined_elements) sum to 100, so raw_total spans -100..+100.
+    # Normalize into 0–100: 50 + raw_total, clamped, i.e. raw=0 → 50, raw >= +50 → 100 and
+    # raw <= -50 → 0. About 1% of pairs reach the +50 ceiling; the formula is left as published
+    # because changing it would move delivered client scores (docs/issues_bugs.md, Audit 2026-12-09).
     normalized = round(max(0, min(100, 50 + raw_total)))
     band = _band_for(normalized)
 

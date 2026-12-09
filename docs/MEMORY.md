@@ -12,7 +12,18 @@
 - **License:** MIT
 - **Stack:** Python 3.10+, `sajupy==0.2.0` (pinned 2026-09-26 — see N-17 below; was `>=0.2.0`), `reportlab>=4.1`, optional `playwright`, optional `fastapi`/`uvicorn`.
 
-## Current State (last updated 2026-10-26)
+## Current State (last updated 2026-12-09)
+
+- **2026-12-09 independent re-audit** (engine, service, webapp, CI) recorded as "Audit 2026-12-09"
+  (A-01 – A-17) in `docs/issues_bugs.md`. Fixed: engine-service auth crash on non-ASCII tokens,
+  mandatory `SAJU_UPLOAD_BUCKET` with `R2_ENDPOINT`, timing-safe secret compare, CI log leak,
+  `npm audit` regressions (except `better-auth`, deferred by the owner), `cryptography` floor,
+  `compute_chart` input validation (`utc_offset`, integer types, implausible-geocode guard, strict
+  `birth_time` for 대운), full-ruff in CI, `pip-audit` + Dependabot. Suite **2,062 passed / 5 skipped
+  / 13 xfailed**; web **641 passed / 4 skipped**; `ruff check` clean.
+  **Open, owner decisions:** nonce CSP (A-12), compat score clamping at 100 (A-13), 辰/戌 climate
+  gate (A-14), `better-auth` / `@neondatabase/auth` upgrade. Engine validation rules are in
+  `docs/openwiki/architecture/engine.md`; security residuals in `docs/webapp/14-security.md`.
 
 - **2026-10-01 audit fully worked through (2026-10-02 → 10-04), all merged to `develop`, not pushed.**
   Suite **1,794 passed / 5 skipped / 14 xfailed**; validation gate **315 checks (PASS 306,

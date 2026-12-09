@@ -996,6 +996,38 @@ in `docs/MEMORY.md`.
 - A single-profile soft delete leaves that person's birth data in retained job payloads until the
   90-day purge; whole-account erasure nulls them immediately.
 
+## Audit 2026-12-09 (independent engine + service re-audit)
+
+Scope: the Python engine, the engine service (`api/index.py`), the intake app, the Next.js webapp
+and CI. Baseline before the work: 2,051 Python tests and 641 web tests passing. Engine tables were
+re-derived from first principles and diffed against the code.
+
+| ID | Finding | Status |
+|----|---------|--------|
+| A-01 | Engine service: a non-ASCII bearer token crashed `hmac.compare_digest` (500, not 503) | FIXED `d63ef47` |
+| A-02 | Engine service: the R2 endpoint-suffix match allowed any bucket on the account unless `SAJU_UPLOAD_BUCKET` was set; it is now required (`UPLOAD_BUCKET_UNCONFIGURED`) | FIXED `d63ef47` |
+| A-03 | Webapp secret compare leaked the secret's length; now compares SHA-256 digests | FIXED `d63ef47` |
+| A-04 | SLA sweep workflow printed raw API response bodies to public CI logs | FIXED `d63ef47` |
+| A-05 | `npm audit` regressed from 0 to 10 production findings; `next`, `ws`, `happy-dom`, `vitest` upgraded | FIXED `d63ef47`; the 6 left are the `better-auth` / `@neondatabase/auth` family and their `zod` pin, deliberately deferred |
+| A-06 | `docs/webapp/03-api-spec.md` listed `GET /orders/{id}` and the admin refund route (neither exists) and the wrong webhook event names | FIXED `d63ef47` (marked not implemented) |
+| A-07 | No dependency scanning in CI; `cryptography>=41` allowed versions with open advisories | FIXED `6cf89a4` (`pip-audit` blocking, `npm audit` advisory, Dependabot, floor `>=46.0.6`) |
+| A-08 | `compute_chart` accepted `utc_offset=99`, bool/float/str date parts (cryptic `TypeError` or a silent wrong chart) | FIXED: `_validate_input` raises a clear `ValueError` |
+| A-09 | A misspelt city fuzzy-geocoded to a namesake abroad ("Atlantis" gave -80.1 degrees against UTC+9), shifting solar time ~14 hours and flipping the day pillar with only a stderr warning | FIXED: `_reject_implausible_geocode` refuses a geocode more than 60 degrees from the offset meridian unless `longitude` is passed |
+| A-10 | A malformed birth time silently became 00:00 for the 대운 start age | FIXED: `_build_daeun` raises |
+| A-11 | `_build_daeun` defaulted `utc_offset=9.0`, able to reintroduce the KST bug | FIXED: required keyword |
+| A-12 | CSP `script-src` still allows `'unsafe-inline'` | OPEN: a nonce CSP needs the proxy to cover every page plus dynamic rendering; not verifiable without a browser |
+| A-13 | Compat composite is `50 + raw_total` clamped; the scored weights sum to 100, so raw spans -100..+100 and ~1.4% of sampled pairs saturate at 100 (none at 0). The old comment claimed a different anchor | DOCUMENTED: comment corrected; changing the formula would move delivered client scores, so it is an owner decision |
+| A-14 | `climate.is_climate_extreme` returns True for every 辰/戌 month regardless of chart temperature, which is looser than the N-6 principle used for other months | OPEN / owner decision: either add a temperature test or cite a source; the docstring discloses it |
+| A-15 | City geocoding (via `sajupy`) needs the network; when it fails the chart silently falls back to the standard meridian (stderr warning only) | OPEN: pass `longitude` for deterministic results; consider surfacing a chart-level flag |
+| A-16 | `compat_score(c, c)` (same chart twice) is not flagged | OPEN / low: no same-person rule |
+| A-17 | Engine overlays default to today's date (`engine.py`, `daeun.py:saju_age`); pass `reference_*` for reproducible output | DOCUMENTED |
+
+Verified correct (no action): 60 納音 sequence, 空亡 xun table, 五虎遁, 12신살 triads, 도화/역마/화개,
+천을귀인, 지장간 ordering, 12운성 starts, equation of time, 대운 direction, 입춘 and 절기 boundaries
+for annual and monthly luck, day pillar (JDN mod 60, 300 random dates), swap symmetry of compat
+scores (3,540 pairs), historical Korean and Indian UTC offsets. The 홍염 table matches
+`knowledge/11-gunghap.md` (a Korean-school variant of the commonly cited list, not a bug).
+
 ## Change Log
 
 | Date | Change |
@@ -1025,3 +1057,4 @@ in `docs/MEMORY.md`.
 | 2026-10-26 | Post-merge backlog item 1 FIXED (`61e3588`): `retireInactiveProfiles` writes its `ObjectDeletion` rows inside the retirement transaction, closing the crash window that could orphan retired reports' R2 objects. Web suite 641 passed / 4 skipped; tsc + eslint clean. The reviewer's two residual notes (mutable `audioKey` read outside the transaction; queue drain throughput on a full batch) are recorded under that item, not fixed. |
 | 2026-10-26 | **Deployed.** `develop` pushed (`5701ce9..624f362`) and both Vercel projects built from it; live `/api/health` reports `version: 624f362`. `20261026120000_user_last_seen_at` was applied over `DIRECT_URL` **before** the webapp build finished (`prisma migrate status` → "Database schema is up to date"), which was the documented ordering requirement. Post-deploy checks: public health body is the new `{ok,status,version,checkedAt}`; `/api/health/detail` answers `401 {error:"Not authorised",code:"UNAUTHORIZED"}`; `/dashboard` and `/admin` 307 to `/login`; `/sample`, `/privacy`, `/login`, `/reset-password`, `/forgot-password` 200; `POST /api/account/sessions` is the only method (GET 405, by design). `/pricing` 404 is pre-existing — the route does not exist in this app. Engine project deployed successfully; `engine.cosmicsaju.com` does not resolve, so `ENGINE_URL` points at the Vercel-generated host. |
 | 2026-11-22 | GitHub secrets added; `73c2fc2` installs the engine in the smoke job. Run `45052474213`: sweep + dispatch pass, smoke 14/15 (DOUBLE_GLOSS). Fixed the compat DOUBLE_GLOSS causes (P5-compat-heading-gloss + `(annual luck)` + `(Unfavorable Element)`); compat goldens regenerated and reviewed. |
+| 2026-12-09 | Independent re-audit of engine, service, webapp and CI recorded as "Audit 2026-12-09" (A-01 – A-17). Fixed A-01 – A-11 in `d63ef47`, `6cf89a4` and the follow-up engine-validation commit; A-12, A-14 – A-16 left OPEN, A-13 and A-17 documented. Suite 2,062 passed / 5 skipped / 13 xfailed. |
