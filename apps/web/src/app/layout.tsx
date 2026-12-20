@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import "./globals.css";
+
+// Cloudflare Web Analytics site token for cosmicsaju.com. It is public by design (it ships in the
+// page HTML). The site is DNS-only on Cloudflare (Vercel serves it directly), so Cloudflare's
+// auto-install never sees the traffic and the beacon has to be loaded here. Production only, so
+// previews and local dev don't count as visits.
+const cfBeaconToken = "5b10e6d0c1c045d9865df39c1be4db31";
+const loadCfBeacon = process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://cosmicsaju.com"),
@@ -58,6 +66,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             NOTE: this component returns null on the server and injects its tag in a client effect,
             so it never appears in the page source. Do not "fix" its absence there. */}
         <Analytics />
+        {/* Cloudflare Web Analytics: cookieless. Its hosts are allowed in next.config.ts's CSP. */}
+        {loadCfBeacon && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );
