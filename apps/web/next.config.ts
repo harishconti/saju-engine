@@ -17,6 +17,10 @@ const turnstileHosts = "https://challenges.cloudflare.com https://*.challenges.c
 // `font-src` the font files themselves; without both, the three brand faces silently fall back.
 const googleFontsCss = "https://fonts.googleapis.com";
 const googleFontsFiles = "https://fonts.gstatic.com";
+// Cloudflare Web Analytics, loaded by app/layout.tsx in production. `script-src` covers
+// beacon.min.js and `connect-src` the page-view report it posts. Without them it fails silently.
+const cfInsightsScript = "https://static.cloudflareinsights.com";
+const cfInsightsReport = "https://cloudflareinsights.com";
 const isProd = process.env.NODE_ENV === "production";
 
 /**
@@ -33,11 +37,11 @@ const isProd = process.env.NODE_ENV === "production";
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${turnstileHosts}${isProd ? "" : " 'unsafe-eval'"}`,
+  `script-src 'self' 'unsafe-inline' ${turnstileHosts} ${cfInsightsScript}${isProd ? "" : " 'unsafe-eval'"}`,
   `style-src 'self' 'unsafe-inline' ${googleFontsCss}`,
   `img-src 'self' data: blob: ${r2}`,
   `font-src 'self' data: ${googleFontsFiles}`,
-  `connect-src 'self' ${r2} https://api.resend.com ${turnstileHosts}`,
+  `connect-src 'self' ${r2} https://api.resend.com ${turnstileHosts} ${cfInsightsReport}`,
   `frame-src 'self' blob: ${r2} ${turnstileHosts}`,
   "object-src 'none'",
   "base-uri 'self'",
