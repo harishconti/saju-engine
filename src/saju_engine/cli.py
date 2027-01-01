@@ -12,6 +12,7 @@ import sys
 from datetime import datetime
 
 from .cli_validators import utc_offset_float
+from . import report_primitives as RP
 from .engine import compute_chart
 from .premium_report import generate_premium_report
 from .skeleton import generate_skeleton
@@ -32,12 +33,15 @@ def _parse_date(s: str) -> tuple[int, int, int]:
         raise argparse.ArgumentTypeError(f"date must be YYYY-MM-DD, got {s!r}") from exc
 
 
-def _parse_time(s: str) -> tuple[int, int]:
+def _parse_time(s: str) -> tuple[int, int] | None:
+    """(hour, minute), or None for "unknown"."""
+    if s.strip().lower() == "unknown":
+        return None
     try:
         dt = datetime.strptime(s, "%H:%M")
         return dt.hour, dt.minute
     except ValueError as exc:
-        raise argparse.ArgumentTypeError(f"time must be HH:MM, got {s!r}") from exc
+        raise argparse.ArgumentTypeError(f"time must be HH:MM or 'unknown', got {s!r}") from exc
 
 
 def _positive_int(s: str) -> int:
@@ -78,7 +82,8 @@ def _build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--date", required=True, type=_parse_date,
                     help="Birth date as YYYY-MM-DD.")
     ap.add_argument("--time", required=True, type=_parse_time,
-                    help="Birth time as HH:MM (24-hour clock).")
+                    help="Birth time as HH:MM (24-hour clock), or 'unknown' to read three "
+                         "pillars without an hour.")
     ap.add_argument("--gender", choices=["M", "F"], default=None,
                     help="Gender (M/F). Needed for major-luck (대운) direction.")
     ap.add_argument("--city", default=None,
@@ -141,7 +146,7 @@ def _table(chart) -> str:
     lines = [
         f"Name:        {chart.name or '-'}",
         f"Gender:      {chart.gender or '-'}",
-        f"Born:        {chart.birth_date} {chart.birth_time}",
+        f"Born:        {chart.birth_date} {chart.birth_time_label}",
     ]
     if chart.effective_date and chart.effective_date != chart.birth_date:
         lines.append(f"Effective:   {chart.effective_date}  (day-pillar date after solar/zi adjustment)")
@@ -150,7 +155,7 @@ def _table(chart) -> str:
         "",
         "Four Pillars:",
         "  Year   Month   Day     Hour",
-        f"  {chart.year.combined:<6}  {chart.month.combined:<6}  {chart.day.combined:<6}  {chart.hour.combined:<6}",
+        "".join(f"  {cell:<6}" for cell in RP.pillar_cells(chart, lambda p: p.combined)),
         "",
         f"Day Master:  {chart.day_master} ({chart.day_master_info.get('element')} {chart.day_master_info.get('polarity')})",
         "",
@@ -173,7 +178,7 @@ def _table(chart) -> str:
 def _run(args, stdout, stderr, *, deprecated_alias_used: bool = False) -> int:
     """Execute the requested command; write output to the provided streams."""
     year, month, day = args.date
-    hour, minute = args.time
+    hour, minute = args.time or (12, 0)
 
     # N-13: resolve the UTC offset from an IANA --timezone (historical + DST
     # aware) when given, else the numeric --utc-offset. Neither is defaulted.
@@ -196,6 +201,7 @@ def _run(args, stdout, stderr, *, deprecated_alias_used: bool = False) -> int:
             gender=args.gender,
             year=year, month=month, day=day,
             hour=hour, minute=minute,
+            time_known=args.time is not None,
             city=args.city,
             longitude=args.longitude,
             utc_offset=utc_offset,

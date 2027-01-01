@@ -124,7 +124,7 @@ def validate(
             and not _BIRTH_TIME_RE.search(letter)):
         problems.append(Problem(
             "MISSING_BIRTH_TIME_NOTE",
-            "the chart is a knife-edge birth time and the letter does not mention it"))
+            "the birth time is unknown or on an hour edge and the letter does not mention it"))
 
     lowered = letter.casefold()
     for phrase in _BANNED_PHRASES:

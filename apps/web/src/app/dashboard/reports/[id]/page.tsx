@@ -11,7 +11,7 @@ import {
 } from "@/components/viz";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { elementCountsFrom, parseChartSummary } from "@/lib/chart";
+import { elementCountsFrom, profileChart } from "@/lib/chart";
 import { describeBirth } from "@/lib/birth";
 import {
   AUDIO_STATUS_HELP,
@@ -44,7 +44,7 @@ export default async function ReportDetailPage({ params }: { params: Promise<{ i
   if (!report) notFound();
 
   const tier = tierFor(report.kind, report.tier);
-  const chart = parseChartSummary(report.profileA.chartJson);
+  const chart = profileChart(report.profileA);
   const counts = elementCountsFrom(chart);
   const canDownload = report.status === "DELIVERED";
 

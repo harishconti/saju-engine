@@ -33,8 +33,8 @@ export default function TermsPage() {
       <p>
         Saju depends entirely on the birth date, time, and place. Where your recorded time is uncertain, or
         sits close to a two-hour branch boundary or a solar-term boundary, the reading will say so and mark
-        the affected pillar as lower-confidence. We surface those cases rather than silently guessing. If
-        you gave us incorrect details, we will regenerate once at no charge if you tell us promptly.
+        the affected pillar as lower-confidence. If you tell us the birth time is unknown, the reading leaves
+        the hour pillar out. We surface those cases rather than silently guessing. If you gave us incorrect details, we will regenerate once at no charge if you tell us promptly.
       </p>
 
       <h2>Reviews and delivery</h2>

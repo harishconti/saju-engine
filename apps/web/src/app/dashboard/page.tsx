@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { after } from "next/server";
 import { Alert, buttonClasses, Card, CardContent, EmptyState, PageHeader, Stat } from "@/components/ui";
 import { NewOrderButton } from "@/components/dashboard/shell";
 import { ReportRow } from "@/components/dashboard/report-row";
@@ -11,7 +12,8 @@ import {
 } from "@/components/viz";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { elementCountsFrom, parseChartSummary } from "@/lib/chart";
+import { elementCountsFrom, isNoonGuessChart, profileChart } from "@/lib/chart";
+import { computeAndStoreChart } from "@/lib/chart-compute";
 import { describeBirth } from "@/lib/birth";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +38,8 @@ export default async function DashboardOverview() {
   ]);
 
   const primary = profiles.find((p) => p.isDefault) ?? profiles[0] ?? null;
-  const chart = primary ? parseChartSummary(primary.chartJson) : null;
+  const chart = primary ? profileChart(primary) : null;
+  if (primary && isNoonGuessChart(primary)) after(() => computeAndStoreChart(primary.id));
   const counts = chart ? elementCountsFrom(chart) : null;
 
   const firstName = user.name.split(" ")[0];

@@ -11,6 +11,8 @@
  * so the client can compute the same "latest acceptable date" the server enforces.
  */
 
+import { lunarToSolar } from "./lunar";
+
 /** The minimum age for a reading, in years. */
 export const MIN_READING_AGE_YEARS = 1;
 
@@ -72,60 +74,56 @@ function toIso(y: number, m: number, d: number): string {
   return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
+export type DateParts = { y: number; m: number; d: number; dayFirst: boolean };
+
 /**
- * Parse a typed date.
+ * Read a typed date into year, month and day without asking whether the day exists, because a lunar
+ * date such as 30 February is real. `null` means the text is not in a shape we accept.
  *
  * Accepted: `YYYY-MM-DD`, and `D/M/YYYY`, `M/D/YYYY`, `D-M-YYYY`, `D.M.YYYY` (and two-digit
  * day/month). ISO is unambiguous by definition. For the separated forms the day/month order is
  * read from the numbers themselves — a first part above 12 can only be a day, a second part above
  * 12 can only be a month — and **when both could be either, the day comes first**, which is the
- * order a South-Asian bio-data uses. The field echoes the parsed date, so a wrong guess is
- * visible and can be corrected rather than silently stored.
+ * order a South-Asian bio-data uses.
  */
-export function parseTypedBirthDate(input: string): ParsedBirthDate {
+export function readDateParts(input: string): DateParts | null {
   const raw = input.trim();
-  if (!raw) return { ok: false, error: "Please enter your date of birth." };
-
   const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw);
-  if (iso) {
-    const y = Number(iso[1]);
-    const m = Number(iso[2]);
-    const d = Number(iso[3]);
-    if (!isRealDate(y, m, d)) return { ok: false, error: "That date doesn't exist. Check the day and month." };
-    return { ok: true, iso: toIso(y, m, d), dayFirst: false };
-  }
+  if (iso) return { y: Number(iso[1]), m: Number(iso[2]), d: Number(iso[3]), dayFirst: false };
 
   const sep = /^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})$/.exec(raw);
-  if (sep) {
-    const a = Number(sep[1]);
-    const b = Number(sep[2]);
-    const y = Number(sep[3]);
-    let day: number;
-    let month: number;
-    let dayFirst: boolean;
-    if (a > 12) {
-      day = a;
-      month = b;
-      dayFirst = true;
-    } else if (b > 12) {
-      day = b;
-      month = a;
-      dayFirst = false;
-    } else {
-      day = a;
-      month = b;
-      dayFirst = true;
-    }
-    if (!isRealDate(y, month, day)) {
-      return { ok: false, error: "That date doesn't exist. Check the day and month." };
-    }
-    return { ok: true, iso: toIso(y, month, day), dayFirst };
-  }
+  if (!sep) return null;
+  const a = Number(sep[1]);
+  const b = Number(sep[2]);
+  const y = Number(sep[3]);
+  return a <= 12 && b > 12 ? { y, m: a, d: b, dayFirst: false } : { y, m: b, d: a, dayFirst: true };
+}
 
-  return {
-    ok: false,
-    error: "Use YYYY-MM-DD, or DD/MM/YYYY (for example 19/03/1993).",
-  };
+/**
+ * Parse a typed solar date. The field echoes the parsed date, so a wrong guess about the day/month
+ * order is visible and can be corrected rather than silently stored.
+ */
+export function parseTypedBirthDate(input: string): ParsedBirthDate {
+  if (!input.trim()) return { ok: false, error: "Please enter your date of birth." };
+  const parts = readDateParts(input);
+  if (!parts) {
+    return { ok: false, error: "Use YYYY-MM-DD, or DD/MM/YYYY (for example 19/03/1993)." };
+  }
+  if (!isRealDate(parts.y, parts.m, parts.d)) {
+    return { ok: false, error: "That date doesn't exist. Check the day and month." };
+  }
+  return { ok: true, iso: toIso(parts.y, parts.m, parts.d), dayFirst: parts.dayFirst };
+}
+
+/** Parse a typed Korean lunar date and give the solar date it falls on. */
+export function parseTypedLunarBirthDate(input: string, leap: boolean): ParsedBirthDate {
+  if (!input.trim()) return { ok: false, error: "Please enter your date of birth." };
+  const parts = readDateParts(input);
+  if (!parts) {
+    return { ok: false, error: "Use YYYY-MM-DD, or DD/MM/YYYY (for example 15/08/1962)." };
+  }
+  const solar = lunarToSolar(parts.y, parts.m, parts.d, leap);
+  return solar.ok ? { ...solar, dayFirst: parts.dayFirst } : solar;
 }
 
 /** "19 March 1993" — the unambiguous echo of a parsed date. */

@@ -142,8 +142,8 @@ Each ranked archetype below is read for *this* chart: what the element family is
 
 ### People Development & Culture (**Possible**)
 
-- **Element family:** None — this family has its own character (*None its elemental nature*, knowledge/12 §Element → Industry Families).
-- **Why it fits your chart:** A **Possible** fit for People Development & Culture: the family runs on **None**, a neutral element for this chart — neither favorable nor unfavorable on its own.
+- **Element family:** no single element — the work mixes several.
+- **Why it fits your chart:** A **Possible** fit for People Development & Culture: the family draws on no single element, so its place here rests on your ten-gods rather than on an element match.
 - **How to use it:** Use People Development & Culture only inside a supporting structure, with the favorable element present to offset it; do not make it the core identity of the work.
 - **Caveat:** The chart is not strongly resourced for this family — do not over-invest career capital in People Development & Culture without a reader's check.
 - **Roles:** HR business partner, coach, talent lead, culture head
@@ -172,7 +172,7 @@ A **hybrid** reading: the chart supports either a structured role with side outp
 
 ### Wealth Pattern
 
-Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Water** and supporting element **Wood** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods are visible in the natal pillars, so earning capacity is rooted in the chart. Use the 대운 and 세운 tables to see when income and value-creation themes surface most clearly. Periods dominated by **Metal** call for conservation rather than expansion.
+Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Water** and supporting element **Wood** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods show on a visible stem, so earning is an open theme of the chart. Use the 대운 and 세운 tables to see when income and value-creation themes surface most clearly. Periods dominated by **Metal** call for conservation rather than expansion.
 
 ### Income Rhythm
 

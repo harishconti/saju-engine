@@ -46,7 +46,11 @@ const FAQ = [
   },
   {
     q: "What if my birth time is unknown?",
-    a: "Say so when you enter your details. The hour pillar becomes genuinely uncertain, and the reading will mark it as lower-confidence rather than quietly assuming a time. You'll still get a useful reading from the year, month, and day pillars.",
+    a: "Say so when you enter your details. The reading then uses your year, month and day pillars and leaves the hour pillar out, rather than quietly assuming a time. It won't cover what the hour pillar describes (later life, children and what you build toward), and it tells you how sure the rest is.",
+  },
+  {
+    q: "What if I only know my lunar birthday?",
+    a: "Tick “This is a Korean lunar date” under the date of birth. We convert it, leap months included, and show you the solar date before you go on.",
   },
   {
     q: "Do you offer a guarantee?",

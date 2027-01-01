@@ -153,8 +153,7 @@ def _charts_at_a_glance(members) -> List[str]:
         top_ko = " / ".join(RP.CLASS_KO.get(t, t) for t in tops) or "—"
         verdict = (c.strength_assessment or {}).get("verdict", "balanced")
         lines.append(
-            f"| {m['name']} | {c.day_master} | {c.year.combined}·{c.month.combined}·"
-            f"{c.day.combined}·{c.hour.combined} | {RP.verdict_label(verdict)} | {fe.element} "
+            f"| {m['name']} | {c.day_master} | {'·'.join(RP.pillar_cells(c, lambda p: p.combined))} | {RP.verdict_label(verdict)} | {fe.element} "
             f"| {fe.supporting} | {fe.unfavorable or '—'} | {top_ko} |"
         )
     lines += [

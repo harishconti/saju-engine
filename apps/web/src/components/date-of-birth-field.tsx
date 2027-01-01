@@ -9,7 +9,10 @@ import {
   isOldEnoughForReading,
   maxBirthDateISO,
   parseTypedBirthDate,
+  parseTypedLunarBirthDate,
+  readDateParts,
 } from "@/lib/birth-date";
+import { leapMonthOf } from "@/lib/lunar";
 
 /**
  * The date-of-birth control.
@@ -25,6 +28,9 @@ import {
  * `.`/`-` separators), **echoes the date it understood** ("19 March 1993") so a misread is
  * visible before anything is saved, and keeps a native date picker behind a calendar button for
  * the people who prefer one.
+ *
+ * People who know only their lunar (음력) birthday can say so: the field converts it, shows the solar
+ * date it falls on, and hands that on. `value` is therefore always solar.
  *
  * The one-year minimum age is enforced by the server (`lib/birth.ts`); here it is a courtesy
  * check plus the `max` the native picker uses.
@@ -47,6 +53,8 @@ export function DateOfBirthField({
   const fieldId = id ?? generatedId;
   const [text, setText] = useState(value ? formatBirthDateForInput(value) : "");
   const [parseError, setParseError] = useState<string | null>(null);
+  const [lunar, setLunar] = useState(false);
+  const [leap, setLeap] = useState(false);
   const nativeRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLInputElement>(null);
 
@@ -58,6 +66,9 @@ export function DateOfBirthField({
       lastValue.current = value;
       setText(value ? formatBirthDateForInput(value) : "");
       setParseError(null);
+      // A value from outside is a solar date.
+      setLunar(false);
+      setLeap(false);
     }
   }, [value]);
 
@@ -71,8 +82,14 @@ export function DateOfBirthField({
   const tooRecent = value !== "" && !isOldEnoughForReading(value);
   const message = error ?? parseError ?? (tooRecent ? birthTooRecentMessage() : undefined);
 
-  function commit(next: string) {
-    const parsed = parseTypedBirthDate(next);
+  // Only a year that repeats the typed month can have been born in its leap month.
+  const typed = lunar ? readDateParts(text) : null;
+  const leapPossible = typed !== null && leapMonthOf(typed.y) === typed.m;
+
+  function commit(next: string, asLunar = lunar, asLeap = leap) {
+    const parts = asLunar ? readDateParts(next) : null;
+    const leapApplies = asLeap && parts !== null && leapMonthOf(parts.y) === parts.m;
+    const parsed = asLunar ? parseTypedLunarBirthDate(next, leapApplies) : parseTypedBirthDate(next);
     if (!parsed.ok) {
       // AU-16: clearing or mistyping used to leave `value` untouched, so the form submitted the
       // date the visitor had just deleted. Emit "" and keep the typed text visible so it can be
@@ -136,17 +153,47 @@ export function DateOfBirthField({
               }
             }}
           />
-          <Button
-            type="button"
-            variant="outline"
-            onClick={openPicker}
-            aria-label="Open the calendar"
-            title="Open the calendar"
-          >
-            📅
-          </Button>
+          {lunar ? null : (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={openPicker}
+              aria-label="Open the calendar"
+              title="Open the calendar"
+            >
+              📅
+            </Button>
+          )}
         </div>
       </Field>
+
+      <label className="flex min-h-6 items-center gap-2 py-1 text-xs text-muted-foreground">
+        <input
+          type="checkbox"
+          className="h-4 w-4 shrink-0 accent-[var(--primary)]"
+          checked={lunar}
+          onChange={(e) => {
+            setLunar(e.target.checked);
+            setLeap(false);
+            if (text.trim() !== "") commit(text, e.target.checked, false);
+          }}
+        />
+        This is a Korean lunar date (음력)
+      </label>
+      {leapPossible ? (
+        <label className="flex min-h-6 items-center gap-2 py-1 text-xs text-muted-foreground">
+          <input
+            type="checkbox"
+            className="h-4 w-4 shrink-0 accent-[var(--primary)]"
+            checked={leap}
+            onChange={(e) => {
+              setLeap(e.target.checked);
+              commit(text, true, e.target.checked);
+            }}
+          />
+          It was the leap month (윤달)
+        </label>
+      ) : null}
 
       {/* The native control, kept in the tree (not `display:none`, which would break
           `showPicker()`) but visually out of the way. Choosing a date here fills the text
@@ -172,7 +219,9 @@ export function DateOfBirthField({
       />
 
       <p id={`${fieldId}-echo`} className="text-xs text-muted-foreground">
-        {value ? (
+        {value && lunar ? (
+          <>That falls on {formatBirthDateForEcho(value)} in the solar calendar, the date your chart will use.</>
+        ) : value ? (
           <>That is {formatBirthDateForEcho(value)}.</>
         ) : (
           <>Type it as DD/MM/YYYY or YYYY-MM-DD, or pick it from the calendar.</>

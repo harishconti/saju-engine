@@ -326,13 +326,35 @@ def _glance_table(chart: Chart, name: str) -> List[str]:
     lines.append("|---|---|---|---|")
     for label, p in [("Year (년주)", chart.year), ("Month (월주)", chart.month),
                      ("Day (일주)", chart.day), ("Hour (시주)", chart.hour)]:
-        lines.append(f"| {label} | {p.stem} | {p.branch} | {p.combined} |")
+        lines.append(f"| {label} | {p.stem} | {p.branch} | {p.combined} |" if p
+                     else f"| {label} | Unknown | Unknown | Unknown |")
     lines.append("")
-    note = _hour_boundary_note(chart, name)
+    note = _birth_time_note(chart, name)
     if note:
         lines.extend(note)
         lines.append("")
     return lines
+
+
+def _birth_time_note(chart: Chart, name: str) -> List[str]:
+    """What a partner should know about their birth data: year animal, and an unknown or edge time."""
+    confirmed = bool((chart.strength_assessment or {}).get("reader_override_favorable"))
+    animal = RP.year_animal_note(chart, name=name)
+    if chart.time_known:
+        note = _hour_boundary_note(chart, name)
+        consequence = RP.hour_edge_consequence(chart, reader_confirmed=confirmed)
+        if note and consequence:
+            note[-1] += f" {consequence}"
+        return note + ([""] if note and animal else []) + animal
+    return animal + ([""] if animal else []) + RP.unknown_time_note(chart, name=name, reader_confirmed=confirmed)
+
+
+def _unknown_time_score_note(*charts: Chart) -> List[str]:
+    """The score's own caveat, printed once however many birth times are missing."""
+    if all(c.time_known for c in charts):
+        return []
+    return ["> The compatibility score is read from the pillars we have. A known birth time could "
+            "move it, sometimes into the next band.", ""]
 
 
 def _hour_boundary_note(chart: Chart, name: str) -> List[str]:
@@ -899,19 +921,16 @@ def _basic_report_lines(
     lines.append("")
     lines.append(f"| Pillar | {name_a} | {name_b} |")
     lines.append("|---|---|---|")
-    for label, pa, pb in [
-        ("Year", chart_a.year, chart_b.year),
-        ("Month", chart_a.month, chart_b.month),
-        ("Day", chart_a.day, chart_b.day),
-        ("Hour", chart_a.hour, chart_b.hour),
-    ]:
-        lines.append(f"| {label} | {pa.combined} | {pb.combined} |")
+    cells = [RP.pillar_cells(c, lambda p: p.combined) for c in (chart_a, chart_b)]
+    for label, pa, pb in zip(RP.PILLAR_LABELS, *cells):
+        lines.append(f"| {label} | {pa} | {pb} |")
     lines.append("")
     for _name, _chart in ((name_a, chart_a), (name_b, chart_b)):
-        _note = _hour_boundary_note(_chart, _name)
+        _note = _birth_time_note(_chart, _name)
         if _note:
             lines.extend(_note)
             lines.append("")
+    lines.extend(_unknown_time_score_note(chart_a, chart_b))
 
     lines.extend(_verdict_block(report, tier="basic"))
     lines.extend(_verdict_narrative(report))
@@ -986,6 +1005,7 @@ def _deep_report_lines(
     lines.append("")
     lines.extend(_glance_table(chart_a, name_a))
     lines.extend(_glance_table(chart_b, name_b))
+    lines.extend(_unknown_time_score_note(chart_a, chart_b))
 
     lines.extend(_verdict_block(report, tier="deep"))
     lines.extend(_verdict_narrative(report))

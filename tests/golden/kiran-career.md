@@ -6,6 +6,8 @@
 
 **Born:** 1983-01-04 · 06:00 · —
 
+> **Year-animal note:** Saju starts each year at 입춘, around 4 February, so this birth belongs to the **1982 壬戌 (Dog)** year. A list that goes by calendar year alone would say Pig.
+
 **Time method:** recorded birth time 06:00 (local clock) corrected to true solar time **05:36** (birthplace 78.0°E vs the 82.5°E zone meridian), -23 min (longitude -18 min + equation of time -5 min). Hour branches follow 2-hour solar windows, so the pillars above use the corrected time.
 
 **Day Master:** Im (Yang Water, 壬水)
@@ -102,8 +104,8 @@ Each ranked archetype below is read for *this* chart: what the element family is
 
 ### Public Affairs & Advocacy (**Good Fit**)
 
-- **Element family:** None — this family has its own character (*None its elemental nature*, knowledge/12 §Element → Industry Families).
-- **Why it fits your chart:** A **Good Fit** for Public Affairs & Advocacy: the family runs on **None**, a neutral element for this chart — neither favorable nor unfavorable on its own. It is well resourced for Public Affairs & Advocacy, just not at the very top of the ranking.
+- **Element family:** no single element — the work mixes several.
+- **Why it fits your chart:** A **Good Fit** for Public Affairs & Advocacy: the family draws on no single element, so its place here rests on your ten-gods rather than on an element match. It is well resourced for Public Affairs & Advocacy, just not at the very top of the ranking.
 - **How to use it:** Treat Public Affairs & Advocacy as a lead second track, or a strong complement to your Best-Fit work.
 - **Caveat:** Strong but not primary — pick Public Affairs & Advocacy deliberately rather than by default, and keep the favorable element in play alongside it.
 - **Roles:** campaigner, policy analyst, public advocate
@@ -142,8 +144,8 @@ Each ranked archetype below is read for *this* chart: what the element family is
 
 ### People Development & Culture (**Possible**)
 
-- **Element family:** None — this family has its own character (*None its elemental nature*, knowledge/12 §Element → Industry Families).
-- **Why it fits your chart:** A **Possible** fit for People Development & Culture: the family runs on **None**, a neutral element for this chart — neither favorable nor unfavorable on its own.
+- **Element family:** no single element — the work mixes several.
+- **Why it fits your chart:** A **Possible** fit for People Development & Culture: the family draws on no single element, so its place here rests on your ten-gods rather than on an element match.
 - **How to use it:** Use People Development & Culture only inside a supporting structure, with the favorable element present to offset it; do not make it the core identity of the work.
 - **Caveat:** The chart is not strongly resourced for this family — do not over-invest career capital in People Development & Culture without a reader's check.
 - **Roles:** HR business partner, coach, talent lead, culture head
@@ -172,7 +174,7 @@ A **hybrid** reading: the chart supports either a structured role with side outp
 
 ### Wealth Pattern
 
-Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Fire** and supporting element **Wood** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods are visible in the natal pillars, so earning capacity is rooted in the chart. Use the 대운 and 세운 tables to see when income and value-creation themes surface most clearly. Periods dominated by **Metal** call for conservation rather than expansion.
+Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Fire** and supporting element **Wood** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods appear only as hidden stems inside a branch, so earning capacity is real but latent and tends to need a deliberate channel. Use the 대운 and 세운 tables to see when income and value-creation themes surface most clearly. Periods dominated by **Metal** call for conservation rather than expansion.
 
 ### Income Rhythm
 

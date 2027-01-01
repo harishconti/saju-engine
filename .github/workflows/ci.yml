@@ -46,7 +46,9 @@ jobs:
 
       - name: Lint
         run: |
-          pip install ruff
+          # Pinned: ruff 0.16 turned on a much larger default rule set, which failed every
+          # pull request here at Lint and so kept pytest from ever running. Raise it on purpose.
+          pip install ruff==0.15.22
           ruff check src tools tests api
 
       - name: Run pytest

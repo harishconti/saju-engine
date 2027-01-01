@@ -339,15 +339,13 @@ def wealth_pattern(ctx) -> str:
     fav = _ctx_get(ctx, "favorable", "—")
     sup = _ctx_get(ctx, "supporting", "—")
     unfav = _ctx_get(ctx, "unfavorable") or "the challenging element"
-    cls = _class_counts(chart)
-    wealth_n = cls.get("Direct Wealth", 0) + cls.get("Indirect Wealth", 0)
-    if wealth_n >= 1:
-        wealth_label = "재성 (Wealth) ten-gods are visible in the natal pillars, so earning capacity is rooted in the chart"
-    else:
-        wealth_label = (
-            "no direct 재성 (Wealth) stem is visible, so wealth is more likely to flow "
-            "through resource, output, or authority channels rather than a direct wealth stem"
-        )
+    wealth_label = {
+        "visible": "재성 (Wealth) ten-gods show on a visible stem, so earning is an open theme of the chart",
+        "hidden": ("재성 (Wealth) ten-gods appear only as hidden stems inside a branch, so earning capacity is "
+                   "real but latent and tends to need a deliberate channel"),
+        "absent": ("no 재성 (Wealth) ten-gods appear in the birth chart, on a stem or hidden, so wealth is more "
+                   "likely to flow through resource, output, or authority channels"),
+    }[RP.wealth_visibility(chart)]
     return (
         f"Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. "
         f"Your favorable element **{fav}** and supporting element **{sup}** describe the broader "
@@ -481,9 +479,9 @@ def income_rhythm(ctx) -> str:
             "do not force reactive decisions."
         )
     return (
-        "There is no direct wealth ten-god on a visible stem, so income may arrive through resource, "
-        "output, or authority channels rather than a clean wealth stream. Look for the "
-        "money path in the hidden stems and the timing tables."
+        "There is no wealth ten-god in the birth chart, on a stem or hidden, so income may arrive through "
+        "resource, output, or authority channels rather than a clean wealth stream. Look for the "
+        "money path in the timing tables."
     )
 
 
@@ -910,8 +908,12 @@ _RELATIONSHIP_THEME_NEUTRAL: Dict[str, str] = {
 }
 
 
-def relationship_timing_row(year: int, pillar: str, tengod: str, gender: Optional[str] = None) -> str:
+def relationship_timing_row(year: int, pillar: str, tengod: str, gender: Optional[str] = None,
+                            commitment: str = "") -> str:
     """1-line theme for a relationship-timing year (2026–2031).
+
+    `commitment` is the year's `commitment_note`, so this table and the Marriage
+    Timing Windows say the same thing about the same year.
 
     The marriage/commitment-coded ten-god is GENDER-DEPENDENT per the
     classical 자평진전 spouse-star convention already used elsewhere in this
@@ -939,9 +941,9 @@ def relationship_timing_row(year: int, pillar: str, tengod: str, gender: Optiona
         class_theme["Indirect Wealth"] = "a relationship-opportunity year — meeting a partner through new circles, or a lower-commitment variety phase"
     elif gender == "F":
         class_theme["Direct Officer"] = "structure and visible milestones (engagement, marriage, formal commitment)"
-        class_theme["Seven Killings"] = "intensity or pressure in a relationship — per 명리정종, 편관 years read with more caution than 정관 for a female Day Master; not automatically a commitment year"
+        class_theme["Seven Killings"] = "intensity or pressure in a relationship — per 명리정종, 편관 is also a spouse star for a female Day Master, read with more caution than 정관"
     theme = class_theme.get(tengod, "a year that asks the relationship to evolve quietly")
-    return f"**{elem}** energy + {tengod}: {theme}."
+    return " ".join(x for x in (f"**{elem}** energy + {tengod}: {theme}.", commitment) if x)
 
 
 def friendship_social_energy(ctx) -> str:
@@ -1063,6 +1065,29 @@ def _marriage_year_signals(
     return score, pos, neg
 
 
+def _commitment_kind(score: int, pos: List[str], neg: List[str]) -> str:
+    """One verdict per year: "supported", "offset" (signals both ways), "light", "private" or ""."""
+    if pos:
+        return "supported" if score >= 2 else "offset" if neg else "light"
+    return "private" if neg else ""
+
+
+def commitment_note(h, chart) -> str:
+    """The year's commitment verdict as one sentence, for the year-by-year table."""
+    gender = getattr(chart, "gender", None)
+    if gender not in ("M", "F"):
+        return ""
+    score, pos, neg = _marriage_year_signals(h, chart.day.branch, gender, tuple(_void_branches(chart)))
+    against = ", ".join(neg)
+    return {
+        "supported": f"Commitment timing: **supported** ({', '.join(pos)}{'; offset by ' + against if neg else ''}).",
+        "offset": f"Commitment timing: **mixed** ({', '.join(pos)}; offset by {against}).",
+        "light": f"Commitment timing: a light pull ({', '.join(pos)}).",
+        "private": f"Commitment timing: better for deepening privately than for formalising ({against}).",
+        "": "",
+    }[_commitment_kind(score, pos, neg)]
+
+
 def marriage_timing_windows(ctx) -> str:
     """Deep-only: commitment windows from the spouse star and spouse palace.
 
@@ -1114,10 +1139,11 @@ def marriage_timing_windows(ctx) -> str:
     cautions = []
     for h in hits:
         score, pos, neg = _marriage_year_signals(h, day_branch, gender, tuple(_void_branches(chart)))
-        if score >= 2 and pos:
+        kind = _commitment_kind(score, pos, neg)
+        if kind == "supported":
             detail = ", ".join(pos) + (f"; offset by {', '.join(neg)}" if neg else "")
             scored.append((score, h.year, f"**{h.year} {h.combined}** ({detail})"))
-        elif neg and not pos:
+        elif kind == "private":
             cautions.append(f"{h.year} ({', '.join(neg)})")
     scored.sort(key=lambda t: (-t[0], t[1]))
     top = [t[2] for t in scored[:3]]
@@ -1185,7 +1211,7 @@ def family_dynamics(ctx) -> str:
     chart = _ctx_get(ctx, "chart")
     year_branch = chart.year.branch
     month_branch = chart.month.branch
-    hour_branch = chart.hour.branch
+    hour_branch = chart.hour.branch if chart.hour else None
     peach = chart.stars.get("peach_blossom", []) if chart.stars else []
     travel = chart.stars.get("travelling_star", []) if chart.stars else []
     parts = [
@@ -1563,27 +1589,16 @@ def void_year_note(h, chart) -> str:
 def annual_lean(h, ctx) -> Tuple[str, str]:
     """(lean, element) for one 세운, reading both the stem and the branch.
 
-    lean is "favorable" | "supporting" | "challenging" | "neutral". The
-    annual stem (the year's outer theme) is checked against the 기신 first,
-    then either pillar half against the 용신 / 희신, then the branch against
-    the 기신. Validation 2026-09-25 §2.8: keying on the stem alone read
-    2029 己酉 (酉 = the Day Master's 건록 Metal) as a plain "mixed" year.
+    The rule is `RP.year_lean`. R-08 (2027-01): this function used to have its
+    own order of checks, so the Deep report could call a year "favorable" that
+    the luck-cycle report marked neutral. Validation 2026-09-25 §2.8: keying on
+    the stem alone read 2029 己酉 (酉 = the Day Master's 건록 Metal) as plain.
     """
     from . import lookup as L
     stem_el = L.STEM_INFO.get(h.stem, {}).get("element", "")
     branch_el = L.BRANCH_ELEMENT.get(getattr(h, "branch", ""), "")
-    fav = _ctx_get(ctx, "favorable", "")
-    sup = _ctx_get(ctx, "supporting", "")
-    unfav = _ctx_get(ctx, "unfavorable", "")
-    if unfav and stem_el == unfav:
-        return "challenging", stem_el
-    if fav and fav in (stem_el, branch_el):
-        return "favorable", fav
-    if sup and sup in (stem_el, branch_el):
-        return "supporting", sup
-    if unfav and branch_el == unfav:
-        return "challenging", branch_el
-    return "neutral", stem_el
+    return RP.year_lean(stem_el, branch_el, _ctx_get(ctx, "favorable"),
+                        _ctx_get(ctx, "supporting"), _ctx_get(ctx, "unfavorable"))
 
 
 def annual_window_row(h, ctx) -> Tuple[str, str, str]:
@@ -1598,7 +1613,7 @@ def annual_window_row(h, ctx) -> Tuple[str, str, str]:
     elem_label = elem if branch_elem in ("", elem) else f"{elem}/{branch_elem}"
     lean_label = {
         "favorable": "favorable-element", "supporting": "supporting-element",
-        "challenging": "challenging-element", "neutral": "mixed",
+        "challenging": "challenging-element", "mixed": "mixed", "neutral": "neutral",
     }[lean]
     theme = f"{elem_label} energy + {tg} — a {lean_label} year."
     cls = RP.TENGOD_CLASS.get(h.stem_tengod, "")
@@ -1630,6 +1645,8 @@ def annual_window_row(h, ctx) -> Tuple[str, str, str]:
         # specifically unfavorable) gets softer language instead.
         if lean == "challenging":
             watch = f"{watch}; the {lean_elem} element drains rather than feeds — slow down"
+        elif lean == "mixed":
+            watch = f"{watch}; {lean_elem} helps while {_ctx_get(ctx, 'unfavorable')} pulls the other way"
         else:
             watch = f"{watch}; a neutral year for this chart — steady maintenance over big pushes"
     return theme, best, watch
@@ -1666,7 +1683,9 @@ def year_by_year_note(h, ctx) -> str:
         "favorable": f"a **favorable-element ({lean_elem}) year**",
         "supporting": f"a **supporting-element ({lean_elem}) year**",
         "challenging": f"a year of your **challenging element ({lean_elem})** — navigate it consciously",
-        "neutral": "an annual energy to navigate consciously",
+        "mixed": (f"a **mixed year**: {lean_elem} supports you while "
+                  f"{_ctx_get(ctx, 'unfavorable')} pulls the other way"),
+        "neutral": "a **neutral year** for your elements",
     }[lean]
     base = (
         f"This is {year_kind} — best focused on {focus}. "

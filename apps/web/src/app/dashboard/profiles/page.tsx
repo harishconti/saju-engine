@@ -1,11 +1,13 @@
 import Link from "next/link";
+import { after } from "next/server";
 import { Alert, buttonClasses, Card, CardContent, PageHeader } from "@/components/ui";
 import { ProfileActions } from "@/components/dashboard/profile-actions";
 import { ProfileForm } from "@/components/dashboard/profile-form";
 import { DayMasterBadge, ElementBalanceBars, FourPillarsChart } from "@/components/viz";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { elementCountsFrom, parseChartSummary } from "@/lib/chart";
+import { elementCountsFrom, isNoonGuessChart, profileChart } from "@/lib/chart";
+import { computeAndStoreChart } from "@/lib/chart-compute";
 import { describeBirth } from "@/lib/birth";
 import { hasActiveServiceConsent } from "@/lib/consent";
 
@@ -23,6 +25,14 @@ export default async function ProfilesPage() {
     where: { userId: user.id, deletedAt: null },
     orderBy: [{ isDefault: "desc" }, { createdAt: "asc" }],
   });
+
+  // Charts stored before the engine could leave the hour out: compute them again for the next visit.
+  const noonGuesses = profiles.filter(isNoonGuessChart);
+  if (noonGuesses.length > 0) {
+    after(async () => {
+      for (const p of noonGuesses) await computeAndStoreChart(p.id);
+    });
+  }
 
   return (
     <>
@@ -55,7 +65,7 @@ export default async function ProfilesPage() {
       ) : (
         <div className="space-y-4">
           {profiles.map((p) => {
-            const chart = parseChartSummary(p.chartJson);
+            const chart = profileChart(p);
             const counts = elementCountsFrom(chart);
             return (
               <Card key={p.id}>

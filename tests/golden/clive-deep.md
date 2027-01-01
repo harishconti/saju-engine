@@ -192,7 +192,7 @@ Use this table as a quick reference when you are unsure which ten-god a particul
 
 ### Wealth Pattern
 
-Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Water** and supporting element **Metal** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods are visible in the natal pillars, so earning capacity is rooted in the chart. Use the 대운 (大運) and 세운 (歲運) tables to see when income and value-creation themes surface most clearly. Periods dominated by **Fire** call for conservation rather than expansion.
+Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Water** and supporting element **Metal** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods appear only as hidden stems inside a branch, so earning capacity is real but latent and tends to need a deliberate channel. Use the 대운 (大運) and 세운 (歲運) tables to see when income and value-creation themes surface most clearly. Periods dominated by **Fire** call for conservation rather than expansion.
 
 ### Employment vs. Entrepreneurship
 
@@ -293,12 +293,12 @@ The spouse palace **卯** (12-stage: 절) carries a main hidden stem that relate
 
 | Year | Pillar | Note |
 |---|---|---|
-| 2026 | 丙午 (Direct Officer) | **Fire** energy + Direct Officer: structure and accountability in relationships and partnerships. |
-| 2027 | 丁未 (Seven Killings) | **Fire** energy + Seven Killings: intensity and transformation — expect a relationship to demand change. |
+| 2026 | 丙午 (Direct Officer) | **Fire** energy + Direct Officer: structure and accountability in relationships and partnerships. Commitment timing: better for deepening privately than for formalising (午卯 파 on the spouse palace, a void (empty) year, so gains may feel less solid). |
+| 2027 | 丁未 (Seven Killings) | **Fire** energy + Seven Killings: intensity and transformation — expect a relationship to demand change. Commitment timing: **mixed** (亥卯未 삼합 through the spouse palace; offset by a void (empty) year, so gains may feel less solid). |
 | 2028 | 戊申 (Direct Resource) | **Earth** energy + Direct Resource: support and study — a partner who mentors or grounds you. |
-| 2029 | 己酉 (Indirect Resource) | **Earth** energy + Indirect Resource: intuition and surprise — a relationship that teaches you something unexpected. |
-| 2030 | 庚戌 (Robber) | **Metal** energy + Robber: competition or boundary-setting — be clear about what you will and will not negotiate. |
-| 2031 | 辛亥 (Companion) | **Metal** energy + Companion: peer energy — friendships and partnerships strengthen. |
+| 2029 | 己酉 (Indirect Resource) | **Earth** energy + Indirect Resource: intuition and surprise — a relationship that teaches you something unexpected. Commitment timing: better for deepening privately than for formalising (酉卯 충 on the spouse palace). |
+| 2030 | 庚戌 (Robber) | **Metal** energy + Robber: competition or boundary-setting — be clear about what you will and will not negotiate. Commitment timing: **mixed** (戌卯 육합 into the spouse palace; offset by 겁재 year). |
+| 2031 | 辛亥 (Companion) | **Metal** energy + Companion: peer energy — friendships and partnerships strengthen. Commitment timing: a light pull (亥卯未 삼합 through the spouse palace). |
 
 ### Friendship & Social Energy
 
@@ -399,9 +399,9 @@ This section identifies where wealth ten-gods appear in the natal chart and whic
 
 | Position | Stem | Ten-God | Note |
 |---|---|---|---|
-| Year branch middle | 甲 | Direct Wealth (正財) | Natal wealth signal visible here. |
-| Day branch | 乙 | Indirect Wealth (偏財) | Natal wealth signal visible here. |
-| Hour branch | 甲 | Direct Wealth (正財) | Natal wealth signal visible here. |
+| Year branch middle | 甲 | Direct Wealth (正財) | Hidden inside the branch: real but latent. |
+| Day branch | 乙 | Indirect Wealth (偏財) | Hidden inside the branch: real but latent. |
+| Hour branch | 甲 | Direct Wealth (正財) | Hidden inside the branch: real but latent. |
 
 **Major-luck periods that carry wealth or favorable-element energy:**
 
@@ -510,8 +510,8 @@ Structurally, its **巳** clashes (충) with your natal **亥**; its **巳** pun
 | 2031 | 辛亥 | Companion | Metal/Water energy + Companion — a favorable-element year. | peer projects, friendships, self-definition | comparison and competition with peers |
 | 2032 | 壬子 | Hurting Officer | Water energy + Hurting Officer — a favorable-element year. | creative production, writing, speaking, teaching | speaking before thinking; reputation risk |
 | 2033 | 癸丑 | Eating God | Water/Earth energy + Eating God — a favorable-element year. | creative production, writing, speaking, teaching | speaking before thinking; reputation risk |
-| 2034 | 甲寅 | Direct Wealth | Wood energy + Direct Wealth — a mixed year. | income launches, negotiations, value-pricing | over-leveraging or risky investments; a neutral year for this chart — steady maintenance over big pushes |
-| 2035 | 乙卯 | Indirect Wealth | Wood energy + Indirect Wealth — a mixed year. | income launches, negotiations, value-pricing | over-leveraging or risky investments; a neutral year for this chart — steady maintenance over big pushes |
+| 2034 | 甲寅 | Direct Wealth | Wood energy + Direct Wealth — a neutral year. | income launches, negotiations, value-pricing | over-leveraging or risky investments; a neutral year for this chart — steady maintenance over big pushes |
+| 2035 | 乙卯 | Indirect Wealth | Wood energy + Indirect Wealth — a neutral year. | income launches, negotiations, value-pricing | over-leveraging or risky investments; a neutral year for this chart — steady maintenance over big pushes |
 
 ### Year-by-Year Notes
 
@@ -525,8 +525,8 @@ A quick reading of each year's energy relative to your Day Master and favorable 
 - **2031 · 辛亥 (Companion):** This is a **favorable-element (Water) year** — best focused on independent initiative, peers, and collaboration on equal terms. Caution: watch for competition and friction over shared money; pace yourself rather than pushing through. Also active this year: the annual branch **亥** and natal **亥** are in **자형 (self-punishment)**; the annual branch **亥** and natal **寅** are in **합 (combination)**; the annual branch **亥** and natal **寅** are in **파 (break)**; the annual branch **亥** half-completes the **亥卯未 삼합 (Wood)** with your natal **卯** — 반합.
 - **2032 · 壬子 (Hurting Officer):** This is a **favorable-element (Water) year** — best focused on expression, creative work, and putting your skills on show. Caution: watch for over-extending yourself or clashing with authority; pace yourself rather than pushing through. Also active this year: the annual branch **子** and natal **卯** are in **형 (punishment)**; the annual branch **子** half-completes the **亥子丑 방합 (Water / North)** with your natal **亥** — 반합.
 - **2033 · 癸丑 (Eating God):** This is a **favorable-element (Water) year** — best focused on expression, creative work, and putting your skills on show. Caution: watch for over-extending yourself or clashing with authority; pace yourself rather than pushing through. Also active this year: the annual stem **癸** forms **무계합화 (戊癸合火)** with your natal **戊** stem, drawing it toward Fire; the annual branch **丑** and natal **戌** are in **형 (punishment)**; the annual branch **丑** half-completes the **亥子丑 방합 (Water / North)** with your natal **亥** — 반합.
-- **2034 · 甲寅 (Direct Wealth):** This is an annual energy to navigate consciously — best focused on income, practical projects, and managing resources. Caution: watch for overreaching or spreading resources too thin; pace yourself rather than pushing through. Also active this year: the annual stem **甲** clashes with your natal **庚** in a **천간충** (stem clash) — pressure or abrupt change in what that stem represents; the annual branch **寅** and natal **亥** are in **합 (combination)**; the annual branch **寅** and natal **亥** are in **파 (break)**; the annual branch **寅** half-completes the **寅午戌 삼합 (Fire)** with your natal **戌** — 반합; the annual branch **寅** half-completes the **寅卯辰 방합 (Wood / East)** with your natal **卯** — 반합.
-- **2035 · 乙卯 (Indirect Wealth):** This is an annual energy to navigate consciously — best focused on income, practical projects, and managing resources. Caution: watch for overreaching or spreading resources too thin; pace yourself rather than pushing through. Also active this year: the annual stem **乙** forms **을경합금 (乙庚合金)** with your natal **庚** stem, drawing it toward Metal; the annual stem **乙** clashes with your natal **辛** in a **천간충** (stem clash) — pressure or abrupt change in what that stem represents; the annual branch **卯** and natal **戌** are in **합 (combination)**; the annual branch **卯** half-completes the **亥卯未 삼합 (Wood)** with your natal **亥** — 반합; the annual branch **卯** half-completes the **寅卯辰 방합 (Wood / East)** with your natal **寅** — 반합.
+- **2034 · 甲寅 (Direct Wealth):** This is a **neutral year** for your elements — best focused on income, practical projects, and managing resources. Caution: watch for overreaching or spreading resources too thin; pace yourself rather than pushing through. Also active this year: the annual stem **甲** clashes with your natal **庚** in a **천간충** (stem clash) — pressure or abrupt change in what that stem represents; the annual branch **寅** and natal **亥** are in **합 (combination)**; the annual branch **寅** and natal **亥** are in **파 (break)**; the annual branch **寅** half-completes the **寅午戌 삼합 (Fire)** with your natal **戌** — 반합; the annual branch **寅** half-completes the **寅卯辰 방합 (Wood / East)** with your natal **卯** — 반합.
+- **2035 · 乙卯 (Indirect Wealth):** This is a **neutral year** for your elements — best focused on income, practical projects, and managing resources. Caution: watch for overreaching or spreading resources too thin; pace yourself rather than pushing through. Also active this year: the annual stem **乙** forms **을경합금 (乙庚合金)** with your natal **庚** stem, drawing it toward Metal; the annual stem **乙** clashes with your natal **辛** in a **천간충** (stem clash) — pressure or abrupt change in what that stem represents; the annual branch **卯** and natal **戌** are in **합 (combination)**; the annual branch **卯** half-completes the **亥卯未 삼합 (Wood)** with your natal **亥** — 반합; the annual branch **卯** half-completes the **寅卯辰 방합 (Wood / East)** with your natal **寅** — 반합.
 
 > **In plain words:** You are currently in a mixed decade — pick your moments using the year and month tables. Zoom in with the year and month windows that carry Water.
 

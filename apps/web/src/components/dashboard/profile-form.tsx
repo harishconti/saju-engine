@@ -15,7 +15,8 @@ export interface ProfileFormValues {
   id?: string;
   label: string;
   fullName: string;
-  gender: "M" | "F";
+  /** "" until the visitor chooses: a pre-selected one reverses the luck cycle when it is wrong. */
+  gender: "M" | "F" | "";
   birthDate: string;
   birthTime: string;
   timeKnown: boolean;
@@ -26,7 +27,7 @@ export interface ProfileFormValues {
 const EMPTY: ProfileFormValues = {
   label: "",
   fullName: "",
-  gender: "F",
+  gender: "",
   birthDate: "",
   // Empty, not a pre-filled 12:00 — a pre-filled noon would quietly assume an hour pillar for
   // a visitor who never said they knew their birth time.
@@ -95,6 +96,7 @@ export function ProfileForm({
     const local: Record<string, string> = {};
     if (!values.label.trim()) local.label = "Give this profile a label, like “Me” or “Partner”.";
     if (!values.fullName.trim()) local.fullName = "Whose chart is this?";
+    if (!values.gender) local.gender = "Choose one. The direction of the luck cycle depends on it.";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(values.birthDate)) {
       local.birthDate = "Use the date picker, or type it as DD/MM/YYYY.";
     } else if (!isOldEnoughForReading(values.birthDate)) {
@@ -211,13 +213,18 @@ export function ProfileForm({
             <Field
               label="Gender"
               htmlFor="gender"
+              error={fieldErrors.gender}
               hint="Required: major-luck direction depends on it."
             >
               <Select
                 id="gender"
                 value={values.gender}
-                onChange={(e) => set("gender", e.target.value as "M" | "F")}
+                onChange={(e) => set("gender", e.target.value as "M" | "F" | "")}
+                required
               >
+                <option value="" disabled>
+                  Choose one
+                </option>
                 <option value="F">Female</option>
                 <option value="M">Male</option>
               </Select>
@@ -279,8 +286,8 @@ export function ProfileForm({
             <span>
               <span className="font-medium text-foreground">I don&apos;t know the birth time.</span>
               <span className="ml-1 text-muted-foreground">
-                The hour pillar becomes genuinely uncertain, and the reading will say so rather than quietly
-                assuming a time.
+                The reading will use the year, month and day pillars and leave the hour pillar out, rather
+                than assuming a time.
               </span>
             </span>
           </label>

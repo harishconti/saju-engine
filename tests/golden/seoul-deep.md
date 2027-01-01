@@ -192,7 +192,7 @@ Use this table as a quick reference when you are unsure which ten-god a particul
 
 ### Wealth Pattern
 
-Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Fire** and supporting element **Wood** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods are visible in the natal pillars, so earning capacity is rooted in the chart. Use the 대운 (大運) and 세운 (歲運) tables to see when income and value-creation themes surface most clearly. Periods dominated by **Metal** call for conservation rather than expansion.
+Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Fire** and supporting element **Wood** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods appear only as hidden stems inside a branch, so earning capacity is real but latent and tends to need a deliberate channel. Use the 대운 (大運) and 세운 (歲運) tables to see when income and value-creation themes surface most clearly. Periods dominated by **Metal** call for conservation rather than expansion.
 
 ### Employment vs. Entrepreneurship
 
@@ -293,12 +293,12 @@ The spouse palace **巳** (12-stage: 태) carries a main hidden stem that relate
 
 | Year | Pillar | Note |
 |---|---|---|
-| 2026 | 丙午 (Direct Wealth) | **Fire** energy + Direct Wealth: stability and value-sharing — good for settling into a long-term rhythm. |
-| 2027 | 丁未 (Indirect Wealth) | **Fire** energy + Indirect Wealth: variety and social expansion — meeting new people, diversifying the social circle. |
-| 2028 | 戊申 (Direct Officer) | **Earth** energy + Direct Officer: structure and visible milestones (engagement, marriage, formal commitment). |
-| 2029 | 己酉 (Seven Killings) | **Earth** energy + Seven Killings: intensity or pressure in a relationship — per 명리정종, 편관 years read with more caution than 정관 for a female Day Master; not automatically a commitment year. |
+| 2026 | 丙午 (Direct Wealth) | **Fire** energy + Direct Wealth: stability and value-sharing — good for settling into a long-term rhythm. Commitment timing: better for deepening privately than for formalising (a void (empty) year, so gains may feel less solid). |
+| 2027 | 丁未 (Indirect Wealth) | **Fire** energy + Indirect Wealth: variety and social expansion — meeting new people, diversifying the social circle. Commitment timing: better for deepening privately than for formalising (a void (empty) year, so gains may feel less solid). |
+| 2028 | 戊申 (Direct Officer) | **Earth** energy + Direct Officer: structure and visible milestones (engagement, marriage, formal commitment). Commitment timing: **supported** (정관 spouse-star year, 申巳 육합 into the spouse palace; offset by 申巳 파/형 on the spouse palace). |
+| 2029 | 己酉 (Seven Killings) | **Earth** energy + Seven Killings: intensity or pressure in a relationship — per 명리정종, 편관 is also a spouse star for a female Day Master, read with more caution than 정관. Commitment timing: **supported** (편관 spouse-star year, 巳酉丑 삼합 through the spouse palace). |
 | 2030 | 庚戌 (Direct Resource) | **Metal** energy + Direct Resource: support and study — a partner who mentors or grounds you. |
-| 2031 | 辛亥 (Indirect Resource) | **Metal** energy + Indirect Resource: intuition and surprise — a relationship that teaches you something unexpected. |
+| 2031 | 辛亥 (Indirect Resource) | **Metal** energy + Indirect Resource: intuition and surprise — a relationship that teaches you something unexpected. Commitment timing: better for deepening privately than for formalising (亥巳 충 on the spouse palace). |
 
 ### Friendship & Social Energy
 
@@ -398,7 +398,7 @@ This section identifies where wealth ten-gods appear in the natal chart and whic
 
 | Position | Stem | Ten-God | Note |
 |---|---|---|---|
-| Day branch | 丙 | Direct Wealth (正財) | Natal wealth signal visible here. |
+| Day branch | 丙 | Direct Wealth (正財) | Hidden inside the branch: real but latent. |
 
 **Major-luck periods that carry wealth or favorable-element energy:**
 
@@ -502,8 +502,8 @@ Specifically: **do** conserve, refine, and protect the foundation; **avoid** lon
 | 2029 | 己酉 | Seven Killings | Earth/Metal energy + Seven Killings — a challenging-element year. | career moves, credentials, formal commitments | stubborn authority clashes; avoid ego fights; the Metal element drains rather than feeds — slow down |
 | 2030 | 庚戌 | Direct Resource | Metal/Earth energy + Direct Resource — a challenging-element year. | study, mentorship, rest, skill-building | over-isolation or missed opportunities; the Metal element drains rather than feeds — slow down |
 | 2031 | 辛亥 | Indirect Resource | Metal/Water energy + Indirect Resource — a challenging-element year. | study, mentorship, rest, skill-building | over-isolation or missed opportunities; the Metal element drains rather than feeds — slow down |
-| 2032 | 壬子 | Robber | Water energy + Robber — a mixed year. | peer projects, friendships, self-definition | comparison and competition with peers; a neutral year for this chart — steady maintenance over big pushes |
-| 2033 | 癸丑 | Companion | Water/Earth energy + Companion — a mixed year. | peer projects, friendships, self-definition | comparison and competition with peers; a neutral year for this chart — steady maintenance over big pushes |
+| 2032 | 壬子 | Robber | Water energy + Robber — a neutral year. | peer projects, friendships, self-definition | comparison and competition with peers; a neutral year for this chart — steady maintenance over big pushes |
+| 2033 | 癸丑 | Companion | Water/Earth energy + Companion — a neutral year. | peer projects, friendships, self-definition | comparison and competition with peers; a neutral year for this chart — steady maintenance over big pushes |
 | 2034 | 甲寅 | Hurting Officer | Wood energy + Hurting Officer — a supporting-element year. | creative production, writing, speaking, teaching | speaking before thinking; reputation risk |
 | 2035 | 乙卯 | Eating God | Wood energy + Eating God — a supporting-element year. | creative production, writing, speaking, teaching | speaking before thinking; reputation risk |
 
@@ -517,8 +517,8 @@ A quick reading of each year's energy relative to your Day Master and favorable 
 - **2029 · 己酉 (Seven Killings):** This is a year of your **challenging element (Metal)** — navigate it consciously — best focused on responsibility, structure, and recognition within institutions. Caution: watch for pressure, scrutiny, and stress from obligations; pace yourself rather than pushing through. Also active this year: the annual branch **酉** and natal **子** are in **파 (break)**; the annual branch **酉** and natal **卯** are in **충 (clash)**; the annual branch **酉** completes the **巳酉丑 삼합 (Metal)** with your natal **巳丑**.
 - **2030 · 庚戌 (Direct Resource):** This is a year of your **challenging element (Metal)** — navigate it consciously — best focused on learning, credentials, and support from mentors. Caution: watch for passivity or leaning too heavily on others; pace yourself rather than pushing through. Also active this year: the annual stem **庚** forms **을경합금 (乙庚合金)** with your natal **乙** stem, drawing it toward Metal; the annual branch **戌** and natal **丑** are in **형 (punishment)**; the annual branch **戌** and natal **卯** are in **합 (combination)**.
 - **2031 · 辛亥 (Indirect Resource):** This is a year of your **challenging element (Metal)** — navigate it consciously — best focused on learning, credentials, and support from mentors. Caution: watch for passivity or leaning too heavily on others; pace yourself rather than pushing through. Also active this year: the annual stem **辛** clashes with your natal **乙** in a **천간충** (stem clash) — pressure or abrupt change in what that stem represents; the annual branch **亥** and natal **巳** are in **충 (clash)**; the annual branch **亥** half-completes the **亥卯未 삼합 (Wood)** with your natal **卯** — 반합; the annual branch **亥** completes the **亥子丑 방합 (Water / North)** with your natal **子丑**.
-- **2032 · 壬子 (Robber):** This is an annual energy to navigate consciously — best focused on independent initiative, peers, and collaboration on equal terms. Caution: watch for competition and friction over shared money; pace yourself rather than pushing through. Also active this year: the annual branch **子** and natal **丑** are in **합 (combination)**; the annual branch **子** and natal **卯** are in **형 (punishment)**; the annual branch **子** half-completes the **亥子丑 방합 (Water / North)** with your natal **丑** — 반합.
-- **2033 · 癸丑 (Companion):** This is an annual energy to navigate consciously — best focused on independent initiative, peers, and collaboration on equal terms. Caution: watch for competition and friction over shared money; pace yourself rather than pushing through. Also active this year: the annual stem **癸** forms **무계합화 (戊癸合火)** with your natal **戊** stem, drawing it toward Fire; the annual branch **丑** and natal **子** are in **합 (combination)**; the annual branch **丑** half-completes the **巳酉丑 삼합 (Metal)** with your natal **巳** — 반합; the annual branch **丑** half-completes the **亥子丑 방합 (Water / North)** with your natal **子** — 반합.
+- **2032 · 壬子 (Robber):** This is a **neutral year** for your elements — best focused on independent initiative, peers, and collaboration on equal terms. Caution: watch for competition and friction over shared money; pace yourself rather than pushing through. Also active this year: the annual branch **子** and natal **丑** are in **합 (combination)**; the annual branch **子** and natal **卯** are in **형 (punishment)**; the annual branch **子** half-completes the **亥子丑 방합 (Water / North)** with your natal **丑** — 반합.
+- **2033 · 癸丑 (Companion):** This is a **neutral year** for your elements — best focused on independent initiative, peers, and collaboration on equal terms. Caution: watch for competition and friction over shared money; pace yourself rather than pushing through. Also active this year: the annual stem **癸** forms **무계합화 (戊癸合火)** with your natal **戊** stem, drawing it toward Fire; the annual branch **丑** and natal **子** are in **합 (combination)**; the annual branch **丑** half-completes the **巳酉丑 삼합 (Metal)** with your natal **巳** — 반합; the annual branch **丑** half-completes the **亥子丑 방합 (Water / North)** with your natal **子** — 반합.
 - **2034 · 甲寅 (Hurting Officer):** This is a **supporting-element (Wood) year** — best focused on expression, creative work, and putting your skills on show. Caution: watch for over-extending yourself or clashing with authority; pace yourself rather than pushing through. Also active this year: the annual branch **寅** and natal **巳** are in **해 (harm)**; the annual branch **寅** and natal **巳** are in **형 (punishment)**; the annual branch **寅** half-completes the **寅卯辰 방합 (Wood / East)** with your natal **卯** — 반합.
 - **2035 · 乙卯 (Eating God):** This is a **supporting-element (Wood) year** — best focused on expression, creative work, and putting your skills on show. Caution: watch for over-extending yourself or clashing with authority; pace yourself rather than pushing through. Also active this year: the annual branch **卯** and natal **子** are in **형 (punishment)**.
 

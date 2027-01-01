@@ -123,7 +123,7 @@ The **Earth** branch is the container for this area and the **Wood** stem is its
 
 ### Wealth Pattern
 
-Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Fire** and supporting element **Earth** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. no direct 재성 (Wealth) stem is visible, so wealth is more likely to flow through resource, output, or authority channels rather than a direct wealth stem. Use the 대운 (大運) and 세운 (歲運) tables to see when income and value-creation themes surface most clearly. Periods dominated by **Wood** call for conservation rather than expansion.
+Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Fire** and supporting element **Earth** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. no 재성 (Wealth) ten-gods appear in the birth chart, on a stem or hidden, so wealth is more likely to flow through resource, output, or authority channels. Use the 대운 (大運) and 세운 (歲運) tables to see when income and value-creation themes surface most clearly. Periods dominated by **Wood** call for conservation rather than expansion.
 
 ### Wealth Preservation Note
 

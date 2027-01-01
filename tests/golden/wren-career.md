@@ -150,8 +150,8 @@ Each ranked archetype below is read for *this* chart: what the element family is
 
 ### Public Affairs & Advocacy (**Possible**)
 
-- **Element family:** None — this family has its own character (*None its elemental nature*, knowledge/12 §Element → Industry Families).
-- **Why it fits your chart:** A **Possible** fit for Public Affairs & Advocacy: the family runs on **None**, a neutral element for this chart — neither favorable nor unfavorable on its own.
+- **Element family:** no single element — the work mixes several.
+- **Why it fits your chart:** A **Possible** fit for Public Affairs & Advocacy: the family draws on no single element, so its place here rests on your ten-gods rather than on an element match.
 - **How to use it:** Use Public Affairs & Advocacy only inside a supporting structure, with the favorable element present to offset it; do not make it the core identity of the work.
 - **Caveat:** The chart is not strongly resourced for this family — do not over-invest career capital in Public Affairs & Advocacy without a reader's check.
 - **Roles:** campaigner, policy analyst, public advocate
@@ -172,11 +172,11 @@ Your chart leans toward **institutional employment first**: a weak or 관성-led
 
 ### Wealth Pattern
 
-Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Fire** and supporting element **Earth** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. no direct 재성 (Wealth) stem is visible, so wealth is more likely to flow through resource, output, or authority channels rather than a direct wealth stem. Use the 대운 and 세운 tables to see when income and value-creation themes surface most clearly. Periods dominated by **Wood** call for conservation rather than expansion.
+Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Fire** and supporting element **Earth** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. no 재성 (Wealth) ten-gods appear in the birth chart, on a stem or hidden, so wealth is more likely to flow through resource, output, or authority channels. Use the 대운 and 세운 tables to see when income and value-creation themes surface most clearly. Periods dominated by **Wood** call for conservation rather than expansion.
 
 ### Income Rhythm
 
-There is no direct wealth ten-god on a visible stem, so income may arrive through resource, output, or authority channels rather than a clean wealth stream. Look for the money path in the hidden stems and the timing tables.
+There is no wealth ten-god in the birth chart, on a stem or hidden, so income may arrive through resource, output, or authority channels rather than a clean wealth stream. Look for the money path in the timing tables.
 
 ### Skill-Levers to Develop
 
@@ -198,7 +198,7 @@ Look out for: environments with unclear accountability — you absorb other peop
 
 ## Income Style & Carrying Capacity
 
-**Income style:** **No visible 재성 on a stem** — wealth routes through the output / resource channels rather than a direct wealth stem; trace the money path through hidden stems and timing. *(see knowledge/13-wealth-and-business.md §정재 vs. 편재)*
+**Income style:** No 재성 (Wealth) in the birth chart, on a stem or hidden in a branch — wealth routes through the output, resource or authority channels, and through the 대운 and 세운 that bring 재성 in. *(see knowledge/13-wealth-and-business.md §정재 vs. 편재)*
 
 **Carrying capacity:** Weak Day Master — the classics read heavy 재성 as a burden (재다신약): money flows in but is hard to retain. **Strengthen the self first** (인성/비겁: study, credentials, trusted peers) before carrying a heavy wealth load. *(see knowledge/13-wealth-and-business.md §Can the Day Master Hold Wealth)*
 

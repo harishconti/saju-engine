@@ -48,6 +48,36 @@ describe("DateOfBirthField", () => {
     expect(screen.getByText(/Readings start at 1 year old/)).toBeTruthy();
   });
 
+  it("converts a Korean lunar date and shows the solar date it falls on", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<DateOfBirthField value="" onChange={onChange} />);
+    const input = screen.getByLabelText("Date of birth") as HTMLInputElement;
+
+    fireEvent.click(screen.getByLabelText(/lunar date/));
+    fireEvent.change(input, { target: { value: "01/02/2004" } });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenLastCalledWith("2004-02-20");
+
+    // 2004 repeats its second month, so the field asks which one it was.
+    fireEvent.click(screen.getByLabelText(/leap month/));
+    expect(onChange).toHaveBeenLastCalledWith("2004-03-21");
+
+    rerender(<DateOfBirthField value="2004-03-21" onChange={onChange} />);
+    expect(input.value).toBe("01/02/2004");
+    expect(screen.getByText(/21 March 2004 in the solar calendar/)).toBeTruthy();
+
+    // Unticking reads the same text as a solar date again.
+    fireEvent.click(screen.getByLabelText(/lunar date/));
+    expect(onChange).toHaveBeenLastCalledWith("2004-02-01");
+  });
+
+  it("does not offer the leap month in a year that has none there", () => {
+    render(<DateOfBirthField value="" onChange={vi.fn()} />);
+    fireEvent.click(screen.getByLabelText(/lunar date/));
+    fireEvent.change(screen.getByLabelText("Date of birth"), { target: { value: "01/03/2004" } });
+    expect(screen.queryByLabelText(/leap month/)).toBeNull();
+  });
+
   it("keeps a native date picker behind the calendar button", () => {
     render(<DateOfBirthField value="" onChange={vi.fn()} />);
     expect(screen.getByLabelText("Open the calendar")).toBeTruthy();
