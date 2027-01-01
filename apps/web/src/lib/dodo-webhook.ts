@@ -1,6 +1,7 @@
 import { prisma } from "./prisma";
 import { audit, writeAudit } from "./audit";
 import { processJobById } from "./fulfilment";
+import { notifyOwnerSecondPayment } from "./owner-alert";
 import { after } from "next/server";
 import { track } from "@vercel/analytics/server";
 
@@ -14,7 +15,10 @@ import { track } from "@vercel/analytics/server";
  * Every branch is written to be safe to run more than once:
  *  - `payment.succeeded` mutates only on the first transition to PAID, so a replay cannot double-
  *    count revenue or create a second GENERATE job;
- *  - `refund.succeeded` mutates only when the order is not already REFUNDED;
+ *  - a second payment for a paid order never queues a second reading: it is recorded and the owner
+ *    is told to refund it;
+ *  - `refund.succeeded` is matched by payment id. It closes the order only when it returns the whole
+ *    payment that the order was paid with, and only when the order is not already REFUNDED;
  *  - `payment.failed` / `payment.cancelled` only record an audit row.
  *
  * An erased account's payment is still recorded on its retained order (D2: accounting stays
@@ -31,6 +35,12 @@ export interface DodoEvent {
   timestamp?: string;
   data?: {
     payment_id?: string;
+    /** Refund events only. */
+    refund_id?: string;
+    is_partial?: boolean;
+    /** Refund events only: the refunded amount in the currency's smallest unit. */
+    amount?: number | null;
+    currency?: string | null;
     status?: string;
     metadata?: Record<string, unknown>;
     customer?: { email?: string };
@@ -50,8 +60,19 @@ export async function processDodoEvent(event: DodoEvent): Promise<string> {
   if (type === "payment.succeeded" && orderId) {
     const order = await prisma.order.findUnique({
       where: { id: orderId },
-      select: { id: true, status: true, tier: true, user: { select: { deletedAt: true } } },
+      select: {
+        id: true,
+        status: true,
+        tier: true,
+        providerOrderId: true,
+        user: { select: { deletedAt: true } },
+      },
     });
+
+    if (order && (order.status === "PAID" || order.status === "REFUNDED")) {
+      await recordLaterPayment(order.id, order.providerOrderId, paymentId);
+      return type;
+    }
 
     if (order && order.status !== "PAID" && order.status !== "REFUNDED") {
       const erased = Boolean(order.user.deletedAt);
@@ -86,7 +107,15 @@ export async function processDodoEvent(event: DodoEvent): Promise<string> {
         });
         return true;
       });
-      if (!transitioned) return type;
+      if (!transitioned) {
+        // Another delivery won the race: the same event twice, or a second payment.
+        const current = await prisma.order.findUnique({
+          where: { id: order.id },
+          select: { providerOrderId: true },
+        });
+        await recordLaterPayment(order.id, current?.providerOrderId ?? null, paymentId);
+        return type;
+      }
 
       // Revenue event, server-side on purpose: it fires on the provider's confirmation rather than
       // on a browser redirect the buyer may never complete, and it cannot be lost to an ad blocker.
@@ -136,22 +165,110 @@ export async function processDodoEvent(event: DodoEvent): Promise<string> {
     });
   }
 
-  if (type === "refund.succeeded" && orderId) {
-    const order = await prisma.order.findUnique({ where: { id: orderId }, select: { id: true, status: true } });
-    if (order && order.status !== "REFUNDED") {
-      await prisma.$transaction(async (tx) => {
-        await tx.order.update({ where: { id: order.id }, data: { status: "REFUNDED" } });
-        await writeAudit(tx, {
-          entity: "order",
-          entityId: order.id,
-          action: "refund",
-          actorId: null,
-          before: { status: order.status },
-          after: { status: "REFUNDED", paymentId },
-        });
-      });
-    }
+  if (type === "refund.succeeded") {
+    await applyRefund(event, orderId, paymentId);
   }
 
   return type;
+}
+
+/**
+ * A successful payment for an order that is already paid (or refunded).
+ *
+ * The same payment id is a replay. No stored id means an admin marked the order paid by hand before
+ * the webhook came, so this is that payment: keep its id, or a later refund could not be matched.
+ */
+async function recordLaterPayment(orderId: string, knownPaymentId: string | null, paymentId: string | null) {
+  if (!paymentId || paymentId === knownPaymentId) return;
+
+  if (!knownPaymentId) {
+    const attached = await prisma.order.updateMany({
+      where: { id: orderId, providerOrderId: null },
+      data: { provider: DODO_PROVIDER, providerOrderId: paymentId },
+    });
+    if (attached.count > 0) {
+      await audit({ entity: "order", entityId: orderId, action: "update", after: { provider: "dodo", paymentId } });
+    }
+    return;
+  }
+
+  if (await secondPaymentOrderId(paymentId)) return;
+  await audit({
+    entity: "order",
+    entityId: orderId,
+    action: "second_payment",
+    after: { provider: "dodo", paymentId, firstPaymentId: knownPaymentId },
+  });
+  await notifyOwnerSecondPayment({ orderId, paymentId, firstPaymentId: knownPaymentId });
+}
+
+/** The order a recorded second payment was made for, or null. */
+async function secondPaymentOrderId(paymentId: string): Promise<string | null> {
+  const row = await prisma.auditLog.findFirst({
+    where: { entity: "order", action: "second_payment", after: { path: ["paymentId"], equals: paymentId } },
+    select: { entityId: true },
+  });
+  return row?.entityId ?? null;
+}
+
+/**
+ * Apply a refund to the payment it belongs to.
+ *
+ * Dodo's refund object always carries `payment_id`; the order id from checkout metadata is only a
+ * fallback, because refunds made in the dashboard are not documented to carry it.
+ */
+async function applyRefund(event: DodoEvent, metadataOrderId: string | null, paymentId: string | null) {
+  const select = { id: true, status: true, providerOrderId: true } as const;
+  const paidWith = paymentId
+    ? await prisma.order.findUnique({ where: { providerOrderId: paymentId }, select })
+    : null;
+  const secondFor = !paidWith && paymentId ? await secondPaymentOrderId(paymentId) : null;
+  const fallbackId = secondFor ?? metadataOrderId;
+  const order =
+    paidWith ?? (fallbackId ? await prisma.order.findUnique({ where: { id: fallbackId }, select }) : null);
+
+  if (!order) {
+    // Not one of ours, or its payment never reached us. The stored event keeps the detail.
+    console.error("dodo refund matches no order", paymentId ?? "no payment id");
+    return;
+  }
+
+  const refund = {
+    paymentId,
+    refundId: event.data?.refund_id ?? null,
+    amount: event.data?.amount ?? null,
+    currency: event.data?.currency ?? null,
+  };
+
+  // The money returned was for a second payment: the order is still paid by the first.
+  const otherPayment =
+    !paidWith && Boolean(paymentId && order.providerOrderId && order.providerOrderId !== paymentId);
+  if (otherPayment) {
+    await audit({
+      entity: "order",
+      entityId: order.id,
+      action: "refund",
+      after: { status: order.status, secondPayment: true, ...refund },
+    });
+    return;
+  }
+
+  // Part of the price went back; the customer keeps the reading and the order stays paid.
+  if (event.data?.is_partial === true) {
+    await audit({ entity: "order", entityId: order.id, action: "partial_refund", after: refund });
+    return;
+  }
+
+  if (order.status === "REFUNDED") return;
+  await prisma.$transaction(async (tx) => {
+    await tx.order.update({ where: { id: order.id }, data: { status: "REFUNDED" } });
+    await writeAudit(tx, {
+      entity: "order",
+      entityId: order.id,
+      action: "refund",
+      actorId: null,
+      before: { status: order.status },
+      after: { status: "REFUNDED", ...refund },
+    });
+  });
 }

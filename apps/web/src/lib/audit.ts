@@ -31,6 +31,9 @@ export type AuditAction =
   | "override"
   | "role_change"
   | "paid"
+  /** Money arrived for an order that was already paid by another payment. */
+  | "second_payment"
+  | "partial_refund"
   | "refund";
 
 export interface AuditEntry {

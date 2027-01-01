@@ -411,7 +411,8 @@ Dodo Payments follows the **Standard Webhooks** specification. Endpoint:
    |---|---|
    | `payment.succeeded` | Find the order via `payload.data.metadata.order_id` → in one transaction: `Order → PAID`, `paidAt`, `provider='dodo'`, `providerOrderId=<payment_id>`, create `Job(QUEUED)`, `AuditLog{actorId: null}`. Then dispatch generation via `after()` |
    | `payment.failed` / `payment.cancelled` | Audit only. **The order is left unpaid** so the customer can retry — Dodo reuses `metadata.order_id` on a fresh checkout |
-   | `refund.succeeded` | `Order → REFUNDED` + audit |
+   | `payment.succeeded` for an order already paid | Never a second reading. A different `payment_id` is audited as `second_payment` and emailed to the owner to refund. If an admin had marked the order paid by hand, the payment id is stored on the order instead |
+   | `refund.succeeded` | Matched by `payload.data.payment_id` (the order's own payment, then a recorded second payment), with `metadata.order_id` as the fallback. Full refund of the order's payment: `Order → REFUNDED` + audit. `is_partial: true`: audited as `partial_refund`, and the order stays paid. Refund of a second payment: audited, and the order stays paid |
 
 5. Mark the event processed. Return 200.
 

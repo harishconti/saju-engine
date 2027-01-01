@@ -1050,6 +1050,7 @@ public-by-design guard, and `safeNext` rejects protocol-relative, backslash and 
 | R-09 | The relationship table called a 편관 year "not automatically a commitment year" while Marriage Timing Windows listed the same year among the strongest | FIXED: both read `_commitment_kind`, and the table states the verdict |
 | R-10 | Wealth stars hidden inside a branch were called "visible" | FIXED: `report_primitives.wealth_visibility` separates visible, hidden and absent, and every wealth section uses it |
 | R-11 | The luck-cycle report told everyone with Water as favorable element that "Output is your favorable element" (true only for Metal Day Masters) and told everyone that Authority was unfavorable; career families without one element printed "runs on None" | FIXED: both are worked out from the Day Master; the family says it draws on no single element. R-08 to R-11 guarded by `tests/test_one_verdict_per_year.py` |
+| R-12 | A refund was found only through checkout metadata, which Dodo does not document for refunds; a partial refund closed the whole order; and a second payment for a paid order was dropped without a trace | FIXED: refunds match by payment id, a partial refund leaves the order paid, and a second payment is recorded and emailed to the owner. Dodo's published refund object always has `payment_id` and `is_partial`. Not yet tried against a real refund |
 
 ## Change Log
 
@@ -1084,3 +1085,4 @@ public-by-design guard, and `safeNext` rejects protocol-relative, backslash and 
 | 2027-01-01 | Report faults R-01 to R-06 FIXED with regression tests (see "Report faults found 2027-01-01"); golden snapshots and all public demos regenerated. |
 | 2027-01-01 | R-07 FIXED: an unknown birth time is now read from three pillars instead of an assumed noon. |
 | 2027-01-01 | R-08 to R-11 FIXED: one verdict per year, visible and hidden wealth told apart, no claims from the wrong element. Golden snapshots and demos regenerated. |
+| 2027-01-01 | R-12 FIXED: refunds match by payment id, partial refunds keep the order paid, second payments reach the owner. |

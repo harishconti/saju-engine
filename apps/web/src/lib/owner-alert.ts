@@ -176,6 +176,46 @@ export async function notifyOwnerEngineFailure(input: EngineFailureAlertInput): 
 }
 
 /**
+ * "This customer has paid twice."
+ *
+ * Two checkout tabs can both be paid: the order is fulfilled once, and the second payment would
+ * otherwise sit at the provider until the customer complained. Never throws.
+ */
+export async function notifyOwnerSecondPayment(input: {
+  orderId: string;
+  paymentId: string;
+  firstPaymentId: string;
+}): Promise<boolean> {
+  try {
+    const recipients = ownerRecipients();
+    if (recipients.length === 0) return false;
+
+    const text = [
+      "An order that was already paid has been paid a second time.",
+      "",
+      `Order: ${input.orderId}`,
+      `First payment: ${input.firstPaymentId}`,
+      `Second payment: ${input.paymentId}`,
+      "",
+      "Only one reading is made. Refund the second payment in the Dodo dashboard: the order stays",
+      "paid, because the refund is matched to the payment it belongs to.",
+      `Admin: ${appUrl()}/admin`,
+    ].join("\n");
+
+    const result = await sendEmail({
+      to: recipients,
+      subject: "An order was paid twice: refund the second payment",
+      text,
+    });
+    return result.ok;
+  } catch (err) {
+    // A notification problem is never a payment problem: the audit row is the durable record.
+    console.error("second payment alert failed:", err instanceof Error ? err.message : "unknown");
+    return false;
+  }
+}
+
+/**
  * "An erasure finished locally but the account can still sign in." (AU-25)
  *
  * The local half of an erasure commits before the Neon Auth identity is deleted, deliberately: the
