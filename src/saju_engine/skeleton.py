@@ -240,7 +240,7 @@ def generate_skeleton(
         "",
         f"- **Name**: {chart.name or '—'}",
         f"- **Gender**: {chart.gender or '—'}",
-        f"- **Birth date/time**: {chart.birth_date} {chart.birth_time}",
+        f"- **Birth date/time**: {chart.birth_date} {chart.birth_time_label}",
         f"- **Location**: {chart.city or '—'} (lon={chart.longitude or '—'})",
         f"- **Zi-hour convention**: {chart.convention}",
         "",

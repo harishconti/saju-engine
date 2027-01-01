@@ -68,7 +68,7 @@ model Profile {
   country    String
   latitude   Decimal?  @db.Decimal(9, 6)
   longitude  Decimal?  @db.Decimal(9, 6)              // drives solar-time correction
-  timeKnown  Boolean   @default(true)                 // false => birthTime is a guess; surface a caveat
+  timeKnown  Boolean   @default(true)                 // false => birthTime is a placeholder; no hour pillar
   isDefault  Boolean   @default(false)
   // Derived chart summary, computed ONCE when the profile is created (never at read time).
   // Lets the dashboard and the order flow show the four pillars for confirmation before payment —
@@ -104,9 +104,9 @@ enum Gender {
 > **`gender` is required.** `render_single` raises `"PDF generation requires gender Female or Male so
 > major-luck timing can be computed"` without it. The intake form must not allow it to be skipped.
 
-> **`timeKnown`** exists because "I don't know my birth time" is common and the hour pillar is
-> genuinely uncertain in that case. The engine already flags hour-boundary and solar-term-boundary
-> knife-edges; this widens the caveat. Never silently default to 12:00 and present it as fact.
+> **`timeKnown`** exists because "I don't know my birth time" is common. When it is false the
+> engine reads three pillars and no hour pillar (`compute_chart(time_known=False)`), and the report
+> opens with a birth-time note. `birthTime` is then a 12:00 placeholder that no reading may show or use.
 
 > **`chartJson` / `chartComputedAt`** exist so the dashboard and the order flow can show the derived
 > four pillars without calling the engine on every page load, and so the order flow can satisfy the

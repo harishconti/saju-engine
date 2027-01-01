@@ -578,7 +578,7 @@ def compat_daybranch(a: Chart, b: Chart) -> CompatSubResult:
     secondary_score = 0
     secondary_count = 0
     day_b = b.day.branch
-    for branch_b in [b.year.branch, b.month.branch, b.hour.branch]:
+    for branch_b in [p.branch for p in (b.year, b.month, b.hour) if p]:
         if branch_b == day_b:
             continue  # already counted as primary
         secondary_count += 1
@@ -589,7 +589,7 @@ def compat_daybranch(a: Chart, b: Chart) -> CompatSubResult:
 
     # Reverse direction: B's day branch vs A's non-day branches.
     day_a = a.day.branch
-    for branch_a in [a.year.branch, a.month.branch, a.hour.branch]:
+    for branch_a in [p.branch for p in (a.year, a.month, a.hour) if p]:
         if branch_a == day_a:
             continue
         secondary_count += 1

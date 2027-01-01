@@ -930,3 +930,13 @@ def test_script_is_empty_when_the_report_promises_no_audio():
     assert payload["script"] == ""
     assert payload["chunks"] == []
     assert payload["stats"]["chars"] == 0
+
+
+def test_an_unknown_birth_time_reaches_the_engine():
+    """R-07: `timeKnown` used to stop at the label, and the chart got a noon hour pillar."""
+    data = body_of(chart(chart_request(timeKnown=False, birthTime="12:00"), authorization=AUTH))
+    assert [p["label"] for p in data["pillars"]] == ["Year", "Month", "Day"]
+    assert any("birth time is unknown" in c for c in data["caveats"])
+    # The placeholder time changes nothing.
+    other = body_of(chart(chart_request(timeKnown=False, birthTime=""), authorization=AUTH))
+    assert other["pillars"] == data["pillars"]

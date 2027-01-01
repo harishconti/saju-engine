@@ -521,7 +521,7 @@ def generate_luck_cycle_report(chart, *, favorable_override: Optional[str] = Non
     lines += [
         f"# {name} — Luck Cycle & Lifetime Decade Roadmap",
         "",
-        f"**Born:** {chart.birth_date} · {chart.birth_time} · {chart.city or '—'}  ",
+        f"**Born:** {chart.birth_date} · {chart.birth_time_label} · {chart.city or '—'}  ",
         f"**Day Master:** {chart.day_master}  ",
         f"**Strength:** {RP.verdict_label(verdict)}  ",
         f"**Favorable (용신):** {fav} · **Supporting (희신):** {sup}"
@@ -539,8 +539,8 @@ def generate_luck_cycle_report(chart, *, favorable_override: Optional[str] = Non
         "",
         "## Chart at a Glance",
         "",
-        f"- **Four Pillars:** {chart.year.combined} · {chart.month.combined} · "
-        f"{chart.day.combined} · {chart.hour.combined}",
+        "- **Four Pillars:** "
+        + " · ".join(RP.pillar_cells(chart, lambda p: p.combined)),
         f"- **Career mode (dominant ten-god):** {_career_mode(chart)} "
         "*(see knowledge/12-career-and-vocation.md §Ten-God → Career Mode)*",
         f"- **Flavour of work (favorable element):** {_FIELD_BY_ELEMENT.get(fav, '—')} "

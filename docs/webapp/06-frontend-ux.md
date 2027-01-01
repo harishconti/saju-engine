@@ -206,7 +206,7 @@ instead; see the rationale in the route.
 
 - **Gender is required** and the form must say why (major-luck direction is undefined without it).
 - **"I don't know my birth time"** is a first-class path: it sets `timeKnown: false` and the UI
-  explains that the hour pillar becomes uncertain and the report will say so.
+  explains that the reading uses three pillars and leaves the hour pillar out.
 - **Birthplace is a typeahead over a shipped index, never a request-time geocode.** Since 2026-10-17 the
   index is GeoNames `cities5000` (**69,818 places**) shipped as `public/city-index.json` and fetched in
   the background on mount; before that it was a hand-written table of **156**, twelve of them in India,

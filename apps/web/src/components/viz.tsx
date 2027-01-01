@@ -40,7 +40,8 @@ export interface PillarCell {
 
 /**
  * The four pillars (四柱). Mono typeface keeps the glyph columns aligned; the day pillar is marked
- * because it carries the Day Master.
+ * because it carries the Day Master. With no birth time there is no hour pillar, and the fourth cell
+ * says so instead of leaving a gap.
  */
 export function FourPillarsChart({
   pillars,
@@ -77,6 +78,12 @@ export function FourPillarsChart({
           </div>
         );
       })}
+      {pillars.length === 3 ? (
+        <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border px-2 py-3 text-center">
+          <span className="eyebrow text-[10px]">Hour</span>
+          <span className="text-xs text-muted-foreground">Unknown</span>
+        </div>
+      ) : null}
     </div>
   );
 }

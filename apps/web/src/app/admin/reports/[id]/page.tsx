@@ -12,7 +12,7 @@ import {
 } from "@/components/viz";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { elementCountsFrom, parseChartSummary } from "@/lib/chart";
+import { elementCountsFrom, profileChart } from "@/lib/chart";
 import { describeBirth } from "@/lib/birth";
 import { formatBytes, formatDateTime, timeAgo } from "@/lib/format";
 import { tierFor } from "@/lib/tiers";
@@ -51,8 +51,8 @@ export default async function AdminReviewPage({ params }: { params: Promise<{ id
   const artifacts = artifactSummary({ pdfKey: report.pdfKey, htmlKey: report.htmlKey });
 
   const tier = tierFor(report.kind, report.tier);
-  const chartA = parseChartSummary(report.profileA.chartJson);
-  const chartB = report.profileB ? parseChartSummary(report.profileB.chartJson) : null;
+  const chartA = profileChart(report.profileA);
+  const chartB = report.profileB ? profileChart(report.profileB) : null;
 
   const overrideA = report.order?.favorableOverrideA ?? null;
   const overrideB = report.order?.favorableOverrideB ?? null;
@@ -202,7 +202,7 @@ export default async function AdminReviewPage({ params }: { params: Promise<{ id
                   })}
                 />
                 <KeyValue label="Timezone" value={report.profileA.timezone ?? "offset only"} />
-                <KeyValue label="Time known" value={report.profileA.timeKnown ? "yes" : "no — hour uncertain"} />
+                <KeyValue label="Time known" value={report.profileA.timeKnown ? "yes" : "no — read without an hour pillar"} />
                 {report.profileB ? (
                   <>
                     <KeyValue label="Partner" value={`${report.profileB.label} (${report.profileB.fullName})`} />

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { orderSchema, profileSchema, sampleEmailSchema, sampleRequestSchema } from "../validation/schemas";
 import { formatUSD, timeAgo, REPORT_STATUS_HELP } from "../format";
 import { isAdminEmail, hasMinRole, roleForEmail, ROLE_RANK } from "../roles";
-import { parseChartSummary, elementCountsFrom } from "../chart";
+import { elementCountsFrom, isNoonGuessChart, parseChartSummary, profileChart } from "../chart";
 
 describe("profile validation", () => {
   const valid = {
@@ -177,6 +177,24 @@ describe("chart summary", () => {
     expect(parsed?.pillars.map((p) => p.label)).toEqual(["Year", "Month", "Day", "Hour"]);
     expect(parsed?.dayMaster.char).toBe("辛");
     expect(parsed?.caveats).toEqual(["hour boundary"]);
+  });
+
+  it("shows no hour pillar when the birth time is unknown, even on a chart stored from a noon guess", () => {
+    const pillar = (label: string) => ({ stem: "甲", branch: "子", label });
+    const stored = (labels: string[]) => ({ pillars: labels.map(pillar), dayMaster: { char: "辛" } });
+    const four = stored(["Year", "Month", "Day", "Hour"]);
+    const three = stored(["Year", "Month", "Day"]);
+
+    expect(profileChart({ chartJson: four, timeKnown: true })?.pillars).toHaveLength(4);
+    expect(profileChart({ chartJson: four, timeKnown: false })?.pillars.map((p) => p.label)).toEqual([
+      "Year",
+      "Month",
+      "Day",
+    ]);
+    expect(isNoonGuessChart({ chartJson: four, timeKnown: false })).toBe(true);
+    expect(isNoonGuessChart({ chartJson: four, timeKnown: true })).toBe(false);
+    expect(isNoonGuessChart({ chartJson: three, timeKnown: false })).toBe(false);
+    expect(isNoonGuessChart({ chartJson: null, timeKnown: false })).toBe(false);
   });
 
   it("normalises element keys for the viz components", () => {

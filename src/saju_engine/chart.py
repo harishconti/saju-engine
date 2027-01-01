@@ -119,7 +119,7 @@ class NatalData:
 
     @property
     def pillars(self) -> List[Pillar]:
-        return [self.year, self.month, self.day, self.hour]
+        return [p for p in (self.year, self.month, self.day, self.hour) if p is not None]
 
     @property
     def branches(self) -> List[str]:
@@ -166,7 +166,15 @@ class Chart:
     gender: Optional[str] = None      # "M" or "F"
     birth_date: str = ""              # ISO "YYYY-MM-DD" (original input)
     effective_date: str = ""          # ISO "YYYY-MM-DD" (actual day-pillar date after solar/zi adjustment)
-    birth_time: str = ""              # "HH:MM"
+    birth_time: str = ""              # "HH:MM"; the noon stand-in when time_known is False
+    # False when the birth hour is unknown. `hour` is then None and every list derived
+    # from the pillars covers three of them; `birth_time` only anchors date arithmetic
+    # (luck start, 입춘) and must not be shown — use `birth_time_label`.
+    time_known: bool = True
+    # Set with time_known=False: how far the reading depends on the missing hour
+    # (see engine._hour_sensitivity) and the month pillar on the other side of a
+    # solar term that fell on the birth day, if one did.
+    hour_sensitivity: Optional[dict] = None
     city: Optional[str] = None
     longitude: Optional[float] = None
     utc_offset: float = 9.0            # birth timezone offset in hours (input, not solar-corrected)
@@ -176,7 +184,7 @@ class Chart:
     year: Pillar = None  # type: ignore
     month: Pillar = None  # type: ignore
     day: Pillar = None  # type: ignore
-    hour: Pillar = None  # type: ignore
+    hour: Optional[Pillar] = None     # None when the birth time is unknown
 
     # Solar-time correction info (None when use_solar_time=False)
     solar_correction: Optional[dict] = None
@@ -248,7 +256,7 @@ class Chart:
     # ── Convenience properties ──────────────────────────────────────────────
     @property
     def pillars(self) -> List[Pillar]:
-        return [self.year, self.month, self.day, self.hour]
+        return [p for p in (self.year, self.month, self.day, self.hour) if p is not None]
 
     @property
     def branches(self) -> List[str]:
@@ -257,6 +265,11 @@ class Chart:
     @property
     def stems(self) -> List[str]:
         return [p.stem for p in self.pillars]
+
+    @property
+    def birth_time_label(self) -> str:
+        """The birth time as it may be shown to a client."""
+        return self.birth_time if self.time_known else "birth time unknown"
 
     # ── Logical cluster views ────────────────────────────────────────────────
     @property
@@ -345,7 +358,9 @@ class Chart:
             "gender": self.gender,
             "birth_date": self.birth_date,
             "effective_date": self.effective_date,
-            "birth_time": self.birth_time,
+            "birth_time": self.birth_time if self.time_known else None,
+            "time_known": self.time_known,
+            "hour_sensitivity": self.hour_sensitivity,
             "city": self.city,
             "longitude": self.longitude,
             "utc_offset": self.utc_offset,

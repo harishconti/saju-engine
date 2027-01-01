@@ -310,7 +310,8 @@ export function SampleFlow({ signedIn, engineReady }: { signedIn: boolean; engin
               <span>
                 <span className="font-medium text-foreground">I don&apos;t know my birth time</span>
                 <span className="ml-1 text-muted-foreground">
-                  The hour pillar becomes uncertain and we&apos;ll say so rather than guessing a time for you.
+                  We&apos;ll read your year, month and day pillars and leave the hour pillar out, rather than
+                  guessing a time for you.
                 </span>
               </span>
             </label>

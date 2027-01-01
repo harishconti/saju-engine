@@ -33,18 +33,76 @@ from .chart import Chart, Pillar, TenGodHit, DaeunPeriod
 from .lookup import TENGOD_EN as _TENGOD_EN
 
 
+def _pillar(position: str, stem: str, branch: str) -> Pillar:
+    roles = L.HIDDEN_STEMS.get(branch, {})
+    hidden = [(role, roles[role]) for role in ("main", "middle", "residual") if roles.get(role)]
+    return Pillar(position=position, stem=stem, branch=branch, hidden_stems=hidden)
+
+
 def _build_pillars(raw: dict) -> list[Pillar]:
-    pillars = []
-    for pos in ("year", "month", "day", "hour"):
-        stem = raw[f"{pos}_stem"]
-        branch = raw[f"{pos}_branch"]
-        hidden = []
-        for role in ("main", "middle", "residual"):
-            s = L.HIDDEN_STEMS.get(branch, {}).get(role)
-            if s:
-                hidden.append((role, s))
-        pillars.append(Pillar(position=pos, stem=stem, branch=branch, hidden_stems=hidden))
-    return pillars
+    return [_pillar(pos, raw[f"{pos}_stem"], raw[f"{pos}_branch"])
+            for pos in ("year", "month", "day", "hour")]
+
+
+def _assess_balance(chart: Chart) -> None:
+    """Strength and grid candidates, from whichever pillars the chart has."""
+    hidden = [(role, stem) for p in chart.pillars for role, stem in p.hidden_stems]
+    chart.strength_assessment = STR.assess_strength(
+        day_master=chart.day_master,
+        month_branch=chart.month.branch,
+        stems=chart.stems,
+        hidden_stems=hidden,
+    )
+    # Structural / grid pattern candidates (non-interpretive flags)
+    chart.patterns = PAT.detect_patterns(
+        day_master=chart.day_master,
+        month_stem=chart.month.stem,
+        month_branch=chart.month.branch,
+        branches=chart.branches,
+        stems=chart.stems,
+        hidden_stems=hidden,
+        strength_verdict=chart.strength_assessment.get("verdict", ""),
+    )
+
+
+def _hour_sensitivity(chart: Chart, favorable: str, use_solar_time: bool) -> dict:
+    """How much of a three-pillar reading would survive learning the birth hour.
+
+    Tries each of the twelve hour pillars the day allows and counts how many keep
+    the favorable element and the strength verdict, so the report can say how firm
+    they are instead of hinting at it.
+    """
+    same_favorable = same_strength = 0
+    verdict = chart.strength_assessment["verdict"]
+    for branch in L.BRANCH_INDEX:
+        trial = Chart(year=chart.year, month=chart.month, day=chart.day,
+                      hour=_pillar("hour", P._hour_stem(chart.day.stem, branch), branch),
+                      day_master=chart.day_master, day_master_info=chart.day_master_info)
+        _assess_balance(trial)
+        same_favorable += YS.favorable_element(trial).element == favorable
+        same_strength += trial.strength_assessment["verdict"] == verdict
+    y, m, d = (int(x) for x in chart.birth_date.split("-"))
+    edges = [P._independent_year_month_pillar(y, m, d, h, mi, chart.utc_offset)
+             for h, mi in ((0, 0), (23, 59))]
+    day_edges = [
+        P.compute_pillars(year=y, month=m, day=d, hour=h, minute=mi, longitude=chart.longitude,
+                          utc_offset=chart.utc_offset, use_solar_time=use_solar_time,
+                          convention=chart.convention)
+        for h, mi in ((0, 0), (23, 59))
+    ]
+    other_days = {r["day_stem"] + r["day_branch"] for r in day_edges} - {chart.day.combined}
+    months = [e and (e["year_stem"] + e["year_branch"], e["month_stem"] + e["month_branch"])
+              for e in edges]
+    return {
+        "hours_tried": len(L.BRANCH_INDEX),
+        "same_favorable": same_favorable,
+        "same_strength": same_strength,
+        # Set when a solar term fell on the birth day: (year, month) pillars
+        # before and after it, either of which may be the right pair.
+        "term_day": months if months[0] != months[1] else None,
+        # The day pillar a birth right at either midnight would have, if different.
+        "midnight_day": sorted(other_days)[0] if other_days else None,
+    }
 
 
 def _derive_ten_gods(chart: Chart) -> list[TenGodHit]:
@@ -254,8 +312,9 @@ def compute_chart(
     year: int,
     month: int,
     day: int,
-    hour: int,
+    hour: Optional[int] = None,
     minute: int = 0,
+    time_known: bool = True,
     city: Optional[str] = None,
     longitude: Optional[float] = None,
     utc_offset: float = 9.0,
@@ -277,6 +336,10 @@ def compute_chart(
     §십이신살 school note.
 
     `gender` must be 'M' or 'F' (or None to skip 대운 computation).
+    `time_known=False` is for a birth whose hour nobody knows. The chart then has
+    three pillars (`chart.hour` is None); `hour` and `minute` are ignored, and noon
+    only anchors date arithmetic. Guessing an hour instead changed the favorable
+    element for about a quarter of charts.
     `utc_offset` defaults to 9.0 (Korea). Pass 5.5 for India.
     `convention` defaults to ``"korean"`` — Korean 명리 야자시 semantics where
     23:00–00:59 belongs to the *current* day's 자 hour. Use ``"chinese"`` for
@@ -287,6 +350,10 @@ def compute_chart(
     major-luck, annual-luck, monthly-luck, and daily-luck overlays. They default
     to the day `compute_chart` is called.
     """
+    if not time_known:
+        hour, minute = 12, 0
+    elif hour is None:
+        raise ValueError("hour is required unless time_known=False")
     _validate_input(year, month, day, hour, minute, gender, longitude, convention, star_anchor,
                     utc_offset)
     today = date.today()
@@ -330,6 +397,15 @@ def compute_chart(
         star_anchor=star_anchor,
     )
     chart.year, chart.month, chart.day, chart.hour = _build_pillars(raw)
+    if not time_known:
+        chart.time_known = False
+        chart.hour = None
+        # Both describe how close the clock time sits to a boundary; there is no clock time.
+        chart.zi_time_type = None
+        chart.term_boundary = None
+        if chart.solar_correction:
+            chart.solar_correction = {k: v for k, v in chart.solar_correction.items()
+                                      if k != "hour_boundary"}
     chart.day_master = chart.day.stem
     chart.day_master_info = L.STEM_INFO[chart.day_master]
 
@@ -346,11 +422,6 @@ def compute_chart(
     chart.daeun = _build_daeun(chart, n_periods=n_periods, utc_offset=utc_offset)
 
     # Optional overlays
-    all_hidden = [
-        (role, stem)
-        for p in chart.pillars
-        for role, stem in p.hidden_stems
-    ]
     chart.stars = S.derive_stars(
         day_stem=chart.day_master,
         day_branch=chart.day.branch,
@@ -361,28 +432,14 @@ def compute_chart(
         anchor=star_anchor,
         year_branch=chart.year.branch,
     )
-    chart.strength_assessment = STR.assess_strength(
-        day_master=chart.day_master,
-        month_branch=chart.month.branch,
-        stems=chart.stems,
-        hidden_stems=all_hidden,
-    )
-
-    # Structural / grid pattern candidates (non-interpretive flags)
-    chart.patterns = PAT.detect_patterns(
-        day_master=chart.day_master,
-        month_stem=chart.month.stem,
-        month_branch=chart.month.branch,
-        branches=chart.branches,
-        stems=chart.stems,
-        hidden_stems=all_hidden,
-        strength_verdict=chart.strength_assessment.get("verdict", "") if chart.strength_assessment else "",
-    )
+    _assess_balance(chart)
 
     # Major-luck (대운) activation overlay. Uses the climate-resolved 용신
     # (not the raw strength-heuristic candidate) for the favorable/neutral/
     # unfavorable lean per period — see daeun_overlay.py's docstring.
     _resolved_fe = YS.favorable_element(chart)
+    if not time_known:
+        chart.hour_sensitivity = _hour_sensitivity(chart, _resolved_fe.element, use_solar_time)
     chart.daeun = DO.build_daeun_overlays(
         day_master=chart.day_master,
         natal_branches=chart.branches,

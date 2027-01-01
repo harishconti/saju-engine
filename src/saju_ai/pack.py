@@ -236,6 +236,8 @@ def _hour_uncertainty(chart) -> Optional[Dict[str, Any]]:
     about birth-time accuracy". The engine already computes the margin; the letter
     just has to say it out loud.
     """
+    if not getattr(chart, "time_known", True):
+        return {"birth_time": "unknown", "hour_pillar": "left out of this reading"}
     boundary = ((getattr(chart, "solar_correction", None) or {}).get("hour_boundary")) or None
     if not boundary:
         return None

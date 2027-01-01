@@ -279,8 +279,8 @@ export function ProfileForm({
             <span>
               <span className="font-medium text-foreground">I don&apos;t know the birth time.</span>
               <span className="ml-1 text-muted-foreground">
-                The hour pillar becomes genuinely uncertain, and the reading will say so rather than quietly
-                assuming a time.
+                The reading will use the year, month and day pillars and leave the hour pillar out, rather
+                than assuming a time.
               </span>
             </span>
           </label>

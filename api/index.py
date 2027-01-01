@@ -486,7 +486,9 @@ class BirthData:
             raise _http(422, "MISSING_TIMEZONE", "A timezone or UTC offset is required.")
 
         year, month, day = (int(p) for p in profile.birthDate.split("-"))
-        hour, minute = (int(p) for p in (profile.birthTime or "12:00").split(":"))
+        # An unknown time is noon for the UTC-offset lookup only; the chart gets no hour pillar.
+        clock = (profile.birthTime or "12:00") if profile.timeKnown else "12:00"
+        hour, minute = (int(p) for p in clock.split(":"))
 
         try:
             offset, from_timezone = derive_utc_offset(
@@ -515,6 +517,7 @@ class BirthData:
             month=self.month,
             day=self.day,
             hour=self.hour,
+            time_known=self.time_known,
             minute=self.minute,
             city=self.city,
             longitude=self.longitude,
@@ -641,7 +644,9 @@ def _chart_summary(chart, override: Optional[str] = None) -> Dict[str, Any]:
             {"stem": chart.year.stem, "branch": chart.year.branch, "label": "Year"},
             {"stem": chart.month.stem, "branch": chart.month.branch, "label": "Month"},
             {"stem": chart.day.stem, "branch": chart.day.branch, "label": "Day"},
-            {"stem": chart.hour.stem, "branch": chart.hour.branch, "label": "Hour"},
+            # Absent when the birth time is unknown: the dashboard draws what it is given.
+            *([{"stem": chart.hour.stem, "branch": chart.hour.branch, "label": "Hour"}]
+              if chart.hour else []),
         ],
         "dayMaster": {
             "char": chart.day_master,

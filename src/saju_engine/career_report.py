@@ -521,7 +521,7 @@ def generate_career_report(chart, *, favorable_override: Optional[str] = None) -
     lines: List[str] = [
         f"# {name} — Career, Business & Wealth Deep-Dive",
         "",
-        f"**Born:** {chart.birth_date} · {chart.birth_time} · {chart.city or '—'}  ",
+        f"**Born:** {chart.birth_date} · {chart.birth_time_label} · {chart.city or '—'}  ",
         f"**Day Master:** {chart.day_master}  ",
         f"**Strength:** {RP.verdict_label(verdict)}  ",
         f"**Favorable (용신):** {fav} · **Supporting (희신):** {sup}"

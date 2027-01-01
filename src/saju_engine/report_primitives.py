@@ -89,6 +89,56 @@ def plain(text: str) -> str:
     return f"> **In plain words:** {text}"
 
 
+PILLAR_LABELS = ("Year", "Month", "Day", "Hour")
+
+
+def pillar_cells(chart, cell) -> List[str]:
+    """`cell(pillar)` for year, month, day and hour; "Unknown" where the hour is missing."""
+    return [cell(p) if p else "Unknown" for p in (chart.year, chart.month, chart.day, chart.hour)]
+
+
+def unknown_time_note(chart, *, name: str = "", reader_confirmed: bool = False) -> List[str]:
+    """What a reading without a birth time covers, leaves out, and is unsure of.
+
+    Empty when the birth time is known. `name` labels the note in a two-person report.
+    """
+    if chart.time_known:
+        return []
+    s = chart.hour_sensitivity or {}
+    label = f" ({name})" if name else ""
+    text = (
+        f"> **⚠ Birth-time note{label}:** the birth time is unknown, so this reading uses three "
+        "pillars (year, month and day) and leaves the hour pillar out. It does not read what that "
+        "pillar describes: later life, children and what you build toward."
+    )
+    if s and not reader_confirmed:
+        tried = s["hours_tried"]
+        text += (
+            f" Checked against all {tried} possible birth hours, the favorable element stays the "
+            f"same in {s['same_favorable']} and the strength reading in {s['same_strength']}, so "
+            + ("read both as likely rather than certain."
+               if min(s["same_favorable"], s["same_strength"]) >= 0.75 * tried
+               else "hold them loosely until you can find the time.")
+        )
+    if chart.daeun:
+        text += " Major-luck dates can move by up to about two months either way."
+    if s.get("midnight_day"):
+        text += (
+            f" A birth close to midnight would also change the day pillar to "
+            f"**{s['midnight_day']}**, and with it the whole reading."
+        )
+    lines = [text]
+    if s.get("term_day"):
+        (year_a, month_a), (year_b, month_b) = s["term_day"]
+        pair = (f"month pillar is **{month_a}** for a birth earlier that day and **{month_b}** later"
+                if year_a == year_b else
+                f"year and month pillars are **{year_a}** and **{month_a}** for a birth earlier "
+                f"that day, and **{year_b}** and **{month_b}** later")
+        lines += ["", f"> **⚠ Season-change note{label}:** the Saju month changed on this birth "
+                      f"date, so the {pair}. This reading uses **{chart.month.combined}**."]
+    return lines
+
+
 def bar(pct: float, width: int = 20) -> str:
     """ASCII presence bar: round(pct/100*width) filled cells of `width`."""
     filled = round(pct / 100 * width)

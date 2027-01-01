@@ -1096,7 +1096,7 @@ _Base natal reading — engine-derived (manual prose pending)._
 
 **Name:** {chart.name or '—'}
 **Gender:** {chart.gender or '—'}
-**Born:** {dob}, {chart.birth_time} ({location})
+**Born:** {dob}, {chart.birth_time_label} ({location})
 **Day Master:** {dm}
 
 ## Four Pillars (사주, 四柱)

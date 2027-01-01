@@ -1185,7 +1185,7 @@ def family_dynamics(ctx) -> str:
     chart = _ctx_get(ctx, "chart")
     year_branch = chart.year.branch
     month_branch = chart.month.branch
-    hour_branch = chart.hour.branch
+    hour_branch = chart.hour.branch if chart.hour else None
     peach = chart.stars.get("peach_blossom", []) if chart.stars else []
     travel = chart.stars.get("travelling_star", []) if chart.stars else []
     parts = [

@@ -309,6 +309,8 @@ def _solar_time_note(chart) -> List[str]:
     given; reports must surface it so the reader can audit which hour pillar
     the chart used (external-review feedback, 2026-09-07).
     """
+    if not chart.time_known:
+        return []  # no clock time to correct; RP.unknown_time_note says so
     sc = getattr(chart, "solar_correction", None) or {}
     original = sc.get("original_time")
     solar = sc.get("solar_time")
@@ -516,8 +518,9 @@ def _section_cover(ctx: _ReportContext, compact: bool = False) -> List[str]:
         "",
         f"*{tier['tagline']}*",
         "",
-        f"**Born:** {ctx.chart.birth_date} · {ctx.chart.birth_time} · {ctx.chart.city or '—'}",
+        f"**Born:** {ctx.chart.birth_date} · {ctx.chart.birth_time_label} · {ctx.chart.city or '—'}",
         "",
+        *RP.unknown_time_note(ctx.chart, reader_confirmed=ctx.fe.confidence == "reader-confirmed"),
         *_solar_time_note(ctx.chart),
         *_term_boundary_note(ctx.chart),
         *_year_month_correction_note(ctx.chart),
@@ -628,16 +631,18 @@ def _section_chart_at_a_glance(ctx: _ReportContext) -> List[str]:
         "| | Year | Month | Day | Hour |",
         "|---|---|---|---|---|",
     ]
-    stem_row = "| Stem | " + " | ".join(p.stem for p in ctx.chart.pillars) + " |"
-    branch_row = "| Branch | " + " | ".join(p.branch for p in ctx.chart.pillars) + " |"
-    hidden_row = "| Hidden Stems | " + " | ".join(_hidden_stems_str(p) for p in ctx.chart.pillars) + " |"
+    stem_row = "| Stem | " + " | ".join(RP.pillar_cells(ctx.chart, lambda p: p.stem)) + " |"
+    branch_row = "| Branch | " + " | ".join(RP.pillar_cells(ctx.chart, lambda p: p.branch)) + " |"
+    hidden_row = "| Hidden Stems | " + " | ".join(RP.pillar_cells(ctx.chart, _hidden_stems_str)) + " |"
     lines += [stem_row, branch_row, hidden_row, ""]
 
     lines += ["### Element Balance", ""]
     lines += _element_balance_table(ctx.chart)
     lines += [
         "",
-        "> _Methodology: each element's share counts the 4 visible stems (year/month/day/hour) at weight "
+        "> _Methodology: each element's share counts the "
+        + ("4 visible stems (year/month/day/hour)" if ctx.chart.time_known
+           else "3 visible stems (year/month/day)") + " at weight "
         "1.0, plus every branch's hidden stems (藏干) at reduced weights (main qi 0.6, middle 0.3, "
         "residual 0.1) — a branch's own elemental weight is carried entirely through its hidden stems "
         "(its main-qi hidden stem is usually the branch's nominal element), not counted a second time as "
@@ -1297,8 +1302,8 @@ def _section_natal_patterns(ctx: _ReportContext) -> List[str]:
         rels.append(("Directional Harmony", f"{a}+{b}+{c}", f"a full seasonal frame ({label}) concentrating that element"))
     stems = ctx.chart.stems
     seen_sc = set()
-    for i in range(4):
-        for j in range(i + 1, 4):
+    for i in range(len(stems)):
+        for j in range(i + 1, len(stems)):
             if L.stem_clash(stems[i], stems[j]) and (stems[i], stems[j]) not in seen_sc:
                 seen_sc.add((stems[i], stems[j]))
                 rels.append(("Stem Clash (천간충)", f"{stems[i]}↔{stems[j]}",
@@ -1893,7 +1898,7 @@ def _section_sample_hook(ctx: _ReportContext) -> List[str]:
         "",
         "| Year | Month | Day | Hour |",
         "|---|---|---|---|",
-        "| " + " | ".join(p.combined for p in ctx.chart.pillars) + " |",
+        "| " + " | ".join(RP.pillar_cells(ctx.chart, lambda p: p.combined)) + " |",
         "",
         "### Element Balance",
         "",

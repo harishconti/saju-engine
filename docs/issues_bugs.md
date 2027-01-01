@@ -1045,6 +1045,7 @@ public-by-design guard, and `safeNext` rejects protocol-relative, backslash and 
 | R-04 | The couples' "Joint Note" said "same annual pillar" on every row, because the annual pillar is the same for everyone | FIXED: the note says what the year does to each partner's own chart |
 | R-05 | Clients were told a reader still had to confirm the favorable element, though the 10-hour release can send a reading no reader saw; several fillers had broken grammar ("help the you") | FIXED: worded as a best estimate; grammar corrected |
 | R-06 | The site, terms and delivery email said every paid reading was reviewed by a person | FIXED: the copy states the 10-hour rule, and the email says whether a person checked that reading |
+| R-07 | With "I don't know the birth time" ticked, the service still computed a noon hour pillar and the report read it as fact, naming "12:00" as the birth time | FIXED: `compute_chart(time_known=False)` leaves `chart.hour` as None and every report uses three pillars, with a birth-time note that says what is left out and how often the favorable element and strength hold across the 12 hours. Measured on 150 random births: three pillars match the true-hour favorable element 77% of the time, a noon guess 72%. Known-time reports are byte-identical. Guarded by `tests/test_unknown_birth_time.py` |
 
 ## Change Log
 
@@ -1077,3 +1078,4 @@ public-by-design guard, and `safeNext` rejects protocol-relative, backslash and 
 | 2026-11-22 | GitHub secrets added; `73c2fc2` installs the engine in the smoke job. Run `45052474213`: sweep + dispatch pass, smoke 14/15 (DOUBLE_GLOSS). Fixed the compat DOUBLE_GLOSS causes (P5-compat-heading-gloss + `(annual luck)` + `(Unfavorable Element)`); compat goldens regenerated and reviewed. |
 | 2026-12-09 | Independent re-audit of engine, service, webapp and CI recorded as "Audit 2026-12-09" (A-01 – A-17). Fixed A-01 – A-11 in `d63ef47`, `6cf89a4` and the follow-up engine-validation commit; A-12, A-14 – A-16 left OPEN, A-13 and A-17 documented. Suite 2,062 passed / 5 skipped / 13 xfailed. |
 | 2027-01-01 | Report faults R-01 to R-06 FIXED with regression tests (see "Report faults found 2027-01-01"); golden snapshots and all public demos regenerated. |
+| 2027-01-01 | R-07 FIXED: an unknown birth time is now read from three pillars instead of an assumed noon. |

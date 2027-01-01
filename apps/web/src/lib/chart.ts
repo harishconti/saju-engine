@@ -52,6 +52,25 @@ export function parseChartSummary(json: unknown): ChartSummary | null {
   };
 }
 
+/**
+ * A profile's stored chart, without an hour pillar the person never gave us.
+ *
+ * Until 2027-01 the engine read an unknown birth time as noon, so older rows hold a noon hour pillar.
+ * The pillar is dropped here; the rest of such a row still leans on noon until `isNoonGuessChart`
+ * has it computed again.
+ */
+export function profileChart(profile: { chartJson: unknown; timeKnown: boolean }): ChartSummary | null {
+  const chart = parseChartSummary(profile.chartJson);
+  if (!chart || profile.timeKnown) return chart;
+  return { ...chart, pillars: chart.pillars.filter((p) => p.label !== "Hour") };
+}
+
+/** True for a stored chart computed from a guessed noon, which should be computed again. */
+export function isNoonGuessChart(profile: { chartJson: unknown; timeKnown: boolean }): boolean {
+  if (profile.timeKnown) return false;
+  return parseChartSummary(profile.chartJson)?.pillars.some((p) => p.label === "Hour") ?? false;
+}
+
 import type { ElementCounts } from "@/components/viz";
 
 /** Element counts normalised to the five names, for the viz components. */
