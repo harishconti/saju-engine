@@ -44,7 +44,7 @@
 
 - **Day Master:** Gyeong (Yang Metal, 庚金)
 - **Strength:** Balanced — the month branch **亥** gives the Day Master a **seasonally weak baseline** by element relation *(see knowledge/09-interpretation-method.md)*; its 12운성 stage there is **병 (病)** — early momentum is depleted; you often build strength through recovery and patience (knowledge/06-twelve-stages.md). Peer/resource support and the output/wealth/authority drain sit close to even.
-- **Favorable Element:** Earth *(provisional — requires reader confirmation)* — The chart is close to balanced, so the least-represented element is offered as a starting point only — it is a folk heuristic, not a classical ruling, and the final 용신 (用神) requires the reader's argument from temperature, season, and blockage. Born in a non-temperate month, but the chart as a whole leans the other way, so the classical 조후 check is set aside and the strength-balance (억부) reading governs.
+- **Favorable Element:** Earth *(a best estimate: your chart is close to balanced)* — The chart is close to balanced, so the least-represented element is offered as a starting point. This is a common rule of thumb, not a classical ruling: a fuller analysis of 용신 (用神) also weighs temperature, season, and blockage, and could point to a different element. Born in a non-temperate month, but the chart as a whole leans the other way, so the classical 조후 check is set aside and the strength-balance (억부) reading governs.
 - **Why this element:** two classical checks apply here — the strength-balance (억부) reading points one way, while the climate-balance (조후) reading points to **Fire** for a cold-season chart. In this chart the strength reading takes priority because the chart is not extreme enough for the climate override; the classical priority rule decides between them.
 - **Supporting Element:** Fire
 - **Avoid / Watch:** Water (기신, watch) · Wood (구신, restrains Earth) · Metal (한신, drains Earth)
@@ -128,7 +128,7 @@ Wealth timing is read from where 재성 (Wealth) ten-gods appear and are support
 
 ### Wealth Preservation Note
 
-For a **Metal** Day Master with a **Balanced** reading, wealth preservation starts with diversification — never concentrate more than your chart can comfortably hold. Liquidity buffers aligned with the **Earth** element (its colors, foods, and rhythms) help the you stay flexible across unfavorable 대운 periods. Lean on **Earth**-aligned custodians and instruments rather than chasing growth alone.
+For a **Metal** Day Master with a **Balanced** reading, wealth preservation starts with diversification — never concentrate more than your chart can comfortably hold. Liquidity buffers aligned with the **Earth** element (its colors, foods, and rhythms) help you stay flexible across unfavorable 대운 periods. Lean on **Earth**-aligned custodians and instruments rather than chasing growth alone.
 
 > **In plain words:** Your chart leans toward earning alongside peers — teams, partnerships, independent practice. Fields and decades that carry Earth give the cleanest results; the timing tables show when.
 
@@ -210,4 +210,4 @@ This chart's gift is a strong companion presence that gives you real follow-thro
 - Classical framework: 적천수 (滴天髓), 연해자평 (淵海子平), 궁통보감 (窮通寶鑑), 명리정종, 자평진전 — as compiled in `knowledge/`.
 - Method: `knowledge/09-interpretation-method.md` (9-step procedure).
 - This reading describes tendencies, not fixed outcomes; it is for reflection and entertainment — not medical, legal, or financial advice.
-- The chart's heuristic verdicts (strength, 용신) are marked provisional where the classical sources disagree; a qualified reader confirms the final reading.
+- The chart's heuristic verdicts (strength, 용신) are best estimates where the classical sources disagree, and the reading says so where that applies.

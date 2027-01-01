@@ -20,6 +20,7 @@ from __future__ import annotations
 from typing import List, Optional
 
 from . import report_primitives as RP
+from . import sewoon as SE
 from .chart import Chart
 from .compat import WEIGHT, CompatReport, CompatSubResult, compat_score
 from .strength import element_balance_pct
@@ -187,14 +188,35 @@ def _daeun_lines(chart: Chart, name: str) -> List[str]:
     return lines
 
 
-def _annual_overlay(chart_a: Chart, chart_b: Chart, name_a: str, name_b: str) -> List[str]:
-    """Side-by-side annual luck table for the next several years."""
-    years: dict = {}
-    for hit in chart_a.sewoon:
-        years.setdefault(hit.year, {})["a"] = hit
-    for hit in chart_b.sewoon:
-        years.setdefault(hit.year, {})["b"] = hit
+_OVERLAY_REL_LABEL = {
+    "combine": "육합 (binding)", "clash": "충 (clash)", "harm": "해 (harm)",
+    "break": "파 (break)", "punish": "형 (punishment)",
+    "self_punish": "자형 (self-punishment)",
+}
 
+
+def _overlay_note(hit_a, hit_b, name_a: str, name_b: str) -> str:
+    """What the year's branch does to each partner's own chart.
+
+    The annual pillar is the same for everyone, so it can never tell the couple
+    apart; what differs is which natal branches it touches in each chart.
+    """
+    rels_a, rels_b = (
+        [_OVERLAY_REL_LABEL.get(r, r) for r in (h.relationship_types or [])]
+        for h in (hit_a, hit_b)
+    )
+    if not rels_a and not rels_b:
+        return "quiet year for both"
+    if rels_a == rels_b:
+        return f"both: {', '.join(rels_a)}"
+    return "; ".join(
+        f"{name}: {', '.join(rels) if rels else 'quiet'}"
+        for name, rels in ((name_a, rels_a), (name_b, rels_b))
+    )
+
+
+def _annual_overlay(chart_a: Chart, chart_b: Chart, name_a: str, name_b: str) -> List[str]:
+    """Side-by-side annual luck table: last year, this year and the next two."""
     # Bug found 2026-09-20 (external code-quality review): `date.today().year`
     # made the visible year range silently shift on every real-world day the
     # report is generated, with no way to pin it for a reproducible test or
@@ -204,34 +226,28 @@ def _annual_overlay(chart_a: Chart, chart_b: Chart, name_a: str, name_b: str) ->
     # chart carries no explicit `reference_date`, so behaviour is unchanged
     # for ordinary callers.
     current_year = (chart_a.reference_date_obj() or date.today()).year
-    lines: List[str] = []
-    lines.append("#### Annual Couple Timing Overlay")
-    lines.append("")
-    lines.append(f"| Year | {name_a} | {name_b} | Joint Note |")
-    lines.append("|---|---|---|---|")
-    for yr in sorted(years.keys()):
-        if yr < current_year - 1:
-            continue
-        ha = years[yr].get("a")
-        hb = years[yr].get("b")
-        a_txt = f"{ha.combined} ({ha.stem_tengod_en or ha.stem_tengod})" if ha else "—"
-        b_txt = f"{hb.combined} ({hb.stem_tengod_en or hb.stem_tengod})" if hb else "—"
-        note_parts: List[str] = []
-        if ha and hb:
-            if ha.combined == hb.combined:
-                note_parts.append("same annual pillar — shared theme")
-            else:
-                a_rels = ha.relationship_types or []
-                b_rels = hb.relationship_types or []
-                if not a_rels and not b_rels:
-                    note_parts.append("quiet year for both")
-                else:
-                    if a_rels:
-                        note_parts.append(f"{name_a}: {', '.join(a_rels)}")
-                    if b_rels:
-                        note_parts.append(f"{name_b}: {', '.join(b_rels)}")
-        note = "; ".join(note_parts) if note_parts else "—"
-        lines.append(f"| {yr} | {a_txt} | {b_txt} | {note} |")
+
+    # Evaluate each row at mid-year, as the single reports do. `chart.sewoon`
+    # evaluates every year at the *reference* month and day, so a report made
+    # between 1 January and 입춘 (about 4 February) labelled each year with the
+    # pillar of the year before it (bug found 2027-01-01).
+    def hits(chart: Chart):
+        return SE.build_sewoon_range(
+            chart.day_master, chart.branches, current_year - 1, current_year + 2,
+            natal_stems=chart.stems,
+        )
+
+    lines: List[str] = [
+        "#### Annual Couple Timing Overlay",
+        "",
+        f"| Year | {name_a} | {name_b} | Joint Note |",
+        "|---|---|---|---|",
+    ]
+    for ha, hb in zip(hits(chart_a), hits(chart_b)):
+        a_txt = f"{ha.combined} ({ha.stem_tengod_en or ha.stem_tengod})"
+        b_txt = f"{hb.combined} ({hb.stem_tengod_en or hb.stem_tengod})"
+        lines.append(
+            f"| {ha.year} | {a_txt} | {b_txt} | {_overlay_note(ha, hb, name_a, name_b)} |")
     lines.append("")
     return lines
 

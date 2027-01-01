@@ -208,7 +208,7 @@ The chart carries **Direct Wealth only as a hidden stem** — real, but latent r
 
 ### Wealth Preservation Note
 
-For a **Metal** Day Master with a **Balanced** reading, wealth preservation starts with diversification — never concentrate more than your chart can comfortably hold. Liquidity buffers aligned with the **Fire** element (its colors, foods, and rhythms) help the you stay flexible across unfavorable 대운 periods. Partnerships and joint ventures work well when the partner's element supports Fire; avoid partners whose chart emphasizes the unfavorable element, since their decisions tend to amplify the chart's existing pressure. Across a full lifetime, the disciplined saver with Fire-aligned custodians outperforms the aggressive investor whose chart cannot hold the volatility.
+For a **Metal** Day Master with a **Balanced** reading, wealth preservation starts with diversification — never concentrate more than your chart can comfortably hold. Liquidity buffers aligned with the **Fire** element (its colors, foods, and rhythms) help you stay flexible across unfavorable 대운 periods. Partnerships and joint ventures work well when the partner's element supports Fire; avoid partners whose chart emphasizes the unfavorable element, since their decisions tend to amplify the chart's existing pressure. Across a full lifetime, the disciplined saver with Fire-aligned custodians outperforms the aggressive investor whose chart cannot hold the volatility.
 
 ### Career Deep-Dive
 
@@ -302,7 +302,7 @@ The spouse palace **亥** (12-stage: 목욕) carries a main hidden stem that rel
 
 ### Friendship & Social Energy
 
-Friend and social energy is shaped by the chart's dominant classes — **Companion (3), Authority (3), Resource (3), Output (3)** — so the you tend to give and receive in those modes. You are naturally drawn to people who are visible, expressive, and energetic, and tends to feel drained by people who are harsh, critical, or cold. Social settings where the favorable **Fire** element is present (a community garden for Wood, a quiet studio for Water, a workshop for Metal) tend to feel more nourishing than large unstructured gatherings.
+Friend and social energy is shaped by the chart's dominant classes — **Companion (3), Authority (3), Resource (3), Output (3)** — so you tend to give and receive in those modes. You are naturally drawn to people who are visible, expressive, and energetic, and tend to feel drained by people who are harsh, critical, or cold. Social settings where the favorable **Fire** element is present (a community garden for Wood, a quiet studio for Water, a workshop for Metal) tend to feel more nourishing than large unstructured gatherings.
 
 ### Relationship Deep-Dive
 
@@ -313,7 +313,7 @@ With the spouse palace **亥** sitting in the **목욕** 12-stage and carrying h
 Commitment timing is read from your **관성 (husband star)** and your spouse palace **亥** (the day branch) *(see knowledge/08-luck-pillars.md Part 5b)*. Major-luck windows that open the theme: **戊寅** (ages 33-42: 寅亥 육합 into the spouse palace); **丁丑** (ages 43-52: 편관 spouse-star stem). The years where the most signals converge: **2027 丁未** (편관 spouse-star year, 亥卯未 삼합 through the spouse palace); **2026 丙午** (정관 spouse-star year). Years better suited to deepening privately than to formalising: 2031 (亥亥 자형 on the spouse palace); 2032 (상관 year). These are tendencies for when the theme is most active — not predictions of an event.
 
 #### Family Dynamics
-The year pillar **午** carries ancestral and parental themes; its main hidden stem shapes how you absorb (or pushes back on) family-of-origin patterns. The month pillar **午** is the career and sibling palace — its dynamics surface in how you show up among peers and early mentors. The hour pillar **巳** speaks to children and later life — its hidden stems indicate what you are likely to pass on, and what they will need to consciously teach.
+The year pillar **午** carries ancestral and parental themes; its main hidden stem shapes how you absorb (or push back on) family-of-origin patterns. The month pillar **午** is the career and sibling palace — its dynamics surface in how you show up among peers and early mentors. The hour pillar **巳** speaks to children and later life — its hidden stems indicate what you are likely to pass on, and what you will need to teach consciously.
 
 #### Partner Chart Add-On
 
@@ -624,7 +624,7 @@ A single-glance view of all 8 major-luck periods in your life and the favorable 
 
 ## Auspicious Dates — Next 90 Days
 
-> The next 90-day window from June 2026 includes the following candidate dates — each one's day-stem element matches your favorable (Fire) or supporting (Wood) element, and its day-branch does not clash, harm, or break your natal day branch (亥) or hour branch (巳). A qualified reader should still cross-check each date against your specific question and local calendar before recommending it.
+> The next 90-day window from June 2026 includes the following candidate dates — each one's day-stem element matches your favorable (Fire) or supporting (Wood) element, and its day-branch does not clash, harm, or break your natal day branch (亥) or hour branch (巳). Check each date against your own plans and local calendar before you settle on it.
 
 > **Almanac caveat:** this is a chart-relative shortlist, not a finished 택일 (auspicious-date selection) — a full 택일 also weighs the day's own 건제십이신/28수 almanac assignment, the specific event type, and local custom, none of which a chart-relative shortlist can compute *(see knowledge/16-date-selection.md)*.
 
@@ -771,7 +771,7 @@ Listen once in full, then return to the chapters that match the season you are i
 
 ## Closing Note
 
-**辛 (Sin (Yin Metal, 辛金))** sits at the centre of this chart, with the chart's element balance leaning toward **Water** and a ten-god distribution dominated by **Companion (3), Authority (3), Resource (3), Output (3)**. The favorable **Fire** element (with **Wood** as the quiet secondary) is your main lever — not as a rule to follow, but as a rhythm to listen to. The spouse palace **亥** and the chart's relationship dynamics reward the you for showing up consistently rather than performing. The natal clash between **巳** and **亥** is a recurring pressure; the chart's gift is that you have already learned how to navigate it — and the favorable element makes the navigation gentler. Across a full lifetime, this chart rewards you for studying your own patterns and acts with the favorable element rather than against it. The work is not to fix the chart; it is to use what is already there well.
+**辛 (Sin (Yin Metal, 辛金))** sits at the centre of this chart, with the chart's element balance leaning toward **Water** and a ten-god distribution dominated by **Companion (3), Authority (3), Resource (3), Output (3)**. The favorable **Fire** element (with **Wood** as the quiet secondary) is your main lever — not as a rule to follow, but as a rhythm to listen to. The spouse palace **亥** and the chart's relationship dynamics reward you for showing up consistently rather than performing. The natal clash between **巳** and **亥** is a recurring pressure; the chart's gift is that you have already learned how to navigate it — and the favorable element makes the navigation gentler. Across a full lifetime, this chart rewards you for studying your own patterns and acting with the favorable element rather than against it. The work is not to fix the chart; it is to use what is already there well.
 
 ---
 
@@ -793,4 +793,4 @@ Listen once in full, then return to the chapters that match the season you are i
 - Classical framework: 적천수 (滴天髓), 연해자평 (淵海子平), 궁통보감 (窮通寶鑑), 명리정종, 자평진전 — as compiled in `knowledge/`.
 - Method: `knowledge/09-interpretation-method.md` (9-step procedure).
 - This reading describes tendencies, not fixed outcomes; it is for reflection and entertainment — not medical, legal, or financial advice.
-- The chart's heuristic verdicts (strength, 용신) are marked provisional where the classical sources disagree; a qualified reader confirms the final reading.
+- The chart's heuristic verdicts (strength, 용신) are best estimates where the classical sources disagree, and the reading says so where that applies.

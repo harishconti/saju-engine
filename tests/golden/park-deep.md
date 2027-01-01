@@ -46,7 +46,7 @@
 
 - **Day Master:** Gyeong (Yang Metal, 庚金)
 - **Strength:** Balanced — the month branch **亥** gives the Day Master a **seasonally weak baseline** by element relation *(see knowledge/09-interpretation-method.md)*; its 12운성 stage there is **병 (病)** — early momentum is depleted; you often build strength through recovery and patience (knowledge/06-twelve-stages.md). Peer/resource support and the output/wealth/authority drain sit close to even.
-- **Favorable Element:** Earth *(provisional — requires reader confirmation)* — The chart is close to balanced, so the least-represented element is offered as a starting point only — it is a folk heuristic, not a classical ruling, and the final 용신 (用神) requires the reader's argument from temperature, season, and blockage. Born in a non-temperate month, but the chart as a whole leans the other way, so the classical 조후 check is set aside and the strength-balance (억부) reading governs.
+- **Favorable Element:** Earth *(a best estimate: your chart is close to balanced)* — The chart is close to balanced, so the least-represented element is offered as a starting point. This is a common rule of thumb, not a classical ruling: a fuller analysis of 용신 (用神) also weighs temperature, season, and blockage, and could point to a different element. Born in a non-temperate month, but the chart as a whole leans the other way, so the classical 조후 check is set aside and the strength-balance (억부) reading governs.
 - **Why this element:** two classical checks apply here — the strength-balance (억부) reading points one way, while the climate-balance (조후) reading points to **Fire** for a cold-season chart. In this chart the strength reading takes priority because the chart is not extreme enough for the climate override; the classical priority rule decides between them.
 - **Supporting Element:** Fire
 - **Avoid / Watch:** Water (기신, watch) · Wood (구신, restrains Earth) · Metal (한신, drains Earth)
@@ -209,7 +209,7 @@ Income arrives in **project-based bursts** — commissions, deals, or ventures t
 
 ### Wealth Preservation Note
 
-For a **Metal** Day Master with a **Balanced** reading, wealth preservation starts with diversification — never concentrate more than your chart can comfortably hold. Liquidity buffers aligned with the **Earth** element (its colors, foods, and rhythms) help the you stay flexible across unfavorable 대운 periods. Partnerships and joint ventures work well when the partner's element supports Earth; avoid partners whose chart emphasizes the unfavorable element, since their decisions tend to amplify the chart's existing pressure. Across a full lifetime, the disciplined saver with Earth-aligned custodians outperforms the aggressive investor whose chart cannot hold the volatility.
+For a **Metal** Day Master with a **Balanced** reading, wealth preservation starts with diversification — never concentrate more than your chart can comfortably hold. Liquidity buffers aligned with the **Earth** element (its colors, foods, and rhythms) help you stay flexible across unfavorable 대운 periods. Partnerships and joint ventures work well when the partner's element supports Earth; avoid partners whose chart emphasizes the unfavorable element, since their decisions tend to amplify the chart's existing pressure. Across a full lifetime, the disciplined saver with Earth-aligned custodians outperforms the aggressive investor whose chart cannot hold the volatility.
 
 ### Career Deep-Dive
 
@@ -303,7 +303,7 @@ The spouse palace **申** (12-stage: 건록) carries a main hidden stem that rel
 
 ### Friendship & Social Energy
 
-Friend and social energy is shaped by the chart's dominant classes — **Companion (6), Authority (3), Resource (3)** — so the you tend to give and receive in those modes. You are naturally drawn to people who are grounded, practical, and steady, and tends to feel drained by people who are stagnant or emotionally unavailable. Social settings where the favorable **Earth** element is present (a community garden for Wood, a quiet studio for Water, a workshop for Metal) tend to feel more nourishing than large unstructured gatherings.
+Friend and social energy is shaped by the chart's dominant classes — **Companion (6), Authority (3), Resource (3)** — so you tend to give and receive in those modes. You are naturally drawn to people who are grounded, practical, and steady, and tend to feel drained by people who are stagnant or emotionally unavailable. Social settings where the favorable **Earth** element is present (a community garden for Wood, a quiet studio for Water, a workshop for Metal) tend to feel more nourishing than large unstructured gatherings.
 
 ### Relationship Deep-Dive
 
@@ -314,7 +314,7 @@ With the spouse palace **申** sitting in the **건록** 12-stage and carrying h
 Commitment timing is read from your **재성 (wife star)** and your spouse palace **申** (the day branch) *(see knowledge/08-luck-pillars.md Part 5b)*. Neither the current nor the next major-luck period carries the spouse star or binds the spouse palace, so the annual years below carry more of the weight. The years where the most signals converge: **2035 乙卯** (정재 spouse-star year). Years better suited to deepening privately than to formalising: 2031 (겁재 year); 2033 (a void (empty) year, so gains may feel less solid). These are tendencies for when the theme is most active — not predictions of an event.
 
 #### Family Dynamics
-The year pillar **巳** carries ancestral and parental themes; its main hidden stem shapes how you absorb (or pushes back on) family-of-origin patterns. The month pillar **亥** is the career and sibling palace — its dynamics surface in how you show up among peers and early mentors. The hour pillar **巳** speaks to children and later life — its hidden stems indicate what you are likely to pass on, and what they will need to consciously teach.
+The year pillar **巳** carries ancestral and parental themes; its main hidden stem shapes how you absorb (or push back on) family-of-origin patterns. The month pillar **亥** is the career and sibling palace — its dynamics surface in how you show up among peers and early mentors. The hour pillar **巳** speaks to children and later life — its hidden stems indicate what you are likely to pass on, and what you will need to teach consciously.
 
 #### Partner Chart Add-On
 
@@ -628,7 +628,7 @@ A single-glance view of all 8 major-luck periods in your life and the favorable 
 
 ## Auspicious Dates — Next 90 Days
 
-> The next 90-day window from June 2026 includes the following candidate dates — each one's day-stem element matches your favorable (Earth) or supporting (Fire) element, and its day-branch does not clash, harm, or break your natal day branch (申) or hour branch (巳). A qualified reader should still cross-check each date against your specific question and local calendar before recommending it.
+> The next 90-day window from June 2026 includes the following candidate dates — each one's day-stem element matches your favorable (Earth) or supporting (Fire) element, and its day-branch does not clash, harm, or break your natal day branch (申) or hour branch (巳). Check each date against your own plans and local calendar before you settle on it.
 
 > **Almanac caveat:** this is a chart-relative shortlist, not a finished 택일 (auspicious-date selection) — a full 택일 also weighs the day's own 건제십이신/28수 almanac assignment, the specific event type, and local custom, none of which a chart-relative shortlist can compute *(see knowledge/16-date-selection.md)*.
 
@@ -775,7 +775,7 @@ Listen once in full, then return to the chapters that match the season you are i
 
 ## Closing Note
 
-**庚 (Gyeong (Yang Metal, 庚金))** sits at the centre of this chart, with the chart's element balance leaning toward **Metal** and a ten-god distribution dominated by **Companion (6), Authority (3), Resource (3)**. The favorable **Earth** element (with **Fire** as the quiet secondary) is your main lever — not as a rule to follow, but as a rhythm to listen to. The spouse palace **申** and the chart's relationship dynamics reward the you for showing up consistently rather than performing. The natal clash between **巳** and **亥** is a recurring pressure; the chart's gift is that you have already learned how to navigate it — and the favorable element makes the navigation gentler. The six-combination between **巳** and **申** is a quiet asset — partnerships or projects that bring two palaces into harmony, with your role often as the connector. Across a full lifetime, this chart rewards you for studying your own patterns and acts with the favorable element rather than against it. The work is not to fix the chart; it is to use what is already there well.
+**庚 (Gyeong (Yang Metal, 庚金))** sits at the centre of this chart, with the chart's element balance leaning toward **Metal** and a ten-god distribution dominated by **Companion (6), Authority (3), Resource (3)**. The favorable **Earth** element (with **Fire** as the quiet secondary) is your main lever — not as a rule to follow, but as a rhythm to listen to. The spouse palace **申** and the chart's relationship dynamics reward you for showing up consistently rather than performing. The natal clash between **巳** and **亥** is a recurring pressure; the chart's gift is that you have already learned how to navigate it — and the favorable element makes the navigation gentler. The six-combination between **巳** and **申** is a quiet asset — partnerships or projects that bring two palaces into harmony, with your role often as the connector. Across a full lifetime, this chart rewards you for studying your own patterns and acting with the favorable element rather than against it. The work is not to fix the chart; it is to use what is already there well.
 
 ---
 
@@ -796,4 +796,4 @@ Listen once in full, then return to the chapters that match the season you are i
 - Classical framework: 적천수 (滴天髓), 연해자평 (淵海子平), 궁통보감 (窮通寶鑑), 명리정종, 자평진전 — as compiled in `knowledge/`.
 - Method: `knowledge/09-interpretation-method.md` (9-step procedure).
 - This reading describes tendencies, not fixed outcomes; it is for reflection and entertainment — not medical, legal, or financial advice.
-- The chart's heuristic verdicts (strength, 용신) are marked provisional where the classical sources disagree; a qualified reader confirms the final reading.
+- The chart's heuristic verdicts (strength, 용신) are best estimates where the classical sources disagree, and the reading says so where that applies.

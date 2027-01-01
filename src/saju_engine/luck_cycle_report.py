@@ -629,9 +629,8 @@ def generate_luck_cycle_report(chart, *, favorable_override: Optional[str] = Non
         "- This reading describes tendencies, not fixed outcomes; it is for "
         "reflection and entertainment — not financial, investment, legal or "
         "business advice.",
-        "- The chart's heuristic verdicts (strength, 용신) are provisional where "
-        "the classical sources disagree; a qualified reader confirms the final "
-        "reading.",
+        "- The chart's heuristic verdicts (strength, 용신) are best estimates "
+        "where the classical sources disagree.",
     ]
     return "\n".join(lines) + "\n"
 

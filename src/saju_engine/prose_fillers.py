@@ -368,7 +368,7 @@ def wealth_preservation_short(ctx) -> str:
     return (
         f"For a **{dm_elem}** Day Master with a **{verdict_label}** reading, wealth preservation starts with "
         f"diversification — never concentrate more than your chart can comfortably hold. "
-        f"Liquidity buffers aligned with the **{fav}** element (its colors, foods, and rhythms) help the "
+        f"Liquidity buffers aligned with the **{fav}** element (its colors, foods, and rhythms) help "
         f"you stay flexible across unfavorable 대운 periods. "
         f"Lean on **{fav}**-aligned custodians and instruments rather than chasing growth alone."
     )
@@ -482,8 +482,8 @@ def income_rhythm(ctx) -> str:
         )
     return (
         "There is no direct wealth ten-god on a visible stem, so income may arrive through resource, "
-        "output, or authority channels rather than a clean wealth stream — the reader should trace the "
-        "money path through the hidden stems and the timing tables."
+        "output, or authority channels rather than a clean wealth stream. Look for the "
+        "money path in the hidden stems and the timing tables."
     )
 
 
@@ -531,7 +531,7 @@ def wealth_preservation_long(ctx) -> str:
     return (
         f"For a **{dm_elem}** Day Master with a **{verdict_label}** reading, wealth preservation starts with "
         f"diversification — never concentrate more than your chart can comfortably hold. "
-        f"Liquidity buffers aligned with the **{fav}** element (its colors, foods, and rhythms) help the "
+        f"Liquidity buffers aligned with the **{fav}** element (its colors, foods, and rhythms) help "
         f"you stay flexible across unfavorable 대운 periods. "
         f"Partnerships and joint ventures work well when the partner's element supports {fav}; avoid "
         f"partners whose chart emphasizes the unfavorable element, since their decisions tend to amplify "
@@ -967,9 +967,9 @@ def friendship_social_energy(ctx) -> str:
         "Water": "people who are stagnant or emotionally unavailable",
     }.get(unfav, "people who drain rather than nourish")
     return (
-        f"Friend and social energy is shaped by the chart's dominant classes — **{dom_classes}** — so the "
+        f"Friend and social energy is shaped by the chart's dominant classes — **{dom_classes}** — so "
         f"you tend to give and receive in those modes. You are naturally drawn to {attracts}, "
-        f"and tends to feel drained by {drains}. Social settings where the favorable **{fav}** element is "
+        f"and tend to feel drained by {drains}. Social settings where the favorable **{fav}** element is "
         f"present (a community garden for Wood, a quiet studio for Water, a workshop for Metal) tend to "
         f"feel more nourishing than large unstructured gatherings."
     )
@@ -1190,14 +1190,14 @@ def family_dynamics(ctx) -> str:
     travel = chart.stars.get("travelling_star", []) if chart.stars else []
     parts = [
         f"The year pillar **{year_branch}** carries ancestral and parental themes; its main hidden stem "
-        f"shapes how you absorb (or pushes back on) family-of-origin patterns.",
+        f"shapes how you absorb (or push back on) family-of-origin patterns.",
         f"The month pillar **{month_branch}** is the career and sibling palace — its dynamics surface in "
         f"how you show up among peers and early mentors.",
     ]
     if hour_branch:
         parts.append(
             f"The hour pillar **{hour_branch}** speaks to children and later life — its hidden stems "
-            f"indicate what you are likely to pass on, and what they will need to consciously teach."
+            f"indicate what you are likely to pass on, and what you will need to teach consciously."
         )
     stars: List[str] = []
     if peach:
@@ -1961,10 +1961,9 @@ def special_grid_note(ctx) -> str:
     body = "; ".join(candidates)
     return (
         "A special grid is indicated: "
-        f"{body}. This reading carries an asterisk: special-grid rulings are strict, and the final "
-        "verdict requires a reader to verify that all classical preconditions "
-        "(Day Master isolation, 득령/in-season support, and absence of breaking stems) are truly met. "
-        "If confirmed, the Day Master may behave more like the transformed or followed element, and the favorable element could shift accordingly."
+        f"{body}. Treat this as a possibility, not a verdict: the classical rules for a special grid are strict "
+        "(Day Master isolation, 득령/in-season support, and no breaking stems), and schools differ on "
+        "borderline charts. Where it holds, the Day Master may behave more like the transformed or followed element, and the favorable element could shift accordingly."
     )
 
 
@@ -2114,7 +2113,7 @@ def closing_note_long(ctx) -> str:
         f"toward **{balance_elem}** and a ten-god distribution dominated by **{dom_summary}**.",
         f"The favorable **{fav}** element (with **{sup}** as the quiet secondary) is your main "
         f"lever — not as a rule to follow, but as a rhythm to listen to.",
-        f"The spouse palace **{spouse_branch}** and the chart's relationship dynamics reward the "
+        f"The spouse palace **{spouse_branch}** and the chart's relationship dynamics reward "
         f"you for showing up consistently rather than performing.",
     ]
     if chart.clashes:
@@ -2131,7 +2130,7 @@ def closing_note_long(ctx) -> str:
         )
     parts.append(
         "Across a full lifetime, this chart rewards you for studying your own patterns and "
-        "acts with the favorable element rather than against it. The work is not to fix the chart; "
+        "acting with the favorable element rather than against it. The work is not to fix the chart; "
         "it is to use what is already there well."
     )
     return " ".join(parts)

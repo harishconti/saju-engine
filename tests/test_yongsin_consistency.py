@@ -349,11 +349,14 @@ def test_reader_override_rederives_gisin_from_override():
     assert fe.unfavorable == "Metal" and fe.unfavorable_method == "derived-from-yongsin"
 
 
-def test_balanced_temperate_report_marks_yongsin_provisional():
+def test_balanced_temperate_report_marks_yongsin_as_an_estimate():
     from saju_engine.premium_report import generate_premium_report
     report = generate_premium_report(_c(1980, 3), tier="deep")
     line = next(ln for ln in report.splitlines() if ln.startswith("- **Favorable Element:**"))
-    assert "provisional — requires reader confirmation" in line
+    assert "a best estimate: your chart is close to balanced" in line
+    # The 10-hour release can send this with no reader involved, so it must not
+    # tell the client that a reader still has to confirm something.
+    assert "reader" not in line
 
 
 def test_reader_override_confirming_eokbu_keeps_dm_relative_gisin():

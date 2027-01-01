@@ -444,6 +444,6 @@ The decade backdrop is **癸卯** (Hurting Officer (傷官), 식상 (食傷)), w
 
 - Method: `knowledge/08-luck-pillars.md` (대운/세운 layers, Part 5b relationship timing), `knowledge/13-wealth-and-business.md` (wealth timing, 겁재奪財, 재고), `knowledge/12-career-and-vocation.md` (career mode and earning vehicle).
 - This reading describes tendencies, not fixed outcomes; it is for reflection and entertainment — not financial, investment, legal or business advice.
-- The chart's heuristic verdicts (strength, 용신) are provisional where the classical sources disagree; a qualified reader confirms the final reading.
+- The chart's heuristic verdicts (strength, 용신) are best estimates where the classical sources disagree.
 
 *Engine-generated premium report draft. Interpretive prose must be reviewed and finalized by a qualified reader before client delivery.*

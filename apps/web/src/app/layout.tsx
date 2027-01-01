@@ -9,12 +9,12 @@ export const metadata: Metadata = {
     template: "%s · Cosmic Saju",
   },
   description:
-    "Korean Four Pillars (Saju) readings grounded in classical principles and reviewed by a person before delivery. Start with a free chart snapshot.",
+    "Korean Four Pillars (Saju) readings grounded in classical principles, with paid readings held for a person to check. Start with a free chart snapshot.",
   applicationName: "Cosmic Saju",
   openGraph: {
     title: "Cosmic Saju — Korean Four Pillars readings",
     description:
-      "Your Korean birth chart, read properly — then reviewed by a person before it reaches you. Start with a free snapshot.",
+      "Your Korean birth chart, read properly, with paid readings held for a person to check. Start with a free snapshot.",
     type: "website",
     siteName: "Cosmic Saju",
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cosmic Saju — Korean Four Pillars readings",
     description:
-      "Your Korean birth chart, read properly — then reviewed by a person before it reaches you. Start with a free snapshot.",
+      "Your Korean birth chart, read properly, with paid readings held for a person to check. Start with a free snapshot.",
   },
   robots: { index: true, follow: true },
 };

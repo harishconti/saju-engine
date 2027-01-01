@@ -82,7 +82,7 @@ export default async function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            The interpretation is the hard part — and a person reviews it before it reaches you.
+            The interpretation is the hard part, so paid readings are held for a person to check.
           </div>
         </div>
 

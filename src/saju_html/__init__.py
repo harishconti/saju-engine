@@ -855,18 +855,35 @@ def translate_inline(
 
     # Restore placeholders, dropping exact duplicates that would produce
     # "Direct Officer (Direct Officer)" or "Annual Luck (Annual Luck)".
-    out_parts: List[str] = []
-    for part in parts:
-        m = _PLACEHOLDER_RE.match(part)
-        if not m:
-            out_parts.append(part)
-            continue
-        placeholder = placeholders[int(m.group(1))]
+    def restore(placeholder: str, before: List[str]) -> Optional[str]:
+        """The text that stands for one held-aside parenthetical, or None to drop it."""
+        # Nested parentheses are held aside twice: the inner one first, then the
+        # outer one around the inner one's sentinel ("(Sin \x000\x00)"). Resolve the
+        # inner ones here, or the sentinel itself reaches the client: it printed
+        # as "Sin \ufffd32\ufffd" in the web reading and "Sin 32" in the PDF.
+        nested = _PLACEHOLDER_RE.search(placeholder)
+        if nested:
+            head = placeholder[1:nested.start()].strip()
+            if (nested.end() == len(placeholder) - 1 and head
+                    and _gloss_redundant(before, head)):
+                # "辛 (Sin (Yin Metal, 辛金))" -> the translation already printed
+                # "Sin (辛)", so the outer head would say "Sin" twice. Keep only
+                # what the inner parenthetical adds: "Sin (辛) (Yin Metal, 辛金)".
+                return restore(placeholders[int(nested.group(1))], before)
+            pieces: List[str] = []
+            pos = 0
+            for hit in _PLACEHOLDER_RE.finditer(placeholder):
+                pieces.append(placeholder[pos:hit.start()])
+                resolved = restore(placeholders[int(hit.group(1))], pieces)
+                if resolved:
+                    pieces.append(resolved)
+                pos = hit.end()
+            pieces.append(placeholder[pos:])
+            placeholder = "".join(pieces)
         # Strip parentheses and normalize whitespace for comparison.
         inner = placeholder[1:-1].strip()
-        _gloss_inner = placeholder[1:-1]
-        _pure_cjk = bool(_CJK_RE.search(_gloss_inner)) and not re.search(r"[A-Za-z]", _gloss_inner)
-        if gloss and _pure_cjk:
+        pure_cjk = bool(_CJK_RE.search(inner)) and not re.search(r"[A-Za-z]", inner)
+        if gloss and pure_cjk:
             # A parenthetical the author wrote only in Hanja/Korean. Translate it
             # *without* glossing, then decide:
             #   "Seven Killings (偏官)" -> the Hanja repeats the English before it,
@@ -881,17 +898,23 @@ def translate_inline(
             # report those spaces and commas as unmapped CJK.
             inner_en = translate_inline(
                 inner, keep_unmapped=keep_unmapped, unmapped=unmapped, gloss=False).strip()
-            if inner_en and _gloss_redundant(out_parts, inner_en):
-                out_parts.append(placeholder)
-            elif inner_en:
-                out_parts.append(f"({inner_en})")
-            continue
+            if inner_en and _gloss_redundant(before, inner_en):
+                return placeholder
+            return f"({inner_en})" if inner_en else None
         # Otherwise: if the immediately preceding non-empty text already ends
         # with the same English phrase (e.g. "正官 (Direct Officer)"), drop the
         # parenthetical to avoid "Direct Officer (Direct Officer)" duplication.
-        if _ends_with(out_parts, inner):
+        return None if _ends_with(before, inner) else placeholder
+
+    out_parts: List[str] = []
+    for part in parts:
+        m = _PLACEHOLDER_RE.match(part)
+        if not m:
+            out_parts.append(part)
             continue
-        out_parts.append(placeholder)
+        restored = restore(placeholders[int(m.group(1))], out_parts)
+        if restored:
+            out_parts.append(restored)
 
     out = _dedupe_parenthetical("".join(out_parts))
     # Final safety net: CJK the maps missed is dropped only when the caller

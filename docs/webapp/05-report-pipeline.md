@@ -157,7 +157,7 @@ duration it is two orders of magnitude of headroom. Cold start adds ~1–2 s for
 `/health` can be hit on a warm-up schedule if that ever matters.
 
 **Consequence accepted:** delivered PDFs will differ slightly from the demo PDFs already served from
-`apps/web/public/demo/`. **Regenerate those demos with `SAJU_PDF_BACKEND=reportlab`** so the
+`apps/web/public/demo/`. **Regenerate those demos with `tools/regen/demos.sh`**, which uses that backend, so the
 marketing preview matches the delivered artefact. Shipping a sample that looks different from the
 product is a refund request waiting to happen.
 
