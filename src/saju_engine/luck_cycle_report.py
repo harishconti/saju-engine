@@ -272,15 +272,15 @@ def _block_summary(blk: _Block, fav: str, sup: str, unfav: Optional[str]) -> str
     if blk.fav_years:
         verb = "carries" if blk.fav_years == 1 else "carry"
         sentence = (
-            f"In {_span(blk)}, {fav_txt} of 5 {verb} your favorable element "
+            f"In {_span(blk)}, {fav_txt} of 5 clearly {verb} your favorable or supporting element "
             f"(**{fav}** / **{sup}**)"
         )
     else:
-        sentence = f"None of the {_span(blk)} years carries your favorable element"
+        sentence = f"None of the {_span(blk)} years clearly favors you"
     if blk.unfav_years:
         verb = "carries" if blk.unfav_years == 1 else "carry"
         sentence += (
-            f", and {_plural(blk.unfav_years, 'year')} {verb} the unfavorable "
+            f", and {_plural(blk.unfav_years, 'year')} {verb} only the unfavorable "
             f"element (**{unfav}**)"
         )
     parts.append(sentence + f" — an overall **{lean}** phase.")
@@ -324,13 +324,23 @@ def _block_wealth(blk: _Block) -> str:
     )
 
 
-def _block_business(blk: _Block, fav: str) -> str:
+def _class_role(dm_elem: str, cls: str, fav: str, sup: str, unfav: Optional[str]) -> str:
+    """How the element of one ten-god class sits for this chart."""
+    elem = {
+        "Output": L.GENERATES.get(dm_elem),
+        "Authority": next((e for e in L.GENERATES if L.GENERATES.get(L.GENERATES[e]) == dm_elem), None),
+    }[cls]
+    return {fav: "favorable", sup: "supporting", unfav: "unfavorable"}.get(elem, "neutral") if elem else "neutral"
+
+
+def _block_business(blk: _Block, dm_elem: str, fav: str, sup: str, unfav: Optional[str]) -> str:
     dom = _dominant_class(blk)
-    if blk.output_years and fav == "Water":
+    output_role = _class_role(dm_elem, "Output", fav, sup, unfav)
+    if blk.output_years and output_role in ("favorable", "supporting"):
         return (
             f"**{blk.output_years} of 5** years in {_span(blk)} {_is(blk.output_years)} 식상 "
-            "(Output), and Output is your "
-            f"favorable element — the 식상생재 chain (produce → earn) is strongest here. "
+            f"(Output), and Output is your {output_role} element — the 식상생재 chain "
+            "(produce → earn) is strongest here. "
             f"Across {_span(blk)}, independent, craft- or product-led work suits best; the "
             "classical caution is to sustain the output without draining the self "
             "*(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*."
@@ -339,9 +349,16 @@ def _block_business(blk: _Block, fav: str) -> str:
         return (
             f"**{blk.authority_years} of 5** years in {_span(blk)} {_is(blk.authority_years)} "
             "관성 (Authority) — an "
-            "institution, rank or licensed role comes to the fore. Since 관성 is your "
-            f"unfavorable element, read {_span(blk)} as added structure and pressure rather than "
-            "a natural fit; use it to build standing, not to over-commit "
+            "institution, rank or licensed role comes to the fore. "
+            + {
+                "unfavorable": (f"Since 관성 is your unfavorable element, read {_span(blk)} as added "
+                                "structure and pressure rather than a natural fit; use it to build "
+                                "standing, not to over-commit "),
+                "neutral": (f"관성 is neither for nor against you, so {_span(blk)} rewards structure you "
+                            "choose on purpose more than rank for its own sake "),
+            }.get(_class_role(dm_elem, "Authority", fav, sup, unfav),
+                  f"관성 helps this chart, so {_span(blk)} is a good phase to take on a formal role or "
+                  "a credential ") +
             "*(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*."
         )
     if blk.resource_years:
@@ -355,7 +372,7 @@ def _block_business(blk: _Block, fav: str) -> str:
     if dom == "Companion":
         return (
             f"Peer and partnership energy leads {_span(blk)} — work alongside equals, but "
-            "keep ownership boundaries explicit given the 겁재 signal in this chart "
+            "keep ownership boundaries explicit, since 비겁 years contest shared money "
             "*(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*."
         )
     return (
@@ -565,7 +582,8 @@ def generate_luck_cycle_report(chart, *, favorable_override: Optional[str] = Non
     lines += [
         "## Favorable-Cycle Chart",
         "",
-        "How many of each block's five years carry your favorable element.",
+        "How many of each block's five years clearly carry your favorable or supporting element. "
+        "A year that carries both a helpful and the unfavorable element counts as neutral.",
         "",
     ]
     lines += _favorable_markdown(blocks)
@@ -611,7 +629,7 @@ def generate_luck_cycle_report(chart, *, favorable_override: Optional[str] = Non
         lines += [
             "",
             f"- **Wealth:** {_block_wealth(b)}",
-            f"- **Business:** {_block_business(b, fav)}",
+            f"- **Business:** {_block_business(b, chart.day_master_info['element'], fav, sup, unfav)}",
             f"- **Family:** {_block_family(b)}",
             f"- **Investment pattern:** {_block_investment(b, fav, sup, unfav, verdict)}",
             "",
@@ -665,4 +683,4 @@ def _income_style(chart) -> str:
         return "편재-weighted — deal-making, commissions, several streams"
     if has_direct:
         return "정재-weighted — salary, steady cash flow, disciplined revenue"
-    return "no visible 재성 on a stem — wealth routes through output/resource channels"
+    return "no 재성 in the birth chart — wealth routes through output/resource channels"

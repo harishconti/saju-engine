@@ -8,7 +8,7 @@ re-declare a copy in a report module.
 from __future__ import annotations
 
 from datetime import date
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from . import lookup as L
 from .daeun import first_period_start_date
@@ -82,6 +82,38 @@ def favorability(stem_e: Optional[str], branch_e: Optional[str],
     if unfav_hit:
         return "unfavorable"
     return "neutral"
+
+
+def year_lean(stem_e: Optional[str], branch_e: Optional[str],
+              favorable: Optional[str], supporting: Optional[str],
+              unfavorable: Optional[str]) -> Tuple[str, str]:
+    """(lean, element) for one year: `favorability` with the favorable side split in two.
+
+    lean is "favorable" (용신), "supporting" (희신), "challenging" (기신), "mixed"
+    (good and bad together) or "neutral" (neither). Every report that judges a year
+    goes through `favorability`, so two sections cannot disagree about it.
+    """
+    hits = (stem_e, branch_e)
+    status = favorability(stem_e, branch_e, favorable, supporting, unfavorable)
+    good = next((e for e in (_real(favorable), _real(supporting)) if e and e in hits), "")
+    if status == "favorable":
+        return ("favorable" if good == favorable else "supporting"), good
+    if status == "unfavorable":
+        return "challenging", unfavorable or ""
+    return ("mixed", good) if good else ("neutral", stem_e or "")
+
+
+def wealth_visibility(chart) -> str:
+    """Where the natal 재성 sits: "visible" on a stem, only "hidden" in a branch, or "absent"."""
+    spots = [h.position for h in chart.ten_gods if TENGOD_CLASS.get(h.tengod) == "Wealth"]
+    if any(spot.endswith("_stem") for spot in spots):
+        return "visible"
+    return "hidden" if spots else "absent"
+
+
+NO_NATAL_WEALTH = ("No 재성 (Wealth) in the birth chart, on a stem or hidden in a branch — wealth routes "
+                   "through the output, resource or authority channels, and through the 대운 and 세운 "
+                   "that bring 재성 in.")
 
 
 def plain(text: str) -> str:

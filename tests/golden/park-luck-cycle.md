@@ -57,7 +57,7 @@ Every five-year block, colour-coded by **net** favorable lean (favorable years m
 
 ## Favorable-Cycle Chart
 
-How many of each block's five years carry your favorable element.
+How many of each block's five years clearly carry your favorable or supporting element. A year that carries both a helpful and the unfavorable element counts as neutral.
 
 <!-- luck-favorable:start -->
 
@@ -138,7 +138,7 @@ Which elements dominate the annual stems and branches of each block.
 
 ### 1. 1920–1924 (Ages 2–6) — 庚戌
 
-The decade backdrop is **庚戌** (Companion (比肩), 비겁 (比劫)), with the opening five years led by **비겁 (比劫)** annual energy. None of the 1920–1924 years carries your favorable element, and 2 years carry the unfavorable element (**Water**) — an overall **challenging** phase. The spouse palace (day branch **申**) is activated in 1923 해 (harm) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **庚戌** (Companion (比肩), 비겁 (比劫)), with the opening five years led by **비겁 (比劫)** annual energy. None of the 1920–1924 years clearly favors you, and 2 years carry only the unfavorable element (**Water**) — an overall **challenging** phase. The spouse palace (day branch **申**) is activated in 1923 해 (harm) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -149,7 +149,7 @@ The decade backdrop is **庚戌** (Companion (比肩), 비겁 (比劫)), with th
 | 1924 | 甲子 | Indirect Wealth | 재성 (財星) | ⚠️ |
 
 - **Wealth:** **1 of 5** annual stems in 1920–1924 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1920–1924 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** Peer and partnership energy leads 1920–1924 — work alongside equals, but keep ownership boundaries explicit given the 겁재 signal in this chart *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
+- **Business:** Peer and partnership energy leads 1920–1924 — work alongside equals, but keep ownership boundaries explicit, since 비겁 years contest shared money *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
 - **Family:** The spouse palace is struck or unsettled (1923 해 (harm)) — better for deepening privately than for formalising commitments this phase *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** An unfavorable-leaning phase (2/5) — conserve, review and postpone large speculative commitments; the 비겁 presence in 1920–1924 argues for sole holdings or partnerships with hard boundaries *(see knowledge/13-wealth-and-business.md §겁재奪財)*.
 
@@ -157,7 +157,7 @@ The decade backdrop is **庚戌** (Companion (比肩), 비겁 (比劫)), with th
 
 ### 2. 1925–1929 (Ages 7–11) — 庚戌
 
-The decade backdrop is **庚戌** (Companion (比肩), 비겁 (比劫)), with the closing five years led by **관성 (官星) · 인성 (印星)** annual energy. In 1925–1929, 5 years of 5 carry your favorable element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1926 충 (clash), 1926 형 (punishment), 1929 육합 (binding), 1929 파 (break), 1929 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **庚戌** (Companion (比肩), 비겁 (比劫)), with the closing five years led by **관성 (官星) · 인성 (印星)** annual energy. In 1925–1929, 5 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1926 충 (clash), 1926 형 (punishment), 1929 육합 (binding), 1929 파 (break), 1929 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -168,7 +168,7 @@ The decade backdrop is **庚戌** (Companion (比肩), 비겁 (比劫)), with th
 | 1929 | 己巳 | Direct Resource | 인성 (印星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1925–1929 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1925–1929 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** **2 of 5** years in 1925–1929 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. Since 관성 is your unfavorable element, read 1925–1929 as added structure and pressure rather than a natural fit; use it to build standing, not to over-commit *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
+- **Business:** **2 of 5** years in 1925–1929 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. 관성 helps this chart, so 1925–1929 is a good phase to take on a formal role or a credential *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
 - **Family:** The spouse palace is both **bound and unsettled** (1926 충 (clash), 1926 형 (punishment), 1929 육합 (binding), 1929 파 (break), 1929 형 (punishment)) — a phase where a bond can deepen or formalise, but with friction or change around it; read it as a window, not a guarantee *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A favorable-element phase (5/5) — the chart is in better balance, which supports planning and negotiation.
 
@@ -176,7 +176,7 @@ The decade backdrop is **庚戌** (Companion (比肩), 비겁 (比劫)), with th
 
 ### 3. 1930–1934 (Ages 12–16) — 己酉
 
-The decade backdrop is **己酉** (Direct Resource (正印), 인성 (印星)), with the opening five years led by **비겁 (比劫) · 식상 (食傷)** annual energy. In 1930–1934, 3 years of 5 carry your favorable element (**Earth** / **Fire**), and 2 years carry the unfavorable element (**Water**) — an overall **mixed** phase.
+The decade backdrop is **己酉** (Direct Resource (正印), 인성 (印星)), with the opening five years led by **비겁 (比劫) · 식상 (食傷)** annual energy. In 1930–1934, 3 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**), and 2 years carry only the unfavorable element (**Water**) — an overall **mixed** phase.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -187,7 +187,7 @@ The decade backdrop is **己酉** (Direct Resource (正印), 인성 (印星)), w
 | 1934 | 甲戌 | Indirect Wealth | 재성 (財星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1930–1934 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1930–1934 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** Peer and partnership energy leads 1930–1934 — work alongside equals, but keep ownership boundaries explicit given the 겁재 signal in this chart *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
+- **Business:** Peer and partnership energy leads 1930–1934 — work alongside equals, but keep ownership boundaries explicit, since 비겁 years contest shared money *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
 - **Family:** Family and support themes are steady: 인성 years point to parental/mentor backing and 비겁 years to siblings and peers *(see knowledge/05-ten-gods.md §인성생신)*.
 - **Investment pattern:** A mixed phase — keep positions simple and liquidity available; the 비겁 presence in 1930–1934 argues for sole holdings or partnerships with hard boundaries *(see knowledge/13-wealth-and-business.md §겁재奪財)*.
 
@@ -195,7 +195,7 @@ The decade backdrop is **己酉** (Direct Resource (正印), 인성 (印星)), w
 
 ### 4. 1935–1939 (Ages 17–21) — 己酉
 
-The decade backdrop is **己酉** (Direct Resource (正印), 인성 (印星)), with the closing five years led by **인성 (印星)** annual energy. In 1935–1939, 3 years of 5 carry your favorable element (**Earth** / **Fire**), and 1 year carries the unfavorable element (**Water**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1935 해 (harm), 1938 충 (clash), 1938 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **己酉** (Direct Resource (正印), 인성 (印星)), with the closing five years led by **인성 (印星)** annual energy. In 1935–1939, 3 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**), and 1 year carries only the unfavorable element (**Water**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1935 해 (harm), 1938 충 (clash), 1938 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -206,7 +206,7 @@ The decade backdrop is **己酉** (Direct Resource (正印), 인성 (印星)), w
 | 1939 | 己卯 | Direct Resource | 인성 (印星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1935–1939 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1935–1939 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** **2 of 5** years in 1935–1939 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. Since 관성 is your unfavorable element, read 1935–1939 as added structure and pressure rather than a natural fit; use it to build standing, not to over-commit *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
+- **Business:** **2 of 5** years in 1935–1939 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. 관성 helps this chart, so 1935–1939 is a good phase to take on a formal role or a credential *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
 - **Family:** The spouse palace is struck or unsettled (1935 해 (harm), 1938 충 (clash), 1938 형 (punishment)) — better for deepening privately than for formalising commitments this phase *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A favorable-element phase (3/5) — the chart is in better balance, which supports planning and negotiation.
 
@@ -214,7 +214,7 @@ The decade backdrop is **己酉** (Direct Resource (正印), 인성 (印星)), w
 
 ### 5. 1940–1944 (Ages 22–26) — 戊申
 
-The decade backdrop is **戊申** (Indirect Resource (偏印), 인성 (印星)), with the opening five years led by **비겁 (比劫) · 식상 (食傷)** annual energy. In 1940–1944, 2 years of 5 carry your favorable element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1941 육합 (binding), 1941 파 (break), 1941 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **戊申** (Indirect Resource (偏印), 인성 (印星)), with the opening five years led by **비겁 (比劫) · 식상 (食傷)** annual energy. In 1940–1944, 2 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1941 육합 (binding), 1941 파 (break), 1941 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -225,7 +225,7 @@ The decade backdrop is **戊申** (Indirect Resource (偏印), 인성 (印星)),
 | 1944 | 甲申 | Indirect Wealth | 재성 (財星) | — |
 
 - **Wealth:** **1 of 5** annual stems in 1940–1944 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1940–1944 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** Peer and partnership energy leads 1940–1944 — work alongside equals, but keep ownership boundaries explicit given the 겁재 signal in this chart *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
+- **Business:** Peer and partnership energy leads 1940–1944 — work alongside equals, but keep ownership boundaries explicit, since 비겁 years contest shared money *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
 - **Family:** The spouse palace is both **bound and unsettled** (1941 육합 (binding), 1941 파 (break), 1941 형 (punishment)) — a phase where a bond can deepen or formalise, but with friction or change around it; read it as a window, not a guarantee *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A favorable-element phase (2/5) — the chart is in better balance, which supports planning and negotiation; the 비겁 presence in 1940–1944 argues for sole holdings or partnerships with hard boundaries *(see knowledge/13-wealth-and-business.md §겁재奪財)*.
 
@@ -233,7 +233,7 @@ The decade backdrop is **戊申** (Indirect Resource (偏印), 인성 (印星)),
 
 ### 6. 1945–1949 (Ages 27–31) — 戊申
 
-The decade backdrop is **戊申** (Indirect Resource (偏印), 인성 (印星)), with the closing five years led by **인성 (印星)** annual energy. In 1945–1949, 2 years of 5 carry your favorable element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1947 해 (harm) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **戊申** (Indirect Resource (偏印), 인성 (印星)), with the closing five years led by **인성 (印星)** annual energy. In 1945–1949, 2 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1947 해 (harm) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -244,7 +244,7 @@ The decade backdrop is **戊申** (Indirect Resource (偏印), 인성 (印星)),
 | 1949 | 己丑 | Direct Resource | 인성 (印星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1945–1949 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1945–1949 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** **2 of 5** years in 1945–1949 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. Since 관성 is your unfavorable element, read 1945–1949 as added structure and pressure rather than a natural fit; use it to build standing, not to over-commit *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
+- **Business:** **2 of 5** years in 1945–1949 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. 관성 helps this chart, so 1945–1949 is a good phase to take on a formal role or a credential *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
 - **Family:** The spouse palace is struck or unsettled (1947 해 (harm)) — better for deepening privately than for formalising commitments this phase *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A favorable-element phase (2/5) — the chart is in better balance, which supports planning and negotiation.
 
@@ -252,7 +252,7 @@ The decade backdrop is **戊申** (Indirect Resource (偏印), 인성 (印星)),
 
 ### 7. 1950–1954 (Ages 32–36) — 丁未
 
-The decade backdrop is **丁未** (Direct Officer (正官), 관성 (官星)), with the opening five years led by **비겁 (比劫) · 식상 (食傷)** annual energy. In 1950–1954, 1 year of 5 carries your favorable element (**Earth** / **Fire**) — an overall **mixed** phase. The spouse palace (day branch **申**) is activated in 1950 충 (clash), 1950 형 (punishment), 1953 육합 (binding), 1953 파 (break), 1953 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **丁未** (Direct Officer (正官), 관성 (官星)), with the opening five years led by **비겁 (比劫) · 식상 (食傷)** annual energy. In 1950–1954, 1 year of 5 clearly carries your favorable or supporting element (**Earth** / **Fire**) — an overall **mixed** phase. The spouse palace (day branch **申**) is activated in 1950 충 (clash), 1950 형 (punishment), 1953 육합 (binding), 1953 파 (break), 1953 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -263,7 +263,7 @@ The decade backdrop is **丁未** (Direct Officer (正官), 관성 (官星)), wi
 | 1954 | 甲午 | Indirect Wealth | 재성 (財星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1950–1954 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1950–1954 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** Peer and partnership energy leads 1950–1954 — work alongside equals, but keep ownership boundaries explicit given the 겁재 signal in this chart *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
+- **Business:** Peer and partnership energy leads 1950–1954 — work alongside equals, but keep ownership boundaries explicit, since 비겁 years contest shared money *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
 - **Family:** The spouse palace is both **bound and unsettled** (1950 충 (clash), 1950 형 (punishment), 1953 육합 (binding), 1953 파 (break), 1953 형 (punishment)) — a phase where a bond can deepen or formalise, but with friction or change around it; read it as a window, not a guarantee *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A mixed phase — keep positions simple and liquidity available; the 비겁 presence in 1950–1954 argues for sole holdings or partnerships with hard boundaries *(see knowledge/13-wealth-and-business.md §겁재奪財)*.
 
@@ -271,7 +271,7 @@ The decade backdrop is **丁未** (Direct Officer (正官), 관성 (官星)), wi
 
 ### 8. 1955–1959 (Ages 37–41) — 丁未
 
-The decade backdrop is **丁未** (Direct Officer (正官), 관성 (官星)), with the closing five years led by **관성 (官星)** annual energy. In 1955–1959, 4 years of 5 carry your favorable element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1959 해 (harm) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **丁未** (Direct Officer (正官), 관성 (官星)), with the closing five years led by **관성 (官星)** annual energy. In 1955–1959, 4 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1959 해 (harm) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -282,7 +282,7 @@ The decade backdrop is **丁未** (Direct Officer (正官), 관성 (官星)), wi
 | 1959 | 己亥 | Direct Resource | 인성 (印星) | — |
 
 - **Wealth:** **1 of 5** annual stems in 1955–1959 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1955–1959 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** **2 of 5** years in 1955–1959 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. Since 관성 is your unfavorable element, read 1955–1959 as added structure and pressure rather than a natural fit; use it to build standing, not to over-commit *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
+- **Business:** **2 of 5** years in 1955–1959 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. 관성 helps this chart, so 1955–1959 is a good phase to take on a formal role or a credential *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
 - **Family:** The spouse palace is struck or unsettled (1959 해 (harm)) — better for deepening privately than for formalising commitments this phase *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A favorable-element phase (4/5) — the chart is in better balance, which supports planning and negotiation.
 
@@ -290,7 +290,7 @@ The decade backdrop is **丁未** (Direct Officer (正官), 관성 (官星)), wi
 
 ### 9. 1960–1964 (Ages 42–46) — 丙午
 
-The decade backdrop is **丙午** (Seven Killings (偏官), 관성 (官星)), with the opening five years led by **비겁 (比劫) · 식상 (食傷)** annual energy. In 1960–1964, 2 years of 5 carry your favorable element (**Earth** / **Fire**), and 3 years carry the unfavorable element (**Water**) — an overall **mixed** phase. The spouse palace (day branch **申**) is activated in 1962 충 (clash), 1962 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **丙午** (Seven Killings (偏官), 관성 (官星)), with the opening five years led by **비겁 (比劫) · 식상 (食傷)** annual energy. In 1960–1964, 2 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**), and 3 years carry only the unfavorable element (**Water**) — an overall **mixed** phase. The spouse palace (day branch **申**) is activated in 1962 충 (clash), 1962 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -301,7 +301,7 @@ The decade backdrop is **丙午** (Seven Killings (偏官), 관성 (官星)), wi
 | 1964 | 甲辰 | Indirect Wealth | 재성 (財星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1960–1964 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1960–1964 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** Peer and partnership energy leads 1960–1964 — work alongside equals, but keep ownership boundaries explicit given the 겁재 signal in this chart *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
+- **Business:** Peer and partnership energy leads 1960–1964 — work alongside equals, but keep ownership boundaries explicit, since 비겁 years contest shared money *(see knowledge/12-career-and-vocation.md §Employment vs. Entrepreneurship)*.
 - **Family:** The spouse palace is struck or unsettled (1962 충 (clash), 1962 형 (punishment)) — better for deepening privately than for formalising commitments this phase *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A mixed phase — keep positions simple and liquidity available; the 비겁 presence in 1960–1964 argues for sole holdings or partnerships with hard boundaries *(see knowledge/13-wealth-and-business.md §겁재奪財)*.
 
@@ -309,7 +309,7 @@ The decade backdrop is **丙午** (Seven Killings (偏官), 관성 (官星)), wi
 
 ### 10. 1965–1969 (Ages 47–51) — 丙午
 
-The decade backdrop is **丙午** (Seven Killings (偏官), 관성 (官星)), with the closing five years led by **관성 (官星)** annual energy. In 1965–1969, 5 years of 5 carry your favorable element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1965 육합 (binding), 1965 파 (break), 1965 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **丙午** (Seven Killings (偏官), 관성 (官星)), with the closing five years led by **관성 (官星)** annual energy. In 1965–1969, 5 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1965 육합 (binding), 1965 파 (break), 1965 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -320,7 +320,7 @@ The decade backdrop is **丙午** (Seven Killings (偏官), 관성 (官星)), wi
 | 1969 | 己酉 | Direct Resource | 인성 (印星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1965–1969 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1965–1969 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** **2 of 5** years in 1965–1969 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. Since 관성 is your unfavorable element, read 1965–1969 as added structure and pressure rather than a natural fit; use it to build standing, not to over-commit *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
+- **Business:** **2 of 5** years in 1965–1969 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. 관성 helps this chart, so 1965–1969 is a good phase to take on a formal role or a credential *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
 - **Family:** The spouse palace is both **bound and unsettled** (1965 육합 (binding), 1965 파 (break), 1965 형 (punishment)) — a phase where a bond can deepen or formalise, but with friction or change around it; read it as a window, not a guarantee *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A favorable-element phase (5/5) — the chart is in better balance, which supports planning and negotiation.
 
@@ -328,7 +328,7 @@ The decade backdrop is **丙午** (Seven Killings (偏官), 관성 (官星)), wi
 
 ### 11. 1970–1974 (Ages 52–56) — 乙巳
 
-The decade backdrop is **乙巳** (Direct Wealth (正財), 재성 (財星)), with the opening five years led by **재성 (財星) · 비겁 (比劫) · 식상 (食傷)** annual energy. In 1970–1974, 1 year of 5 carries your favorable element (**Earth** / **Fire**), and 2 years carry the unfavorable element (**Water**) — an overall **mixed** phase. The spouse palace (day branch **申**) is activated in 1971 해 (harm), 1974 충 (clash), 1974 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **乙巳** (Direct Wealth (正財), 재성 (財星)), with the opening five years led by **재성 (財星) · 비겁 (比劫) · 식상 (食傷)** annual energy. In 1970–1974, 1 year of 5 clearly carries your favorable or supporting element (**Earth** / **Fire**), and 2 years carry only the unfavorable element (**Water**) — an overall **mixed** phase. The spouse palace (day branch **申**) is activated in 1971 해 (harm), 1974 충 (clash), 1974 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -347,7 +347,7 @@ The decade backdrop is **乙巳** (Direct Wealth (正財), 재성 (財星)), wit
 
 ### 12. 1975–1979 (Ages 57–61) — 乙巳
 
-The decade backdrop is **乙巳** (Direct Wealth (正財), 재성 (財星)), with the closing five years led by **재성 (財星) · 관성 (官星) · 인성 (印星)** annual energy. In 1975–1979, 4 years of 5 carry your favorable element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1977 육합 (binding), 1977 파 (break), 1977 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **乙巳** (Direct Wealth (正財), 재성 (財星)), with the closing five years led by **재성 (財星) · 관성 (官星) · 인성 (印星)** annual energy. In 1975–1979, 4 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1977 육합 (binding), 1977 파 (break), 1977 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -358,7 +358,7 @@ The decade backdrop is **乙巳** (Direct Wealth (正財), 재성 (財星)), wit
 | 1979 | 己未 | Direct Resource | 인성 (印星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1975–1979 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1975–1979 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** **2 of 5** years in 1975–1979 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. Since 관성 is your unfavorable element, read 1975–1979 as added structure and pressure rather than a natural fit; use it to build standing, not to over-commit *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
+- **Business:** **2 of 5** years in 1975–1979 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. 관성 helps this chart, so 1975–1979 is a good phase to take on a formal role or a credential *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
 - **Family:** The spouse palace is both **bound and unsettled** (1977 육합 (binding), 1977 파 (break), 1977 형 (punishment)) — a phase where a bond can deepen or formalise, but with friction or change around it; read it as a window, not a guarantee *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A favorable-element phase (4/5) — the chart is in better balance, which supports planning and negotiation.
 
@@ -366,7 +366,7 @@ The decade backdrop is **乙巳** (Direct Wealth (正財), 재성 (財星)), wit
 
 ### 13. 1980–1984 (Ages 62–66) — 甲辰
 
-The decade backdrop is **甲辰** (Indirect Wealth (偏財), 재성 (財星)), with the opening five years led by **재성 (財星) · 비겁 (比劫) · 식상 (食傷)** annual energy. None of the 1980–1984 years carries your favorable element, and 2 years carry the unfavorable element (**Water**) — an overall **challenging** phase. The spouse palace (day branch **申**) is activated in 1983 해 (harm) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **甲辰** (Indirect Wealth (偏財), 재성 (財星)), with the opening five years led by **재성 (財星) · 비겁 (比劫) · 식상 (食傷)** annual energy. None of the 1980–1984 years clearly favors you, and 2 years carry only the unfavorable element (**Water**) — an overall **challenging** phase. The spouse palace (day branch **申**) is activated in 1983 해 (harm) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -385,7 +385,7 @@ The decade backdrop is **甲辰** (Indirect Wealth (偏財), 재성 (財星)), w
 
 ### 14. 1985–1989 (Ages 67–71) — 甲辰
 
-The decade backdrop is **甲辰** (Indirect Wealth (偏財), 재성 (財星)), with the closing five years led by **재성 (財星) · 관성 (官星) · 인성 (印星)** annual energy. In 1985–1989, 5 years of 5 carry your favorable element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1986 충 (clash), 1986 형 (punishment), 1989 육합 (binding), 1989 파 (break), 1989 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **甲辰** (Indirect Wealth (偏財), 재성 (財星)), with the closing five years led by **재성 (財星) · 관성 (官星) · 인성 (印星)** annual energy. In 1985–1989, 5 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1986 충 (clash), 1986 형 (punishment), 1989 육합 (binding), 1989 파 (break), 1989 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -396,7 +396,7 @@ The decade backdrop is **甲辰** (Indirect Wealth (偏財), 재성 (財星)), w
 | 1989 | 己巳 | Direct Resource | 인성 (印星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1985–1989 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1985–1989 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** **2 of 5** years in 1985–1989 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. Since 관성 is your unfavorable element, read 1985–1989 as added structure and pressure rather than a natural fit; use it to build standing, not to over-commit *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
+- **Business:** **2 of 5** years in 1985–1989 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. 관성 helps this chart, so 1985–1989 is a good phase to take on a formal role or a credential *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
 - **Family:** The spouse palace is both **bound and unsettled** (1986 충 (clash), 1986 형 (punishment), 1989 육합 (binding), 1989 파 (break), 1989 형 (punishment)) — a phase where a bond can deepen or formalise, but with friction or change around it; read it as a window, not a guarantee *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A favorable-element phase (5/5) — the chart is in better balance, which supports planning and negotiation.
 
@@ -404,7 +404,7 @@ The decade backdrop is **甲辰** (Indirect Wealth (偏財), 재성 (財星)), w
 
 ### 15. 1990–1994 (Ages 72–76) — 癸卯
 
-The decade backdrop is **癸卯** (Hurting Officer (傷官), 식상 (食傷)), with the opening five years led by **식상 (食傷)** annual energy. In 1990–1994, 3 years of 5 carry your favorable element (**Earth** / **Fire**), and 2 years carry the unfavorable element (**Water**) — an overall **mixed** phase.
+The decade backdrop is **癸卯** (Hurting Officer (傷官), 식상 (食傷)), with the opening five years led by **식상 (食傷)** annual energy. In 1990–1994, 3 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**), and 2 years carry only the unfavorable element (**Water**) — an overall **mixed** phase.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -423,7 +423,7 @@ The decade backdrop is **癸卯** (Hurting Officer (傷官), 식상 (食傷)), w
 
 ### 16. 1995–1999 (Ages 77–81) — 癸卯
 
-The decade backdrop is **癸卯** (Hurting Officer (傷官), 식상 (食傷)), with the closing five years led by **관성 (官星) · 인성 (印星)** annual energy. In 1995–1999, 3 years of 5 carry your favorable element (**Earth** / **Fire**), and 1 year carries the unfavorable element (**Water**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1995 해 (harm), 1998 충 (clash), 1998 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **癸卯** (Hurting Officer (傷官), 식상 (食傷)), with the closing five years led by **관성 (官星) · 인성 (印星)** annual energy. In 1995–1999, 3 years of 5 clearly carry your favorable or supporting element (**Earth** / **Fire**), and 1 year carries only the unfavorable element (**Water**) — an overall **favorable** phase. The spouse palace (day branch **申**) is activated in 1995 해 (harm), 1998 충 (clash), 1998 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -434,7 +434,7 @@ The decade backdrop is **癸卯** (Hurting Officer (傷官), 식상 (食傷)), w
 | 1999 | 己卯 | Direct Resource | 인성 (印星) | ✅ |
 
 - **Wealth:** **1 of 5** annual stems in 1995–1999 are 재성 (Wealth) — money, pricing and asset decisions are foregrounded. Treat 1995–1999 as a window to *earn and negotiate*, and to put agreements in writing *(see knowledge/13-wealth-and-business.md §Wealth Timing)*.
-- **Business:** **2 of 5** years in 1995–1999 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. Since 관성 is your unfavorable element, read 1995–1999 as added structure and pressure rather than a natural fit; use it to build standing, not to over-commit *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
+- **Business:** **2 of 5** years in 1995–1999 are 관성 (Authority) — an institution, rank or licensed role comes to the fore. 관성 helps this chart, so 1995–1999 is a good phase to take on a formal role or a credential *(see knowledge/12-career-and-vocation.md §용신 vs. Day Master for Career Choice)*.
 - **Family:** The spouse palace is struck or unsettled (1995 해 (harm), 1998 충 (clash), 1998 형 (punishment)) — better for deepening privately than for formalising commitments this phase *(see knowledge/08-luck-pillars.md Part 5b)*.
 - **Investment pattern:** A favorable-element phase (3/5) — the chart is in better balance, which supports planning and negotiation.
 

@@ -24,7 +24,7 @@
 - **Career mode (dominant ten-god):** Authority — Institutions, licensed authority, management *(see knowledge/12-career-and-vocation.md §Ten-God → Career Mode)*
 - **Flavour of work (favorable element):** public-facing work, media & marketing, teaching/coaching, entrepreneurship *(see knowledge/12-career-and-vocation.md §Element → Industry Families)*
 - **Spouse palace (day branch):** 卯 *(see knowledge/11-gunghap.md)*
-- **Income style:** no visible 재성 on a stem — wealth routes through output/resource channels *(see knowledge/13-wealth-and-business.md §정재 vs. 편재)*
+- **Income style:** no 재성 in the birth chart — wealth routes through output/resource channels *(see knowledge/13-wealth-and-business.md §정재 vs. 편재)*
 
 ---
 
@@ -57,7 +57,7 @@ Every five-year block, colour-coded by **net** favorable lean (favorable years m
 
 ## Favorable-Cycle Chart
 
-How many of each block's five years carry your favorable element.
+How many of each block's five years clearly carry your favorable or supporting element. A year that carries both a helpful and the unfavorable element counts as neutral.
 
 <!-- luck-favorable:start -->
 
@@ -138,7 +138,7 @@ Which elements dominate the annual stems and branches of each block.
 
 ### 1. 1971–1975 (Ages 4–8) — 甲申
 
-The decade backdrop is **甲申** (Direct Officer (正官), 관성 (官星)), with the opening five years led by **관성 (官星)** annual energy. In 1971–1975, 1 year of 5 carries your favorable element (**Fire** / **Earth**), and 2 years carry the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 1972 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **甲申** (Direct Officer (正官), 관성 (官星)), with the opening five years led by **관성 (官星)** annual energy. In 1971–1975, 1 year of 5 clearly carries your favorable or supporting element (**Fire** / **Earth**), and 2 years carry only the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 1972 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -157,7 +157,7 @@ The decade backdrop is **甲申** (Direct Officer (正官), 관성 (官星)), wi
 
 ### 2. 1976–1980 (Ages 9–13) — 甲申
 
-The decade backdrop is **甲申** (Direct Officer (正官), 관성 (官星)), with the closing five years led by **비겁 (比劫) · 인성 (印星)** annual energy. In 1976–1980, 4 years of 5 carry your favorable element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 1976 해 (harm), 1978 파 (break) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **甲申** (Direct Officer (正官), 관성 (官星)), with the closing five years led by **비겁 (比劫) · 인성 (印星)** annual energy. In 1976–1980, 4 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 1976 해 (harm), 1978 파 (break) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -176,7 +176,7 @@ The decade backdrop is **甲申** (Direct Officer (正官), 관성 (官星)), wi
 
 ### 3. 1981–1985 (Ages 14–18) — 癸未
 
-The decade backdrop is **癸未** (Indirect Wealth (偏財), 재성 (財星)), with the opening five years led by **재성 (財星)** annual energy. In 1981–1985, 1 year of 5 carries your favorable element (**Fire** / **Earth**), and 1 year carries the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 1981 충 (clash), 1982 육합 (binding), 1984 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **癸未** (Indirect Wealth (偏財), 재성 (財星)), with the opening five years led by **재성 (財星)** annual energy. In 1981–1985, 1 year of 5 clearly carries your favorable or supporting element (**Fire** / **Earth**), and 1 year carries only the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 1981 충 (clash), 1982 육합 (binding), 1984 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -195,7 +195,7 @@ The decade backdrop is **癸未** (Indirect Wealth (偏財), 재성 (財星)), w
 
 ### 4. 1986–1990 (Ages 19–23) — 癸未
 
-The decade backdrop is **癸未** (Indirect Wealth (偏財), 재성 (財星)), with the closing five years led by **비겁 (比劫) · 인성 (印星)** annual energy. In 1986–1990, 3 years of 5 carry your favorable element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 1988 해 (harm), 1990 파 (break) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **癸未** (Indirect Wealth (偏財), 재성 (財星)), with the closing five years led by **비겁 (比劫) · 인성 (印星)** annual energy. In 1986–1990, 3 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 1988 해 (harm), 1990 파 (break) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -214,7 +214,7 @@ The decade backdrop is **癸未** (Indirect Wealth (偏財), 재성 (財星)), w
 
 ### 5. 1991–1995 (Ages 24–28) — 壬午
 
-The decade backdrop is **壬午** (Direct Wealth (正財), 재성 (財星)), with the opening five years led by **재성 (財星)** annual energy. In 1991–1995, 1 year of 5 carries your favorable element (**Fire** / **Earth**), and 1 year carries the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 1993 충 (clash), 1994 육합 (binding) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **壬午** (Direct Wealth (正財), 재성 (財星)), with the opening five years led by **재성 (財星)** annual energy. In 1991–1995, 1 year of 5 clearly carries your favorable or supporting element (**Fire** / **Earth**), and 1 year carries only the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 1993 충 (clash), 1994 육합 (binding) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -233,7 +233,7 @@ The decade backdrop is **壬午** (Direct Wealth (正財), 재성 (財星)), wit
 
 ### 6. 1996–2000 (Ages 29–33) — 壬午
 
-The decade backdrop is **壬午** (Direct Wealth (正財), 재성 (財星)), with the closing five years led by **비겁 (比劫) · 인성 (印星)** annual energy. In 1996–2000, 3 years of 5 carry your favorable element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 1996 형 (punishment), 2000 해 (harm) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **壬午** (Direct Wealth (正財), 재성 (財星)), with the closing five years led by **비겁 (比劫) · 인성 (印星)** annual energy. In 1996–2000, 3 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 1996 형 (punishment), 2000 해 (harm) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -252,7 +252,7 @@ The decade backdrop is **壬午** (Direct Wealth (正財), 재성 (財星)), wit
 
 ### 7. 2001–2005 (Ages 34–38) — 辛巳
 
-The decade backdrop is **辛巳** (Eating God (食神), 식상 (食傷)), with the opening five years led by **식상 (食傷) · 재성 (財星) · 관성 (官星)** annual energy. In 2001–2005, 3 years of 5 carry your favorable element (**Fire** / **Earth**), and 2 years carry the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2002 파 (break), 2005 충 (clash) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **辛巳** (Eating God (食神), 식상 (食傷)), with the opening five years led by **식상 (食傷) · 재성 (財星) · 관성 (官星)** annual energy. In 2001–2005, 3 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**), and 2 years carry only the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2002 파 (break), 2005 충 (clash) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -271,7 +271,7 @@ The decade backdrop is **辛巳** (Eating God (食神), 식상 (食傷)), with t
 
 ### 8. 2006–2010 (Ages 39–43) — 辛巳
 
-The decade backdrop is **辛巳** (Eating God (食神), 식상 (食傷)), with the closing five years led by **식상 (食傷) · 비겁 (比劫) · 인성 (印星)** annual energy. In 2006–2010, 4 years of 5 carry your favorable element (**Fire** / **Earth**), and 1 year carries the unfavorable element (**Wood**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2006 육합 (binding), 2008 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **辛巳** (Eating God (食神), 식상 (食傷)), with the closing five years led by **식상 (食傷) · 비겁 (比劫) · 인성 (印星)** annual energy. In 2006–2010, 4 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**), and 1 year carries only the unfavorable element (**Wood**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2006 육합 (binding), 2008 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -290,7 +290,7 @@ The decade backdrop is **辛巳** (Eating God (食神), 식상 (食傷)), with t
 
 ### 9. 2011–2015 (Ages 44–48) — 庚辰
 
-The decade backdrop is **庚辰** (Hurting Officer (傷官), 식상 (食傷)), with the opening five years led by **식상 (食傷) · 재성 (財星) · 관성 (官星)** annual energy. In 2011–2015, 2 years of 5 carry your favorable element (**Fire** / **Earth**), and 1 year carries the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2012 해 (harm), 2014 파 (break) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **庚辰** (Hurting Officer (傷官), 식상 (食傷)), with the opening five years led by **식상 (食傷) · 재성 (財星) · 관성 (官星)** annual energy. In 2011–2015, 2 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**), and 1 year carries only the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2012 해 (harm), 2014 파 (break) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -309,7 +309,7 @@ The decade backdrop is **庚辰** (Hurting Officer (傷官), 식상 (食傷)), w
 
 ### 10. 2016–2020 (Ages 49–53) — 庚辰
 
-The decade backdrop is **庚辰** (Hurting Officer (傷官), 식상 (食傷)), with the closing five years led by **식상 (食傷) · 비겁 (比劫) · 인성 (印星)** annual energy. In 2016–2020, 4 years of 5 carry your favorable element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2017 충 (clash), 2018 육합 (binding), 2020 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **庚辰** (Hurting Officer (傷官), 식상 (食傷)), with the closing five years led by **식상 (食傷) · 비겁 (比劫) · 인성 (印星)** annual energy. In 2016–2020, 4 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2017 충 (clash), 2018 육합 (binding), 2020 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -328,7 +328,7 @@ The decade backdrop is **庚辰** (Hurting Officer (傷官), 식상 (食傷)), w
 
 ### 11. 2021–2025 (Ages 54–58) — 己卯
 
-The decade backdrop is **己卯** (Companion (比肩), 비겁 (比劫)), with the opening five years led by **재성 (財星) · 관성 (官星)** annual energy. In 2021–2025, 1 year of 5 carries your favorable element (**Fire** / **Earth**), and 2 years carry the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2024 해 (harm) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **己卯** (Companion (比肩), 비겁 (比劫)), with the opening five years led by **재성 (財星) · 관성 (官星)** annual energy. In 2021–2025, 1 year of 5 clearly carries your favorable or supporting element (**Fire** / **Earth**), and 2 years carry only the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2024 해 (harm) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -347,7 +347,7 @@ The decade backdrop is **己卯** (Companion (比肩), 비겁 (比劫)), with th
 
 ### 12. 2026–2030 (Ages 59–63) — 己卯 · **current**
 
-The decade backdrop is **己卯** (Companion (比肩), 비겁 (比劫)), with the closing five years led by **비겁 (比劫)** annual energy. In 2026–2030, 5 years of 5 carry your favorable element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2026 파 (break), 2029 충 (clash), 2030 육합 (binding) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **己卯** (Companion (比肩), 비겁 (比劫)), with the closing five years led by **비겁 (比劫)** annual energy. In 2026–2030, 5 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2026 파 (break), 2029 충 (clash), 2030 육합 (binding) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -366,7 +366,7 @@ The decade backdrop is **己卯** (Companion (比肩), 비겁 (比劫)), with th
 
 ### 13. 2031–2035 (Ages 64–68) — 戊寅
 
-The decade backdrop is **戊寅** (Robber (劫財), 비겁 (比劫)), with the opening five years led by **재성 (財星) · 관성 (官星)** annual energy. In 2031–2035, 1 year of 5 carries your favorable element (**Fire** / **Earth**), and 2 years carry the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2032 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **戊寅** (Robber (劫財), 비겁 (比劫)), with the opening five years led by **재성 (財星) · 관성 (官星)** annual energy. In 2031–2035, 1 year of 5 clearly carries your favorable or supporting element (**Fire** / **Earth**), and 2 years carry only the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2032 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -385,7 +385,7 @@ The decade backdrop is **戊寅** (Robber (劫財), 비겁 (比劫)), with the o
 
 ### 14. 2036–2040 (Ages 69–73) — 戊寅
 
-The decade backdrop is **戊寅** (Robber (劫財), 비겁 (比劫)), with the closing five years led by **비겁 (比劫)** annual energy. In 2036–2040, 4 years of 5 carry your favorable element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2036 해 (harm), 2038 파 (break) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **戊寅** (Robber (劫財), 비겁 (比劫)), with the closing five years led by **비겁 (比劫)** annual energy. In 2036–2040, 4 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2036 해 (harm), 2038 파 (break) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -404,7 +404,7 @@ The decade backdrop is **戊寅** (Robber (劫財), 비겁 (比劫)), with the c
 
 ### 15. 2041–2045 (Ages 74–78) — 丁丑
 
-The decade backdrop is **丁丑** (Indirect Resource (偏印), 인성 (印星)), with the opening five years led by **재성 (財星) · 관성 (官星)** annual energy. In 2041–2045, 1 year of 5 carries your favorable element (**Fire** / **Earth**), and 1 year carries the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2041 충 (clash), 2042 육합 (binding), 2044 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **丁丑** (Indirect Resource (偏印), 인성 (印星)), with the opening five years led by **재성 (財星) · 관성 (官星)** annual energy. In 2041–2045, 1 year of 5 clearly carries your favorable or supporting element (**Fire** / **Earth**), and 1 year carries only the unfavorable element (**Wood**) — an overall **mixed** phase. The spouse palace (day branch **卯**) is activated in 2041 충 (clash), 2042 육합 (binding), 2044 형 (punishment) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|
@@ -423,7 +423,7 @@ The decade backdrop is **丁丑** (Indirect Resource (偏印), 인성 (印星)),
 
 ### 16. 2046–2050 (Ages 79–83) — 丁丑
 
-The decade backdrop is **丁丑** (Indirect Resource (偏印), 인성 (印星)), with the closing five years led by **인성 (印星)** annual energy. In 2046–2050, 3 years of 5 carry your favorable element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2048 해 (harm), 2050 파 (break) — relationship, home, or partnership themes are more likely to surface.
+The decade backdrop is **丁丑** (Indirect Resource (偏印), 인성 (印星)), with the closing five years led by **인성 (印星)** annual energy. In 2046–2050, 3 years of 5 clearly carry your favorable or supporting element (**Fire** / **Earth**) — an overall **favorable** phase. The spouse palace (day branch **卯**) is activated in 2048 해 (harm), 2050 파 (break) — relationship, home, or partnership themes are more likely to surface.
 
 | Year | Pillar | Ten-God | Class | Favorable? |
 |---|---|---|---|---|

@@ -1046,7 +1046,8 @@ def _section_relationships(ctx: _ReportContext, mode: str = "standard") -> List[
             annual_hits = []
         for h in annual_hits:
             tg = h.stem_tengod_en or h.stem_tengod or "—"
-            note = PF.relationship_timing_row(h.year, h.combined, tg, gender=ctx.chart.gender)
+            note = PF.relationship_timing_row(h.year, h.combined, tg, gender=ctx.chart.gender,
+                                              commitment=PF.commitment_note(h, ctx.chart))
             lines.append(
                 f"| {h.year} | {h.combined} ({tg}) | {note} |"
             )
@@ -1497,11 +1498,12 @@ def _section_wealth_timing(ctx: _ReportContext) -> List[str]:
         for h in wealth_hits:
             lines.append(
                 f"| {_position_label(h.position)} | {h.stem} | {h.tengod_en} | "
-                "Natal wealth signal visible here. |"
+                + ("On a visible stem: an open theme. |" if h.position.endswith("_stem")
+                   else "Hidden inside the branch: real but latent. |")
             )
         lines.append("")
     else:
-        lines.append("_No direct wealth ten-god appears on a visible stem in this chart. Wealth may arrive through resource, output, or authority channels instead. Look for the money path in the hidden stems and the timing tables._")
+        lines.append(f"_{RP.NO_NATAL_WEALTH}_")
         lines.append("")
 
     # Major-luck periods that carry wealth ten-god or favorable element

@@ -102,8 +102,8 @@ Each ranked archetype below is read for *this* chart: what the element family is
 
 ### People Development & Culture (**Good Fit**)
 
-- **Element family:** None — this family has its own character (*None its elemental nature*, knowledge/12 §Element → Industry Families).
-- **Why it fits your chart:** A **Good Fit** for People Development & Culture: the family runs on **None**, a neutral element for this chart — neither favorable nor unfavorable on its own. It is well resourced for People Development & Culture, just not at the very top of the ranking.
+- **Element family:** no single element — the work mixes several.
+- **Why it fits your chart:** A **Good Fit** for People Development & Culture: the family draws on no single element, so its place here rests on your ten-gods rather than on an element match. It is well resourced for People Development & Culture, just not at the very top of the ranking.
 - **How to use it:** Treat People Development & Culture as a lead second track, or a strong complement to your Best-Fit work.
 - **Caveat:** Strong but not primary — pick People Development & Culture deliberately rather than by default, and keep the favorable element in play alongside it.
 - **Roles:** HR business partner, coach, talent lead, culture head
@@ -172,7 +172,7 @@ A **hybrid** reading: the chart supports either a structured role with side outp
 
 ### Wealth Pattern
 
-Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Wood** and supporting element **Water** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods are visible in the natal pillars, so earning capacity is rooted in the chart. Use the 대운 and 세운 tables to see when income and value-creation themes surface most clearly. Periods dominated by **Earth** call for conservation rather than expansion.
+Wealth timing is read from where 재성 (Wealth) ten-gods appear and are supported. Your favorable element **Wood** and supporting element **Water** describe the broader climate that helps those wealth channels function; they are not the wealth channel itself. 재성 (Wealth) ten-gods appear only as hidden stems inside a branch, so earning capacity is real but latent and tends to need a deliberate channel. Use the 대운 and 세운 tables to see when income and value-creation themes surface most clearly. Periods dominated by **Earth** call for conservation rather than expansion.
 
 ### Income Rhythm
 

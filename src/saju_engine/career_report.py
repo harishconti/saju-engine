@@ -163,6 +163,14 @@ _DOMAIN_ELEMENT_NOTE = {
 }
 
 
+def _element_family_line(elem: Optional[str]) -> str:
+    if elem not in _DOMAIN_ELEMENT_NOTE:
+        return "- **Element family:** no single element — the work mixes several."
+    nature, image = _DOMAIN_ELEMENT_NOTE[elem]
+    return (f"- **Element family:** {elem} — this family {nature} "
+            f"(*{elem} {image}*, knowledge/12 §Element → Industry Families).")
+
+
 def _domain_detail_section(chart, override, rows) -> List[str]:
     """A paragraph per ranked domain: what it is, why it fits THIS chart, how to
     use it, and how it relates to the chart's favorable/structural roles."""
@@ -187,7 +195,6 @@ def _domain_detail_section(chart, override, rows) -> List[str]:
         seen.setdefault(domain, tier)
     for domain, tier in seen.items():
         elem = _domain_element(domain)
-        nature, image = _DOMAIN_ELEMENT_NOTE.get(elem, ("has its own character", "its elemental nature"))
         role = _ROLES.get(domain, "—")
         # Why the chart fits — the element relation (the engine's actual reason).
         if elem == fav:
@@ -202,6 +209,9 @@ def _domain_detail_section(chart, override, rows) -> List[str]:
         elif elem and elem == unfav:
             why_elem = (f"the family runs on **{unfav}**, your unfavorable element, which the "
                         "chart reads as pressure rather than nourishment")
+        elif not elem:
+            why_elem = ("the family draws on no single element, so its place here rests on your "
+                        "ten-gods rather than on an element match")
         else:
             why_elem = (f"the family runs on **{elem}**, a neutral element for this chart — "
                         "neither favorable nor unfavorable on its own")
@@ -237,8 +247,7 @@ def _domain_detail_section(chart, override, rows) -> List[str]:
         lines += [
             f"### {domain} ({tier})",
             "",
-            f"- **Element family:** {elem} — this family {nature} "
-            f"(*{elem} {image}*, knowledge/12 §Element → Industry Families).",
+            _element_family_line(elem),
             f"- **Why it fits your chart:** {fit}",
             f"- **How to use it:** {use}",
             f"- **Caveat:** {caveat}",
@@ -361,9 +370,7 @@ def _wealth_section(chart, fav: str, sup: str, unfav: Optional[str], override) -
         style = ("**정재-weighted** — salary, steady cash flow, savings and disciplined "
                  "revenue; low variance, natural concentration in one reliable source.")
     else:
-        style = ("**No visible 재성 on a stem** — wealth routes through the output / "
-                 "resource channels rather than a direct wealth stem; trace the money "
-                 "path through hidden stems and timing.")
+        style = RP.NO_NATAL_WEALTH
 
     # Carrying capacity (knowledge/13 §Can the Day Master Hold Wealth).
     verdict = (chart.strength_assessment or {}).get("verdict", "balanced")

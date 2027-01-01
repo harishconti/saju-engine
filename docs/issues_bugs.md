@@ -1046,6 +1046,10 @@ public-by-design guard, and `safeNext` rejects protocol-relative, backslash and 
 | R-05 | Clients were told a reader still had to confirm the favorable element, though the 10-hour release can send a reading no reader saw; several fillers had broken grammar ("help the you") | FIXED: worded as a best estimate; grammar corrected |
 | R-06 | The site, terms and delivery email said every paid reading was reviewed by a person | FIXED: the copy states the 10-hour rule, and the email says whether a person checked that reading |
 | R-07 | With "I don't know the birth time" ticked, the service still computed a noon hour pillar and the report read it as fact, naming "12:00" as the birth time | FIXED: `compute_chart(time_known=False)` leaves `chart.hour` as None and every report uses three pillars, with a birth-time note that says what is left out and how often the favorable element and strength hold across the 12 hours. Measured on 150 random births: three pillars match the true-hour favorable element 77% of the time, a noon guess 72%. Known-time reports are byte-identical. Guarded by `tests/test_unknown_birth_time.py` |
+| R-08 | The Deep report and the luck-cycle report each had their own rule for judging a year, so one could call it favorable and the other neutral | FIXED: one rule, `report_primitives.year_lean` on top of `favorability`. A year with a helpful and the unfavorable element together is "mixed" everywhere |
+| R-09 | The relationship table called a 편관 year "not automatically a commitment year" while Marriage Timing Windows listed the same year among the strongest | FIXED: both read `_commitment_kind`, and the table states the verdict |
+| R-10 | Wealth stars hidden inside a branch were called "visible" | FIXED: `report_primitives.wealth_visibility` separates visible, hidden and absent, and every wealth section uses it |
+| R-11 | The luck-cycle report told everyone with Water as favorable element that "Output is your favorable element" (true only for Metal Day Masters) and told everyone that Authority was unfavorable; career families without one element printed "runs on None" | FIXED: both are worked out from the Day Master; the family says it draws on no single element. R-08 to R-11 guarded by `tests/test_one_verdict_per_year.py` |
 
 ## Change Log
 
@@ -1079,3 +1083,4 @@ public-by-design guard, and `safeNext` rejects protocol-relative, backslash and 
 | 2026-12-09 | Independent re-audit of engine, service, webapp and CI recorded as "Audit 2026-12-09" (A-01 – A-17). Fixed A-01 – A-11 in `d63ef47`, `6cf89a4` and the follow-up engine-validation commit; A-12, A-14 – A-16 left OPEN, A-13 and A-17 documented. Suite 2,062 passed / 5 skipped / 13 xfailed. |
 | 2027-01-01 | Report faults R-01 to R-06 FIXED with regression tests (see "Report faults found 2027-01-01"); golden snapshots and all public demos regenerated. |
 | 2027-01-01 | R-07 FIXED: an unknown birth time is now read from three pillars instead of an assumed noon. |
+| 2027-01-01 | R-08 to R-11 FIXED: one verdict per year, visible and hidden wealth told apart, no claims from the wrong element. Golden snapshots and demos regenerated. |
