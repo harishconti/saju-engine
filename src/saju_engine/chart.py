@@ -175,6 +175,8 @@ class Chart:
     # (see engine._hour_sensitivity) and the month pillar on the other side of a
     # solar term that fell on the birth day, if one did.
     hour_sensitivity: Optional[dict] = None
+    # For a birth on an hour edge: the reading on the other side (engine._across_hour_edge).
+    hour_edge: Optional[dict] = None
     city: Optional[str] = None
     longitude: Optional[float] = None
     utc_offset: float = 9.0            # birth timezone offset in hours (input, not solar-corrected)
@@ -361,6 +363,7 @@ class Chart:
             "birth_time": self.birth_time if self.time_known else None,
             "time_known": self.time_known,
             "hour_sensitivity": self.hour_sensitivity,
+            "hour_edge": self.hour_edge,
             "city": self.city,
             "longitude": self.longitude,
             "utc_offset": self.utc_offset,

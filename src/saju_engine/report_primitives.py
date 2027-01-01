@@ -12,6 +12,7 @@ from typing import Dict, List, Optional, Tuple
 
 from . import lookup as L
 from .daeun import first_period_start_date
+from .lunar_new_year import lunar_new_year
 
 # Five broad 십신 classes keyed by the KOREAN ten-god code. Classify by this,
 # never by substring of an English gloss (prose_fillers 2026-09-19 bug).
@@ -169,6 +170,61 @@ def unknown_time_note(chart, *, name: str = "", reader_confirmed: bool = False) 
         lines += ["", f"> **⚠ Season-change note{label}:** the Saju month changed on this birth "
                       f"date, so the {pair}. This reading uses **{chart.month.combined}**."]
     return lines
+
+
+def spaced(lines: List[str]) -> List[str]:
+    """`lines` with a blank line after them, so the next block does not run into the quote."""
+    return [*lines, ""] if lines else []
+
+
+def hour_edge_consequence(chart, *, reader_confirmed: bool = False) -> str:
+    """One sentence on what changes if an hour-edge birth fell on the other side."""
+    edge = chart.hour_edge
+    if not edge:
+        return ""
+    if edge["day"] != chart.day.combined:
+        return (f"On the other side of that edge the day pillar would be **{edge['day']}** instead of "
+                f"**{chart.day.combined}**, which changes the Day Master and the whole reading with it.")
+    was, now = verdict_label(chart.strength_assessment["verdict"]), verdict_label(edge["strength"])
+    changes = []
+    if edge["favorable"] != edge["primary_favorable"] and not reader_confirmed:
+        changes.append(f"the favorable element would be **{edge['favorable']}** instead of "
+                       f"**{edge['primary_favorable']}**")
+    if now != was:
+        changes.append(f"the strength reading would be **{now}** instead of **{was}**")
+    if not changes:
+        return ("The favorable element and the strength reading are the same on both sides of that edge, "
+                "so the main reading holds either way.")
+    return (f"On the other side of that edge {' and '.join(changes)}. Check the time on a birth record if "
+            "you can before relying on that part.")
+
+
+def year_animal_note(chart, *, name: str = "") -> List[str]:
+    """Why the year pillar may not be the animal an early-year birth expects.
+
+    Saju changes year at 입춘 (about 4 February), popular zodiac talk at lunar new year, and
+    many people just use the calendar year. Empty when all three agree.
+    """
+    born = date.fromisoformat(chart.birth_date)
+
+    def animal(year: int) -> str:
+        return L.BRANCH_INFO[L.BRANCH_ORDER[(year - 4) % 12]]["animal"]
+
+    saju_year = born.year if chart.year.branch == L.BRANCH_ORDER[(born.year - 4) % 12] else born.year - 1
+    new_year = lunar_new_year(born.year)
+    lunar_year = born.year if new_year is None or born >= new_year else born.year - 1
+    if saju_year == born.year == lunar_year:
+        return []
+    label = f" ({name})" if name else ""
+    mine = animal(saju_year)
+    text = (f"> **Year-animal note{label}:** Saju starts each year at 입춘, around 4 February, so this birth "
+            f"belongs to the **{saju_year} {chart.year.combined} ({mine})** year.")
+    if lunar_year != saju_year:
+        text += (f" The lunar calendar started its year on {new_year.day} {new_year:%B}, so you may know "
+                 f"yourself as a {animal(lunar_year)}. Both are right by their own rule.")
+    elif saju_year != born.year:
+        text += f" A list that goes by calendar year alone would say {animal(born.year)}."
+    return [text]
 
 
 def bar(pct: float, width: int = 20) -> str:

@@ -25,6 +25,7 @@ function fillTheForm() {
   fireEvent.change(time, { target: { value: "14:30" } });
   fireEvent.blur(time);
 
+  fireEvent.change(screen.getByLabelText("Gender"), { target: { value: "F" } });
   fireEvent.change(screen.getByLabelText("Place of birth"), { target: { value: "Seoul" } });
 }
 
@@ -37,6 +38,19 @@ beforeEach(() => {
     }),
   );
   vi.stubGlobal("fetch", fetchMock);
+});
+
+describe("SampleFlow — gender", () => {
+  it("is not pre-selected, and nothing is sent until the visitor chooses", () => {
+    render(<SampleFlow signedIn engineReady />);
+    fillTheForm();
+    fireEvent.change(screen.getByLabelText("Gender"), { target: { value: "" } });
+
+    fireEvent.click(screen.getByRole("button", { name: "Get my free snapshot" }));
+
+    expect(screen.getByText(/Choose a gender/)).toBeTruthy();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });
 
 describe("SampleFlow — consent refusal (AU-22)", () => {

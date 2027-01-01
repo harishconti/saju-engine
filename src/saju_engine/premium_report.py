@@ -302,7 +302,7 @@ class _ReportContext:
 
 
 # ── Method-transparency disclosures ──────────────────────────────────────────
-def _solar_time_note(chart) -> List[str]:
+def _solar_time_note(chart, *, reader_confirmed: bool = False) -> List[str]:
     """True-solar-time disclosure, including a knife-edge hour-boundary flag.
 
     The engine silently applies a solar-time correction when a longitude is
@@ -368,6 +368,9 @@ def _solar_time_note(chart) -> List[str]:
                 f"**{boundary['primary_hour_pillar']}** used above) is a plausible alternative — treat the hour "
                 "pillar (and its palace themes) as lower-confidence in this reading."
             )
+        consequence = RP.hour_edge_consequence(chart, reader_confirmed=reader_confirmed)
+        if consequence:
+            lines[-1] += f" {consequence}"
 
     return lines
 
@@ -520,8 +523,9 @@ def _section_cover(ctx: _ReportContext, compact: bool = False) -> List[str]:
         "",
         f"**Born:** {ctx.chart.birth_date} · {ctx.chart.birth_time_label} · {ctx.chart.city or '—'}",
         "",
-        *RP.unknown_time_note(ctx.chart, reader_confirmed=ctx.fe.confidence == "reader-confirmed"),
-        *_solar_time_note(ctx.chart),
+        *RP.spaced(RP.unknown_time_note(ctx.chart, reader_confirmed=ctx.fe.confidence == "reader-confirmed")),
+        *RP.spaced(RP.year_animal_note(ctx.chart)),
+        *_solar_time_note(ctx.chart, reader_confirmed=ctx.fe.confidence == "reader-confirmed"),
         *_term_boundary_note(ctx.chart),
         *_year_month_correction_note(ctx.chart),
         "",

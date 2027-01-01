@@ -49,6 +49,10 @@ const FAQ = [
     a: "Say so when you enter your details. The reading then uses your year, month and day pillars and leaves the hour pillar out, rather than quietly assuming a time. It won't cover what the hour pillar describes (later life, children and what you build toward), and it tells you how sure the rest is.",
   },
   {
+    q: "What if I only know my lunar birthday?",
+    a: "Tick “This is a Korean lunar date” under the date of birth. We convert it, leap months included, and show you the solar date before you go on.",
+  },
+  {
     q: "Do you offer a guarantee?",
     a: "If the reading doesn't tell you anything true about you, ask for a refund and you'll get one. We'd rather refund than argue. See the refund policy for the practical details.",
   },

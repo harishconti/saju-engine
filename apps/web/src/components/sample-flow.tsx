@@ -44,7 +44,7 @@ export function SampleFlow({ signedIn, engineReady }: { signedIn: boolean; engin
   const [leadError, setLeadError] = useState<string | null>(null);
 
   const [fullName, setFullName] = useState("");
-  const [gender, setGender] = useState<"M" | "F">("F");
+  const [gender, setGender] = useState<"M" | "F" | "">("");
   const [birthDate, setBirthDate] = useState("");
   // Empty, not a pre-filled 12:00. The site's own FAQ promises that an unknown birth time is
   // "marked as lower-confidence rather than quietly assuming a time" — a pre-filled noon would
@@ -68,6 +68,7 @@ export function SampleFlow({ signedIn, engineReady }: { signedIn: boolean; engin
     setError(null);
 
     if (!fullName.trim()) return formError("Please give your name.");
+    if (!gender) return formError("Choose a gender. The direction of your luck cycle depends on it.");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return formError("Add your date of birth.");
     if (timeKnown && !/^([01]\d|2[0-3]):[0-5]\d$/.test(birthTime)) {
       return formError("Add your time of birth, or tick \u201cI don\u2019t know my birth time\u201d.");
@@ -263,7 +264,10 @@ export function SampleFlow({ signedIn, engineReady }: { signedIn: boolean; engin
               </Field>
 
               <Field label="Gender" htmlFor="gender" hint="Required: major-luck direction depends on it.">
-                <Select id="gender" value={gender} onChange={(e) => setGender(e.target.value as "M" | "F")}>
+                <Select id="gender" value={gender} onChange={(e) => setGender(e.target.value as "M" | "F" | "")}>
+                  <option value="" disabled>
+                    Choose one
+                  </option>
                   <option value="F">Female</option>
                   <option value="M">Male</option>
                 </Select>

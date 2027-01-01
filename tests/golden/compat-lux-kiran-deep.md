@@ -28,6 +28,8 @@
 | Day (일주) | 壬 | 辰 | 壬辰 |
 | Hour (시주) | 癸 | 卯 | 癸卯 |
 
+> **Year-animal note (Kiran):** Saju starts each year at 입춘, around 4 February, so this birth belongs to the **1982 壬戌 (Dog)** year. A list that goes by calendar year alone would say Pig.
+
 ## The Verdict (심정)
 
 | Sub-System | Korean | Score | Max | Verdict |

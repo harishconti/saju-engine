@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from datetime import date
+from datetime import date, datetime, timedelta
 
 from . import pillars as P
 from . import lookup as L
@@ -102,6 +102,38 @@ def _hour_sensitivity(chart: Chart, favorable: str, use_solar_time: bool) -> dic
         "term_day": months if months[0] != months[1] else None,
         # The day pillar a birth right at either midnight would have, if different.
         "midnight_day": sorted(other_days)[0] if other_days else None,
+    }
+
+
+def _across_hour_edge(chart: Chart, favorable: str, clock: datetime, use_solar_time: bool) -> Optional[dict]:
+    """What the reading would be if a birth on an hour edge fell on the other side of it.
+
+    About one birth in six sits within ten minutes of an edge. Naming the neighbouring
+    pillar does not tell a client whether it matters; this does. Year and month are kept,
+    since the solar-term note covers those.
+    """
+    solar = (chart.solar_correction or {}).get("solar_time")
+    edge = (chart.solar_correction or {}).get("hour_boundary")
+    if not (solar and edge):
+        return None
+    hh, mm = (int(x) for x in solar.split(":"))
+    step = edge["distance_minutes"] + 1
+    just_after_edge = (hh * 60 + mm - 60) % 120 <= 60
+    other = clock + timedelta(minutes=-step if just_after_edge else step)
+    raw = P.compute_pillars(year=other.year, month=other.month, day=other.day, hour=other.hour,
+                            minute=other.minute, longitude=chart.longitude, utc_offset=chart.utc_offset,
+                            use_solar_time=use_solar_time, convention=chart.convention)
+    trial = Chart(year=chart.year, month=chart.month,
+                  day=_pillar("day", raw["day_stem"], raw["day_branch"]),
+                  hour=_pillar("hour", raw["hour_stem"], raw["hour_branch"]),
+                  day_master=raw["day_stem"], day_master_info=L.STEM_INFO[raw["day_stem"]])
+    _assess_balance(trial)
+    return {
+        "day": trial.day.combined,
+        "hour": trial.hour.combined,
+        "favorable": YS.favorable_element(trial).element,
+        "strength": trial.strength_assessment["verdict"],
+        "primary_favorable": favorable,
     }
 
 
@@ -440,6 +472,9 @@ def compute_chart(
     _resolved_fe = YS.favorable_element(chart)
     if not time_known:
         chart.hour_sensitivity = _hour_sensitivity(chart, _resolved_fe.element, use_solar_time)
+    else:
+        chart.hour_edge = _across_hour_edge(
+            chart, _resolved_fe.element, datetime(year, month, day, hour, minute), use_solar_time)
     chart.daeun = DO.build_daeun_overlays(
         day_master=chart.day_master,
         natal_branches=chart.branches,

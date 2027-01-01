@@ -337,11 +337,16 @@ def _glance_table(chart: Chart, name: str) -> List[str]:
 
 
 def _birth_time_note(chart: Chart, name: str) -> List[str]:
-    """What is uncertain about one partner's birth time: unknown, or on an hour edge."""
-    if chart.time_known:
-        return _hour_boundary_note(chart, name)
+    """What a partner should know about their birth data: year animal, and an unknown or edge time."""
     confirmed = bool((chart.strength_assessment or {}).get("reader_override_favorable"))
-    return RP.unknown_time_note(chart, name=name, reader_confirmed=confirmed)
+    animal = RP.year_animal_note(chart, name=name)
+    if chart.time_known:
+        note = _hour_boundary_note(chart, name)
+        consequence = RP.hour_edge_consequence(chart, reader_confirmed=confirmed)
+        if note and consequence:
+            note[-1] += f" {consequence}"
+        return note + ([""] if note and animal else []) + animal
+    return animal + ([""] if animal else []) + RP.unknown_time_note(chart, name=name, reader_confirmed=confirmed)
 
 
 def _unknown_time_score_note(*charts: Chart) -> List[str]:

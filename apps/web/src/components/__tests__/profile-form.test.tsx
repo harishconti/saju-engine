@@ -48,6 +48,11 @@ describe("ProfileForm and consent", () => {
     expect(time.value).toBe("");
   });
 
+  it("does not pre-select a gender — the wrong one reverses the luck cycle", () => {
+    render(<ProfileForm hasConsent />);
+    expect((screen.getByLabelText("Gender") as HTMLSelectElement).value).toBe("");
+  });
+
   it("does not pre-fill a date of birth", () => {
     render(<ProfileForm hasConsent />);
     const date = screen.getByLabelText("Date of birth") as HTMLInputElement;

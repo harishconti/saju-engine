@@ -17,6 +17,8 @@
 | Day | 辛巳 | 壬辰 |
 | Hour | 己丑 | 癸卯 |
 
+> **Year-animal note (Kiran):** Saju starts each year at 입춘, around 4 February, so this birth belongs to the **1982 壬戌 (Dog)** year. A list that goes by calendar year alone would say Pig.
+
 ## The Verdict (심정)
 
 **Composite Score (종합 점수):** 60/100 → **Mixed**

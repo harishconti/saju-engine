@@ -6,6 +6,8 @@
 
 **Born:** 1983-01-04 · 06:00 · —
 
+> **Year-animal note:** Saju starts each year at 입춘, around 4 February, so this birth belongs to the **1982 壬戌 (Dog)** year. A list that goes by calendar year alone would say Pig.
+
 **Time method:** recorded birth time 06:00 (local clock) corrected to true solar time **05:36** (birthplace 78.0°E vs the 82.5°E zone meridian), -23 min (longitude -18 min + equation of time -5 min). Hour branches follow 2-hour solar windows, so the pillars above use the corrected time.
 
 **Day Master:** Im (Yang Water, 壬水)

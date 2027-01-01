@@ -1051,6 +1051,10 @@ public-by-design guard, and `safeNext` rejects protocol-relative, backslash and 
 | R-10 | Wealth stars hidden inside a branch were called "visible" | FIXED: `report_primitives.wealth_visibility` separates visible, hidden and absent, and every wealth section uses it |
 | R-11 | The luck-cycle report told everyone with Water as favorable element that "Output is your favorable element" (true only for Metal Day Masters) and told everyone that Authority was unfavorable; career families without one element printed "runs on None" | FIXED: both are worked out from the Day Master; the family says it draws on no single element. R-08 to R-11 guarded by `tests/test_one_verdict_per_year.py` |
 | R-12 | A refund was found only through checkout metadata, which Dodo does not document for refunds; a partial refund closed the whole order; and a second payment for a paid order was dropped without a trace | FIXED: refunds match by payment id, a partial refund leaves the order paid, and a second payment is recorded and emailed to the owner. Dodo's published refund object always has `payment_id` and `is_partial`. Not yet tried against a real refund |
+| R-13 | Someone who knew only a lunar birthday could only type it as a solar date, and got a chart for another day | FIXED: the date field converts Korean lunar dates from 1900, leap months included. The table matches ICU's separate `dangi` calendar on every day from 1900 to 2050 except lunar month 2 of 2017, where the new moon fell at 23:58 in Seoul and KASI's date is used |
+| R-14 | Births from January to about 20 February can have a different year animal by Saju, by the lunar calendar and by calendar year, and the report never said so | FIXED: a year-animal note, only for births where the three disagree |
+| R-15 | About 17% of births fall within 10 minutes of an hour edge. The report named the neighbouring pillar but not whether it mattered | FIXED: the note says whether the favorable element and the strength reading hold on both sides, and what they would be if not. In 1,500 random births, the element changed for 22% of hour-edge births |
+| R-16 | Both forms pre-selected Female | FIXED: nothing is selected, and the form asks |
 
 ## Change Log
 
@@ -1086,3 +1090,4 @@ public-by-design guard, and `safeNext` rejects protocol-relative, backslash and 
 | 2027-01-01 | R-07 FIXED: an unknown birth time is now read from three pillars instead of an assumed noon. |
 | 2027-01-01 | R-08 to R-11 FIXED: one verdict per year, visible and hidden wealth told apart, no claims from the wrong element. Golden snapshots and demos regenerated. |
 | 2027-01-01 | R-12 FIXED: refunds match by payment id, partial refunds keep the order paid, second payments reach the owner. |
+| 2027-01-01 | R-13 to R-16 FIXED: lunar birthdays, year-animal note, hour-edge consequences, no pre-selected gender. |
