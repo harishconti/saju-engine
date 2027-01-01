@@ -1035,6 +1035,17 @@ engine's `year_month_correction` is right and `sajupy` is not). Webapp: every ro
 body validates it (zod or an explicit parser), every route has an auth, secret, signature or
 public-by-design guard, and `safeNext` rejects protocol-relative, backslash and encoded variants.
 
+## Report faults found 2027-01-01
+
+| ID | Finding | Status |
+|----|---------|--------|
+| R-01 | The public compatibility demos were copied from a client pair's folder, so the marketing site published two private people's names and birth details | FIXED: the demos are an invented couple (`tools/regen/demo_couple.py`), built by `tools/regen/demos.sh`, which reads no client file. Guarded by `tests/test_public_demos.py`. Old copies remain in git history |
+| R-02 | Nested parentheses left an internal marker in rendered reports ("Sin" followed by a broken symbol and a number) in every Essential, Deep and Career reading | FIXED in `translate_inline`; no golden HTML may contain the marker |
+| R-03 | Between 1 January and 입춘 the couples' annual table and the skeleton's annual window gave each year the pillar of the year before | FIXED: both evaluate each year at mid-year, as the single reports do. `chart.sewoon` itself still uses the reference month and day |
+| R-04 | The couples' "Joint Note" said "same annual pillar" on every row, because the annual pillar is the same for everyone | FIXED: the note says what the year does to each partner's own chart |
+| R-05 | Clients were told a reader still had to confirm the favorable element, though the 10-hour release can send a reading no reader saw; several fillers had broken grammar ("help the you") | FIXED: worded as a best estimate; grammar corrected |
+| R-06 | The site, terms and delivery email said every paid reading was reviewed by a person | FIXED: the copy states the 10-hour rule, and the email says whether a person checked that reading |
+
 ## Change Log
 
 | Date | Change |
@@ -1065,3 +1076,4 @@ public-by-design guard, and `safeNext` rejects protocol-relative, backslash and 
 | 2026-10-26 | **Deployed.** `develop` pushed (`5701ce9..624f362`) and both Vercel projects built from it; live `/api/health` reports `version: 624f362`. `20261026120000_user_last_seen_at` was applied over `DIRECT_URL` **before** the webapp build finished (`prisma migrate status` → "Database schema is up to date"), which was the documented ordering requirement. Post-deploy checks: public health body is the new `{ok,status,version,checkedAt}`; `/api/health/detail` answers `401 {error:"Not authorised",code:"UNAUTHORIZED"}`; `/dashboard` and `/admin` 307 to `/login`; `/sample`, `/privacy`, `/login`, `/reset-password`, `/forgot-password` 200; `POST /api/account/sessions` is the only method (GET 405, by design). `/pricing` 404 is pre-existing — the route does not exist in this app. Engine project deployed successfully; `engine.cosmicsaju.com` does not resolve, so `ENGINE_URL` points at the Vercel-generated host. |
 | 2026-11-22 | GitHub secrets added; `73c2fc2` installs the engine in the smoke job. Run `45052474213`: sweep + dispatch pass, smoke 14/15 (DOUBLE_GLOSS). Fixed the compat DOUBLE_GLOSS causes (P5-compat-heading-gloss + `(annual luck)` + `(Unfavorable Element)`); compat goldens regenerated and reviewed. |
 | 2026-12-09 | Independent re-audit of engine, service, webapp and CI recorded as "Audit 2026-12-09" (A-01 – A-17). Fixed A-01 – A-11 in `d63ef47`, `6cf89a4` and the follow-up engine-validation commit; A-12, A-14 – A-16 left OPEN, A-13 and A-17 documented. Suite 2,062 passed / 5 skipped / 13 xfailed. |
+| 2027-01-01 | Report faults R-01 to R-06 FIXED with regression tests (see "Report faults found 2027-01-01"); golden snapshots and all public demos regenerated. |

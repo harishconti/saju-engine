@@ -9,7 +9,7 @@
 # docs/openwiki/products/reports.md § "The web document".
 #
 # The public demo readings (apps/web/public/demo/*.html) are already written by
-# pdfs.sh's demo_rm/demo_compat helpers; this script does not touch them.
+# demos.sh (called by pdfs.sh); this script does not touch them.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 R=candidates_horoscope/reports

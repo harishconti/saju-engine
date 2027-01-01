@@ -213,7 +213,7 @@ The basic reading above evaluates the natal composite across the classical eleve
 - **Favorable element (용신):** Earth
 - **Supporting element (희신):** Fire
 - **Unfavorable / watch element:** Water
-- *How this was derived:* The chart is close to balanced, so the least-represented element is offered as a starting point only — it is a folk heuristic, not a classical ruling, and the final 용신 requires the reader's argument from temperature, season, and blockage. Born in a non-temperate month, but the chart as a whole leans the other way, so the classical 조후 check is set aside and the strength-balance (억부) reading governs.
+- *How this was derived:* The chart is close to balanced, so the least-represented element is offered as a starting point. This is a common rule of thumb, not a classical ruling: a fuller analysis of 용신 also weighs temperature, season, and blockage, and could point to a different element. Born in a non-temperate month, but the chart as a whole leans the other way, so the classical 조후 check is set aside and the strength-balance (억부) reading governs.
 
 #### Element Balance — Seo
 
@@ -258,10 +258,10 @@ The basic reading above evaluates the natal composite across the classical eleve
 
 | Year | Park | Seo | Joint Note |
 |---|---|---|---|
-| 2025 | 乙巳 (Direct Wealth) | 乙巳 (Eating God) | same annual pillar — shared theme |
-| 2026 | 丙午 (Seven Killings) | 丙午 (Direct Wealth) | same annual pillar — shared theme |
-| 2027 | 丁未 (Direct Officer) | 丁未 (Indirect Wealth) | same annual pillar — shared theme |
-| 2028 | 戊申 (Indirect Resource) | 戊申 (Direct Officer) | same annual pillar — shared theme |
+| 2025 | 乙巳 (Direct Wealth) | 乙巳 (Eating God) | Park: 파 (break), 충 (clash), 육합 (binding), 형 (punishment); Seo: quiet |
+| 2026 | 丙午 (Seven Killings) | 丙午 (Direct Wealth) | Park: quiet; Seo: 파 (break), 충 (clash), 해 (harm) |
+| 2027 | 丁未 (Direct Officer) | 丁未 (Indirect Wealth) | Park: quiet; Seo: 충 (clash), 해 (harm), 형 (punishment) |
+| 2028 | 戊申 (Indirect Resource) | 戊申 (Direct Officer) | Park: 파 (break), 육합 (binding), 해 (harm), 형 (punishment); Seo: 파 (break), 육합 (binding), 형 (punishment) |
 
 *All timing notes are tendencies, not date-specific predictions. Use them as a lens for joint planning rather than as fixed forecasts.*
 

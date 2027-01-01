@@ -194,3 +194,24 @@ def test_tengod_hanja_parenthetical_is_not_doubled():
     assert translate_inline("편재 (偏財)") == "Indirect Wealth"
     assert translate_inline("정인 (正印)") == "Direct Resource"
     assert translate_inline("상관 (傷官)") == "Hurting Officer (Output)"
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("With **辛** (Sin (Yin Metal, 辛金)) as your Day Master",
+     "With **Sin (辛)** (Yin Metal, 辛金) as your Day Master"),
+    ("#### Month Pillar — 辛亥 (Sin (Yin Metal, 辛金))",
+     "#### Month Pillar — Sin Hae (辛亥) (Yin Metal, 辛金)"),
+    ("Pattern (Companion (比肩)) here", "Pattern (Companion (比肩)) here"),
+    ("(one (two (three)) four)", "(one (two (three)) four)"),
+])
+def test_nested_parentheses_restore_fully(text, expected):
+    """Parentheses inside parentheses used to leave an internal marker behind,
+    which clients saw as "Sin \ufffd32\ufffd" in every paid report (2027-01-01)."""
+    assert translate_inline(text, gloss=True) == expected
+
+
+def test_no_internal_marker_reaches_any_rendered_golden():
+    from pathlib import Path
+    for path in sorted((Path(__file__).parent / "golden_html").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        assert "\x00" not in text and "\ufffd" not in text, path.name

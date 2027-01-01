@@ -16,8 +16,8 @@ export default function TermsPage() {
       <h2>What you are buying</h2>
       <p>
         A written reading of your Korean Saju (사주) chart, delivered as a PDF and stored in your account. It
-        is an interpretive document produced by a calculation engine and reviewed by a person before
-        delivery. It is not a professional assessment of your health, finances, or legal position, and it is
+        is an interpretive document produced by a calculation engine. Paid readings are held for a person to
+        check before delivery, for the time set out under Reviews and delivery. It is not a professional assessment of your health, finances, or legal position, and it is
         not a prediction of specific events.
       </p>
 
@@ -39,9 +39,9 @@ export default function TermsPage() {
 
       <h2>Reviews and delivery</h2>
       <p>
-        Every paid reading is reviewed by a person before it is sent. The free snapshot is generated
-        immediately without review. Paid readings are usually delivered within a day; occasionally longer if
-        we want to check something.
+        Every paid reading is held for a person to check before it is sent. If nobody has checked it within 10
+        hours of payment, it is delivered as the engine wrote it, and the delivery email says so. The free
+        snapshot is generated immediately without review.
       </p>
 
       <h2>What we will not claim</h2>

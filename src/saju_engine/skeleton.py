@@ -15,6 +15,7 @@ from typing import Dict, List, Optional
 from .chart import Chart, Pillar
 from .plain_glossary import collect_used_terms, gloss_first_use, render_terms_section
 from .prose_scaffold import generate_plain_words, generate_prose_scaffold
+from . import sewoon as SE
 from .stars import star_label
 
 
@@ -315,7 +316,13 @@ def generate_skeleton(
         "",
         f"## Annual-Luck Window ({reference_year-2}–{reference_year+2})",
         "",
-        _sewoon_str(chart.sewoon),
+        # Mid-year evaluation for the years the heading names. `chart.sewoon` uses
+        # the reference month/day, which before 입춘 (about 4 February) gives every
+        # row the previous year's pillar.
+        _sewoon_str(SE.build_sewoon_range(
+            chart.day_master, chart.branches, reference_year - 2, reference_year + 2,
+            natal_stems=chart.stems,
+        )),
         "",
         f"### Focus year: {reference_year}",
         "",

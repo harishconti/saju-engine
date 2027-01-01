@@ -176,7 +176,7 @@ Wealth timing is read from where 재성 (Wealth) ten-gods appear and are support
 
 ### Income Rhythm
 
-There is no direct wealth ten-god on a visible stem, so income may arrive through resource, output, or authority channels rather than a clean wealth stream — the reader should trace the money path through the hidden stems and the timing tables.
+There is no direct wealth ten-god on a visible stem, so income may arrive through resource, output, or authority channels rather than a clean wealth stream. Look for the money path in the hidden stems and the timing tables.
 
 ### Skill-Levers to Develop
 

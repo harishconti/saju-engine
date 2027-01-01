@@ -298,7 +298,7 @@ export function OrderFlow({
               </dl>
 
               <Alert tone="neutral">
-                Every paid reading is reviewed by a person before it&apos;s sent — usually within a day. You
+                Every paid reading is held up to 10 hours for a person to check, then delivered either way. You
                 can change your mind about the birth details right up until delivery.
               </Alert>
 

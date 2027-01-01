@@ -263,10 +263,10 @@ The basic reading above evaluates the natal composite across the classical eleve
 
 | Year | Lux | Kiran | Joint Note |
 |---|---|---|---|
-| 2025 | 乙巳 (Indirect Wealth) | 乙巳 (Hurting Officer) | same annual pillar — shared theme |
-| 2026 | 丙午 (Direct Officer) | 丙午 (Indirect Wealth) | same annual pillar — shared theme |
-| 2027 | 丁未 (Seven Killings) | 丁未 (Direct Wealth) | same annual pillar — shared theme |
-| 2028 | 戊申 (Direct Resource) | 戊申 (Seven Killings) | same annual pillar — shared theme |
+| 2025 | 乙巳 (Indirect Wealth) | 乙巳 (Hurting Officer) | quiet year for both |
+| 2026 | 丙午 (Direct Officer) | 丙午 (Indirect Wealth) | Lux: 해 (harm); Kiran: 파 (break), 충 (clash) |
+| 2027 | 丁未 (Seven Killings) | 丁未 (Direct Wealth) | Lux: 충 (clash), 형 (punishment); Kiran: 파 (break), 해 (harm), 형 (punishment) |
+| 2028 | 戊申 (Direct Resource) | 戊申 (Seven Killings) | Lux: 파 (break), 육합 (binding), 형 (punishment); Kiran: quiet |
 
 *All timing notes are tendencies, not date-specific predictions. Use them as a lens for joint planning rather than as fixed forecasts.*
 

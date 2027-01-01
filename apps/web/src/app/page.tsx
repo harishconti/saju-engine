@@ -38,11 +38,11 @@ const FAQ = [
   },
   {
     q: "How is this different from a $9 app?",
-    a: "Automated tools stop at the chart. A chart is arithmetic — the interpretation is the hard part. Every paid reading here is drafted by the engine and then reviewed by a person who can override the engine's favourable-element judgement when the classical reasoning says otherwise.",
+    a: "Automated tools stop at the chart. A chart is arithmetic — the interpretation is the hard part. Every paid reading here is drafted by the engine, then held for up to 10 hours for a person to check, who can override the engine's favourable-element judgement when the classical reasoning says otherwise.",
   },
   {
     q: "How long until I get my report?",
-    a: "The free snapshot is instant. A paid reading is checked by a person before it's sent, which usually takes under a day. If nobody gets to it within 10 hours it is delivered anyway, so you are never left waiting on a review that has not happened.",
+    a: "The free snapshot is instant. A paid reading is held for a person to check before it's sent. If nobody gets to it within 10 hours it is delivered anyway, and the email tells you it went out without that check.",
   },
   {
     q: "What if my birth time is unknown?",
@@ -323,7 +323,7 @@ export default async function LandingPage() {
             <SectionHeading
               eyebrow="See a report"
               title="Read what you'd actually receive"
-              description="Real engine output, unedited, using a public figure's birth data. Download any tier and judge the writing for yourself before spending anything."
+              description="Real engine output, unedited: a public figure's birth data for the personal readings and an invented couple for the compatibility ones. Download any tier and judge the writing for yourself before spending anything."
             />
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -374,7 +374,7 @@ export default async function LandingPage() {
             <SectionHeading
               eyebrow="Pricing"
               title="Start free. Pay only when you want depth."
-              description="Every paid reading is reviewed by a person before delivery. That's the difference between a printout and a reading."
+              description="Every paid reading waits up to 10 hours for a person to check it. If nobody gets to it in time, it's delivered anyway and the email says so."
             />
 
             <div className="grid gap-4 lg:grid-cols-3">
@@ -484,7 +484,7 @@ export default async function LandingPage() {
                 {
                   n: "04",
                   t: "Deliver",
-                  d: "Reviewed readings are sent to your inbox and filed in your profile, where you can download them whenever you like.",
+                  d: "Finished readings are sent to your inbox and filed in your profile, where you can download them whenever you like.",
                 },
               ].map((s) => (
                 <li key={s.n} className="card-surface p-5">

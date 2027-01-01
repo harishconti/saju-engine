@@ -45,6 +45,18 @@ def test_skeleton_annual_window_populated():
     assert "| 2027 | 丁未" in s
 
 
+def test_skeleton_annual_window_is_right_before_lichun():
+    """The same table must hold when the chart is computed in January."""
+    c = compute_chart(
+        name="Seo", gender="F", year=1985, month=12, day=20, hour=6, minute=30,
+        longitude=126.98, utc_offset=9.0,
+        reference_year=2027, reference_month=1, reference_day=1,
+    )
+    s = generate_skeleton(c)
+    assert "| 2026 | 丙午" in s
+    assert "| 2027 | 丁未" in s
+
+
 def test_skeleton_monthly_window_populated():
     c = compute_chart(
         name="Sruthi", gender="F",

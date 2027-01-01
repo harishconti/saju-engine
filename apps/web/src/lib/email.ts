@@ -103,6 +103,11 @@ export async function deliverReportEmail(opts: {
   tierName: string;
   reportId: string;
   profileLabel: string;
+  /**
+   * What actually happened before this went out. The copy must match it: a reading released by the
+   * 10-hour deadline must never be described as reviewed. Left out means "say nothing either way".
+   */
+  review?: "HUMAN" | "SLA_AUTO";
   /** True when an audio summary is being prepared. Delivery never waits for it. */
   audioPending?: boolean;
   /** True when the audio summary is already there — the reading and the audio arrive together. */
@@ -111,10 +116,20 @@ export async function deliverReportEmail(opts: {
   const link = `${appUrl()}/dashboard/reports/${opts.reportId}`;
   const greeting = opts.clientName?.trim() ? `Hi ${opts.clientName.trim()},` : "Hello,";
 
+  const prepared =
+    opts.review === "HUMAN"
+      ? "has been prepared and checked by a person, and it is ready."
+      : "has been prepared, and it is ready.";
+  const unreviewedNote =
+    opts.review === "SLA_AUTO"
+      ? "Nobody was able to check this one within 10 hours, so we sent it as the engine wrote it rather than keep you waiting."
+      : null;
+
   const text = [
     greeting,
     "",
-    `Your ${opts.tierName} for ${opts.profileLabel} has been prepared and reviewed, and it is ready.`,
+    `Your ${opts.tierName} for ${opts.profileLabel} ${prepared}`,
+    ...(unreviewedNote ? ["", unreviewedNote] : []),
     "",
     `Read or download it here: ${link}`,
     "",
@@ -141,7 +156,8 @@ export async function deliverReportEmail(opts: {
 
   const html = `<div style="font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:#111">
   <p>${escapeHtml(greeting)}</p>
-  <p>Your <strong>${escapeHtml(opts.tierName)}</strong> for ${escapeHtml(opts.profileLabel)} has been prepared and reviewed, and it is ready.</p>
+  <p>Your <strong>${escapeHtml(opts.tierName)}</strong> for ${escapeHtml(opts.profileLabel)} ${prepared}</p>
+  ${unreviewedNote ? `<p>${unreviewedNote}</p>` : ""}
   <p><a href="${link}" style="display:inline-block;padding:10px 18px;background:#b8912f;color:#0b0b0f;text-decoration:none;border-radius:6px;font-weight:600">Read your report</a></p>
   <p>It is also in your profile whenever you want it.</p>
   ${
@@ -229,6 +245,10 @@ export async function deliverReport(reportId: string): Promise<void> {
     tierName,
     reportId,
     profileLabel: report.profileA.label,
+    // `reviewOutcome` defaults to HUMAN, so on its own it would also claim a review for a free
+    // snapshot that never had one. Only a recorded reviewer earns that sentence.
+    review:
+      report.reviewOutcome === "SLA_AUTO" ? "SLA_AUTO" : report.reviewedBy ? "HUMAN" : undefined,
     audioPending,
     audioReady,
   });

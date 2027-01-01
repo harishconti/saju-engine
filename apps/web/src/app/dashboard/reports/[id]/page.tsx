@@ -141,8 +141,8 @@ export default async function ReportDetailPage({ params }: { params: Promise<{ i
 
       {!canDownload ? (
         <Alert tone="warning" title="Not downloadable yet">
-          Every paid reading is reviewed by a person before it&apos;s sent. You can download it here, and
-          from the email link, once it&apos;s delivered.
+          This reading is being held for a person to check. If nobody gets to it within 10 hours of payment,
+          it&apos;s delivered anyway. You can download it here, and from the email link, once it&apos;s delivered.
         </Alert>
       ) : null}
 

@@ -650,7 +650,7 @@ def _section_chart_at_a_glance(ctx: _ReportContext) -> List[str]:
     ]
     fav_line = (
         f"- **Favorable Element:** {ctx.favorable}"
-        f"{' *(provisional — requires reader confirmation)*' if ctx.fe.requires_reader else ''}"
+        f"{' *(a best estimate: your chart is close to balanced)*' if ctx.fe.requires_reader else ''}"
         f" — {ctx.favorable_note}"
     )
     # V11 (2026-09-14 audit §9.13): disclose the provenance — whether a
@@ -1353,7 +1353,7 @@ def _section_natal_patterns(ctx: _ReportContext) -> List[str]:
         lines.append("")
     if not (grid_note or special_note or branch_snapshot):
         lines.append(
-            "No strong pattern narrative is auto-drafted for this chart; the structural table above and the "
+            "This chart shows no strong special pattern; the structural table above and the "
             "ten-god distribution carry the reading."
         )
         lines.append("")
@@ -1496,7 +1496,7 @@ def _section_wealth_timing(ctx: _ReportContext) -> List[str]:
             )
         lines.append("")
     else:
-        lines.append("_No direct wealth ten-god appears on a visible stem in this chart. Wealth may arrive through resource, output, or authority channels instead — the reader should trace the money path through the hidden stems and the timing tables._")
+        lines.append("_No direct wealth ten-god appears on a visible stem in this chart. Wealth may arrive through resource, output, or authority channels instead. Look for the money path in the hidden stems and the timing tables._")
         lines.append("")
 
     # Major-luck periods that carry wealth ten-god or favorable element
@@ -1834,7 +1834,7 @@ def _section_auspicious_dates(ctx: _ReportContext, window_days: int = 90) -> Lis
         "",
         f"> The next {window_days}-day window from {ref.strftime('%B %Y')} includes the following candidate dates — each one's day-stem element matches your favorable ({ctx.favorable}) or supporting ({ctx.supporting}) element, and its day-branch does not clash, harm, or break your natal day branch ({day_branch})"
         + (f" or hour branch ({hour_branch})" if hour_branch else "")
-        + ". A qualified reader should still cross-check each date against your specific question and local calendar before recommending it.",
+        + ". Check each date against your own plans and local calendar before you settle on it.",
         "",
         "> **Almanac caveat:** this is a chart-relative shortlist, not a finished 택일 (auspicious-date selection) — a full 택일 also weighs the day's own 건제십이신/28수 almanac assignment, the specific event type, and local custom, none of which a chart-relative shortlist can compute *(see knowledge/16-date-selection.md)*.",
         "",
@@ -2520,6 +2520,6 @@ def generate_premium_report(
             "- Classical framework: 적천수 (滴天髓), 연해자평 (淵海子平), 궁통보감 (窮通寶鑑), 명리정종, 자평진전 — as compiled in `knowledge/`.",
             "- Method: `knowledge/09-interpretation-method.md` (9-step procedure).",
             "- This reading describes tendencies, not fixed outcomes; it is for reflection and entertainment — not medical, legal, or financial advice.",
-            "- The chart's heuristic verdicts (strength, 용신) are marked provisional where the classical sources disagree; a qualified reader confirms the final reading.",
+            "- The chart's heuristic verdicts (strength, 용신) are best estimates where the classical sources disagree, and the reading says so where that applies.",
         ])
     return doc

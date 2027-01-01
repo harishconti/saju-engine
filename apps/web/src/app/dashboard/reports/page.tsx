@@ -42,14 +42,14 @@ export default async function ReportsPage() {
       <PageHeader
         eyebrow="Your readings"
         title="Reports"
-        description="Everything you've ordered, from the free snapshot to the deepest reading. Paid readings are reviewed by a person before delivery."
+        description="Everything you've ordered, from the free snapshot to the deepest reading. Paid readings are held up to 10 hours for a person to check."
         actions={<NewOrderButton />}
       />
 
       {awaiting.length > 0 ? (
         <Alert tone="warning" title={`${awaiting.length} reading${awaiting.length === 1 ? "" : "s"} being reviewed`}>
-          Every paid reading is checked by a human before it&apos;s sent. You&apos;ll get an email the moment
-          it&apos;s ready — usually within a day. You can safely close this tab.
+          Every paid reading is held for a person to check. If nobody gets to it within 10 hours, it&apos;s
+          delivered anyway and the email says so. You can safely close this tab.
           <div className="pt-3">
             <CheckForUpdatesButton />
           </div>

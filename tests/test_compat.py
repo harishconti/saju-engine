@@ -539,6 +539,38 @@ def test_annual_couple_timing_overlay_uses_chart_reference_date_not_wall_clock()
     )
 
 
+def _overlay_rows(ref_month, ref_day):
+    """Rows of the annual overlay as (year, pillar A, pillar B, joint note)."""
+    from saju_engine.compat_report import _annual_overlay
+    ref = dict(reference_year=2027, reference_month=ref_month, reference_day=ref_day)
+    a = compute_chart(name="Lux", gender="M", year=2000, month=9, day=20, hour=2, minute=0,
+                      longitude=-118.2, utc_offset=-8.0, **ref)
+    b = compute_chart(name="Kiran", gender="F", year=1983, month=1, day=4, hour=6, minute=0,
+                      longitude=78.0, utc_offset=5.5, **ref)
+    rows = [[c.strip() for c in ln.strip("|").split("|")]
+            for ln in _annual_overlay(a, b, "Lux", "Kiran") if ln.startswith("| 20")]
+    return [(int(y), pa[:2], pb[:2], note) for y, pa, pb, note in rows]
+
+
+@pytest.mark.parametrize("month, day", [(1, 1), (2, 3), (6, 1)])
+def test_annual_overlay_year_pillars_do_not_depend_on_the_report_date(month, day):
+    """A report made between 1 January and 입춘 gave every year the pillar of
+    the year before it (2027 read 丙午 instead of 丁未)."""
+    assert [(y, a, b) for y, a, b, _ in _overlay_rows(month, day)] == [
+        (2026, "丙午", "丙午"), (2027, "丁未", "丁未"),
+        (2028, "戊申", "戊申"), (2029, "己酉", "己酉"),
+    ]
+
+
+def test_annual_overlay_joint_note_describes_each_partner():
+    """The note used to read "same annual pillar" on every row: the annual
+    pillar is the same for everyone, so the comparison was always true."""
+    notes = {y: note for y, _, _, note in _overlay_rows(6, 1)}
+    assert not any("same annual pillar" in n for n in notes.values())
+    assert notes[2026] == "Lux: 해 (harm); Kiran: 파 (break), 충 (clash)"
+    assert len(set(notes.values())) > 1
+
+
 def test_generate_compat_report_deep_has_all_subsystems():
     """Deep compat report includes the full eleven-sub-system breakdown + timing overlay."""
     from saju_engine.compat_report import generate_compat_report
